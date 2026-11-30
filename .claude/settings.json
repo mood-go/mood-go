@@ -12,7 +12,9 @@
       "PowerShell(git reset:*)",
       "PowerShell(git merge:*)",
       "Read(**/.env*)",
-      "Edit(**/.env*)"
+      "Read(./**/src/environments/**)",
+      "Edit(**/.env*)",
+      "Edit(./**/src/environments/**)"
     ],
     "ask": [
       "Edit(**/application.yml)",

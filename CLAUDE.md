@@ -30,6 +30,8 @@ Projet de groupe, formation CDA GRETA Tours.
 
 - Avant de coder une story, relis ses critères d'acceptation ; s'il en manque un sur la sécurité, demande-le-moi au lieu de l'inventer.
 - Aucun secret dans le code ni dans ce fichier : clé JWT, mots de passe et URL de base de données passent par des variables d'environnement.
+- Ne jamais lire, afficher, rechercher ni modifier les fichiers `.env`, `.env.*` (sauf `.env.example`) et `src/environments/environment*.ts`, y compris via le terminal (`cat`, `grep`, `type`, `Get-Content`…).
+- Si une valeur de configuration est nécessaire, demander le nom de la variable ou se baser sur `.env.example`. Ne jamais demander la valeur elle-même.
 
 ## Front-end
 
