@@ -1,5 +1,154 @@
-/* You can add global styles to this file, and also import other style files */
-:host {
+/* ============================================================
+   Moodgo — Design tokens
+   Clair  : Piste D · Couleurs 1  « Électrique, corrigée »
+   Sombre : Piste D · Couleurs 11 « Sombre · Soleil »
+   ============================================================ */
+
+/* Sora — latin-ext */
+@font-face {
+  font-family: 'Sora';
+  src: url('../public/assets/font/sora-latin-ext-wght-normal.woff2') format('woff2');
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+
+/* Sora — latin */
+@font-face {
+  font-family: 'Sora';
+  src: url('../public/assets/font/sora-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Plus Jakarta Sans — latin-ext */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  src: url('../public/assets/font/plus-jakarta-sans-latin-ext-wght-normal.woff2') format('woff2');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+
+/* Plus Jakarta Sans — latin */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  src: url('../public/assets/font/plus-jakarta-sans-latin-wght-normal.woff2') format('woff2');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  color-scheme: light dark;
+
+  /* ---------- Fonds ---------- */
+  --bg: light-dark(#f5f7ff, #0b1226); /* Fond de l'appli */
+  --surface: light-dark(#ffffff, #16203f); /* Carte : cartes, champs, menus, barre d'onglets */
+  --surface-raised: light-dark(
+    #ffffff,
+    #1f2d5c
+  ); /* Surélevé : vignettes, zones image (pas défini en clair → Carte) */
+
+  /* ---------- Textes ---------- */
+  --text: light-dark(#0f1b3d, #f1f3ff); /* Encre : texte courant, titres */
+  --text-secondary: light-dark(#4a5578, #b4bcd9); /* Descriptions, compteurs, onglets inactifs */
+  --link: light-dark(#2f48e0, #a9b7ff); /* Liens, onglet actif */
+  --text-accent: light-dark(
+    #2f48e0,
+    #ffd466
+  ); /* « Go. » de l'accroche (pas défini en clair → Lien) */
+
+  /* ---------- Actions ---------- */
+  --primary: light-dark(#3350ee, #8fa2ff); /* Boutons, puce active, pastille d'onglet */
+  --on-primary: light-dark(#ffffff, #0b1226); /* Libellés et pictos des boutons */
+  --button-arrow: light-dark(#ffd466, #0b1226); /* Flèche de « On y go » */
+  --focus: light-dark(#0f1b3d, #ffffff); /* Anneau de focus clavier */
+
+  /* ---------- Marque ---------- */
+  --brand-icon-bg: light-dark(#3350ee, #2a44d6); /* Carré de l'icône */
+  --brand-icon-stroke: #ffffff; /* Tracé « g » / « o » de l'icône */
+  --brand-arrow: #ffd466; /* Flèche du g, badges */
+  --brand-logo-arrow: light-dark(#2f48e0, #ffd466); /* Flèche dans « moodgo » */
+  --accent: #ffd466; /* Fond des badges / puce « Go ce soir » */
+  --on-accent: light-dark(#0f1b3d, #0b1226); /* Texte sur accent */
+
+  /* ---------- Structure et états ---------- */
+  --border: light-dark(#7a85a8, #6e7aa3); /* Champs, puces, séparateurs */
+  --divider: light-dark(rgba(0, 0, 0, 0.12), rgba(255, 255, 255, 0.16)); /* Filet */
+  --shadow-menu: rgba(0, 0, 0, 0.28); /* Menu Profil déroulant */
+  --error: light-dark(#c62828, #ff8a80); /* Toujours avec icône + texte */
+
+  /* ---------- Focus (RGAA 10.7) ---------- */
+  --focus-width: 3px;
+  --focus-offset: 3px;
+
+  /* ---------- Typographie ---------- */
+  --font-display:
+    'Plus Jakarta Sans', system-ui, sans-serif; /* Logotype, titres, accroche, boutons */
+  --font-body: 'Sora', system-ui, sans-serif; /* Texte courant, libellés, nav, puces, badges */
+
+  /* Tailles desktop (base 16px = 1rem) */
+  --fs-logo: 3.125rem; /* 50px · Sora 800 · lh 1    · ls -2px   */
+  --fs-h1: 2.25rem; /* 36px · Sora 800 · lh 1.1  · ls -1px   */
+  --fs-brand: 1.625rem; /* 26px · Sora 800 · lh normal · ls -1px */
+  --fs-tagline: 1.375rem; /* 22px · Sora 700 · lh 1.25 */
+  --fs-h2: 1.125rem; /* 18px · Sora 700 · lh 1.25 */
+  --fs-button: 1.0625rem; /* 17px · Sora 700 · lh 1    */
+  --fs-intro: 1rem; /* 16px · Jakarta 400 · lh 1.55 */
+  --fs-label: 1rem; /* 16px · Jakarta 700 · lh 1.5  */
+  --fs-input: 1rem; /* 16px · Jakarta 400 · lh 1.5  */
+  --fs-nav: 1rem; /* 16px · Jakarta 700 · lh 1.5  */
+  --fs-chip: 1rem; /* 16px · Jakarta 500 / 700 actif · lh 1.5 */
+  --fs-card-desc: 0.9375rem; /* 15px · Jakarta 400 · lh 1.45 */
+  --fs-badge: 0.8125rem; /* 13px · Jakarta 700 · lh 1.4  */
+  --fs-tab: 0.8125rem; /* 13px · Jakarta 500 / 700 actif · lh 1.4 */
+  --fs-footer: 0.8125rem; /* 13px · Jakarta 400 · lh 2    */
+  --fs-overline: 0.8125rem; /* 13px · Jakarta 700 capitales · ls 0.12em */
+}
+
+/* Tailles mobile (maquettes faites à 390px) */
+@media (max-width: 600px) {
+  :root {
+    --fs-logo: 2.875rem; /* 46px */
+    --fs-h1: 1.75rem; /* 28px · ls -0.5px */
+    --fs-h2: 1rem; /* 16px */
+    --fs-button: 1rem; /* 16px */
+    --fs-label: 0.875rem; /* 14px */
+    --fs-input: 0.9375rem; /* 15px */
+    --fs-chip: 0.9375rem; /* 15px */
+    --fs-card-desc: 0.875rem; /* 14px */
+    --fs-badge: 0.75rem; /* 12px */
+  }
+}
+
+/* Bouton de thème (aria-pressed) : forcer un mode précis */
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-display);
 }
 
 h1 {
@@ -7,22 +156,19 @@ h1 {
   font-weight: 500;
   line-height: 100%;
   margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-body);
+  font-weight: 900;
 }
 
 p {
   margin: 0;
-}
-
-main {
-  width: 100%;
-  min-height: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 1rem;
-  box-sizing: inherit;
-  position: relative;
-}
-
-@media screen and (max-width: 650px) {
 }
