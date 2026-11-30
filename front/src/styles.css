@@ -172,3 +172,12 @@ h6 {
 p {
   margin: 0;
 }
+ul,
+li {
+  list-style: none;
+}
+
+a {
+  color: var(--link);
+  text-decoration: none;
+}
