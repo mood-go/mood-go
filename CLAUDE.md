@@ -14,7 +14,7 @@ Projet de groupe, formation CDA GRETA Tours.
 - Modifier uniquement les fichiers liés à la tâche demandée. Signaler les problèmes vus ailleurs sans les corriger.
 - Ne jamais exécuter `git commit`, `push`, `rebase`, `reset` ou `merge`. Proposer les commandes sans les lancer.
 - Ne force jamais un push (`git push --force`).
-- Demander avant de modifier `application.yml`, `docker-compose.yml`, `.env*` ou `pom.xml`.
+- Demander avant de modifier `application.yml`, `docker-compose.yml` ou `pom.xml`.
 - Demander avant de modifier le schéma de la base (entités JPA, scripts SQL). Le MCD/MLD dans `docs/` fait référence.
 
 ## Méthode de travail
@@ -22,7 +22,7 @@ Projet de groupe, formation CDA GRETA Tours.
 - Préfère des fonctions courtes.
 - Avant une modification touchant plus de 3 fichiers, présenter un plan et attendre validation.
 - Ne pas générer une feature complète (controller, service, repository, front) d'un coup : procéder couche par couche.
-- Après une modification, indiquer la commande de test à lancer pour la vérifier.
+- Après une modification, lancer soi-même les tests concernés (front, back ou les deux) et donner le résultat : nombre de tests passés et échoués, et pour chaque échec le nom du test et la cause.
 - Tout membre de l'équipe doit pouvoir expliquer le code produit : préférer une solution simple et lisible à une solution compacte.
 - Ne jamais supprimer ou désactiver un test pour le faire passer.
 
@@ -48,3 +48,8 @@ Projet de groupe, formation CDA GRETA Tours.
 - Jamais de `any`, ni explicite ni par paresse. Si le type est inconnu, utiliser `unknown` puis le restreindre (type guard, `typeof`, `in`).
 - Jamais de `as` pour forcer le type d'une réponse réseau (`fetch`, `res.json()`, `JSON.parse`, `HttpClient`). Valider la donnée avec un type guard avant de la typer. `as const` reste autorisé.
 - `type` pour décrire des données (DTO, réponses d'API, unions). `interface` pour les contrats de méthodes qu'une classe implémente (`implements`).
+- Après chaque modification du front, lancer `ng test --watch=false`. Si un test est rouge, pas de PR : corriger le code, pas le test, sauf si le test est faux ; dans ce cas, l'expliquer et demander validation.
+
+## Java
+
+- Après chaque modification du back, lancer `./mvnw test`. Si un test est rouge, pas de PR : corriger le code, pas le test, sauf si le test est faux ; dans ce cas, l'expliquer et demander validation.
