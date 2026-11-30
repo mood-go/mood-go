@@ -1,0 +1,16 @@
+ROLE = (role_id COUNTER, name VARCHAR(50));
+API_PROVIDER = (api_provider_id COUNTER, api_url VARCHAR(255), name VARCHAR(150), code VARCHAR(50));
+PARTNER = (partner_id COUNTER, partner_name VARCHAR(50), contract VARCHAR(50), siret VARCHAR(14), email_contact VARCHAR(255), type VARCHAR(100), validate_at DATETIME, created_at DATETIME, updated_at DATETIME, deleted_at DATETIME);
+ACTIVITY = (activity_id COUNTER, status enum('OPEN' , 'PAST', 'CANCELED'), external_id VARCHAR(255), status_checked_at DATETIME, status_changed_at DATETIME, #api_provider_id);
+LOCATION = (location_id COUNTER, name VARCHAR(180), address VARCHAR(255), city VARCHAR(100), latitude DECIMAL(8,6), longitude DECIMAL(9,6));
+PAYMENT_METHOD = (payment_method_id COUNTER, name VARCHAR(50));
+USERS = (user_id COUNTER, email VARCHAR(255), username VARCHAR(32), age_confirmed_at DATE, password VARCHAR(255), profile_img VARCHAR(255), google_id VARCHAR(255), verify_at DATETIME, created_at DATETIME, updated_at DATETIME, deleted_at DATETIME, #partner_id\*, #role_id);
+USERS_GROUP = (users_group_id COUNTER, name VARCHAR(50), color enum('BLUE', 'RED', 'YELLOW','GREEN', 'WHITE','GREY'), description VARCHAR(255), created_at DATETIME, deleted_at DATETIME, updated_at DATETIME, #user_id);
+CALENDAR_ENTRY = (calendar_entry_id COUNTER, created_at DATETIME, deleted_at DATETIME, updated_at DATETIME, start_at DATETIME, end_at DATETIME, location VARCHAR(180), color enum('BLUE', 'RED', 'YELLOW','GREEN', 'WHITE','GREY'), description VARCHAR(255), #user_id, #activity_id);
+SUBMISSION = (submission_id COUNTER, name VARCHAR(50), description VARCHAR(255), start_at DATETIME, end_at DATETIME, status enum('DRAFT', 'SUBMITED', 'VALIDATED', 'CANCELED'), created_at DATETIME, disable_access LOGICAL, #partner_id);
+SHARED = (#users_group_id, #calendar_entry_id);
+BELONG = (#user_id, #users_group_id);
+FAVORITE = (#user_id, #activity_id, created_at DATETIME, updated_at DATETIME, deleted_at DATETIME);
+SUBMISSION_PAYMENT_METHOD = (#submission_id, #payment_method_id);
+LOCATE = (#submission_id, #location_id);
+LOCATE_PARTNER = (#partner_id, #location_id);
