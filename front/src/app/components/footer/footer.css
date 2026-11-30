@@ -1,0 +1,15 @@
+.footer {
+  width: 100%;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 28px 0 28px 0;
+  flex-wrap: wrap;
+}
+.footer ul {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
