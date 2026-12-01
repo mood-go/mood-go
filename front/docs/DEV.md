@@ -1,6 +1,7 @@
 # Documentation for application development
 
-[README](./README.md)
+[README](../README.md)
+[API Documentation](./API.md)
 
 ## Use the environment files
 
