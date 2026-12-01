@@ -2,16 +2,12 @@ import { NgOptimizedImage } from '@angular/common';
 import { afterRenderEffect, Component, ElementRef, signal, viewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
-// Même seuil que le @media de header.css
-const MOBILE_MAX_WIDTH = 768;
-
 @Component({
   imports: [NgOptimizedImage, RouterLink],
   selector: 'app-header',
   styleUrl: './header.css',
   templateUrl: './header.html',
   host: {
-    '(window:resize)': 'closeMenuOnDesktop()',
     '(document:click)': 'closeDirectoriesOnOutsideClick($event)',
   },
 })
@@ -45,12 +41,6 @@ export class Header {
     const target = event.target;
     if (target instanceof Node && !this.dropdown().nativeElement.contains(target)) {
       this.closeDirectories();
-    }
-  }
-
-  protected closeMenuOnDesktop() {
-    if (window.innerWidth > MOBILE_MAX_WIDTH) {
-      this.closeMenu();
     }
   }
 }
