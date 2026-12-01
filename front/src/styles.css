@@ -54,6 +54,222 @@
     U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+/* ============================================================
+   Reset
+   Dans une @layer : tout style écrit hors layer (tokens, base,
+   composants Angular) passe AUTOMATIQUEMENT devant, quel que
+   soit l'ordre ou la spécificité. Pas de guerre de sélecteurs.
+   ============================================================ */
+@layer reset {
+  /* --- Modèle de boîte --- */
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  /* --- Marges par défaut --- */
+  * {
+    margin: 0;
+  }
+
+  /* --- Document --- */
+  html {
+    -webkit-text-size-adjust: none; /* Pas de zoom auto du texte en paysage sur iOS */
+    text-size-adjust: none;
+    hanging-punctuation: first last;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      interpolate-size: allow-keywords; /* Permet d'animer height: auto (Chrome) */
+    }
+  }
+
+  body {
+    min-height: 100svh;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Contexte d'empilement propre pour l'appli (modales, menus) */
+  app-root {
+    display: block;
+    isolation: isolate;
+  }
+
+  /* --- Texte --- */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    line-height: 1.1;
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+
+  p,
+  li,
+  figcaption,
+  blockquote {
+    text-wrap: pretty;
+    overflow-wrap: break-word;
+  }
+
+  b,
+  strong {
+    font-weight: bolder;
+  }
+
+  small {
+    font-size: 80%;
+  }
+
+  sub,
+  sup {
+    font-size: 75%;
+    line-height: 0;
+    position: relative;
+    vertical-align: baseline;
+  }
+  sub {
+    bottom: -0.25em;
+  }
+  sup {
+    top: -0.5em;
+  }
+
+  code,
+  kbd,
+  samp,
+  pre {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 1em;
+  }
+
+  abbr[title] {
+    text-decoration: underline dotted;
+    cursor: help;
+  }
+
+  /* --- Listes --- */
+  ul,
+  ol {
+    padding: 0;
+  }
+
+  /* --- Liens --- */
+  a {
+    color: inherit;
+    text-decoration-skip-ink: auto;
+  }
+
+  /* --- Médias --- */
+  img,
+  picture,
+  video,
+  canvas,
+  svg,
+  iframe {
+    display: block;
+    max-width: 100%;
+  }
+
+  img,
+  video {
+    height: auto;
+  }
+
+  img {
+    font-style: italic; /* Le texte alt reste lisible si l'image ne charge pas */
+  }
+
+  svg:not([fill]) {
+    fill: currentColor;
+  }
+
+  /* --- Formulaires --- */
+  input,
+  button,
+  textarea,
+  select {
+    font: inherit;
+    color: inherit;
+    letter-spacing: inherit;
+  }
+
+  button {
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+  }
+
+  button:disabled,
+  [aria-disabled='true'] {
+    cursor: not-allowed;
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  textarea:not([rows]) {
+    min-height: 10em;
+  }
+
+  fieldset {
+    border: 0;
+    padding: 0;
+    min-width: 0; /* Sinon le fieldset refuse de rétrécir */
+  }
+
+  legend {
+    padding: 0;
+  }
+
+  ::placeholder {
+    color: inherit;
+    opacity: 0.6;
+  }
+
+  /* --- Tableaux --- */
+  table {
+    border-collapse: collapse;
+    border-spacing: 0;
+  }
+
+  /* --- Divers --- */
+  hr {
+    border: 0;
+    border-top: 1px solid currentColor;
+    color: inherit;
+  }
+
+  [hidden]:not([hidden='until-found']) {
+    display: none !important;
+  }
+
+  :target {
+    scroll-margin-block: 5ex; /* Une ancre ne finit pas collée en haut de l'écran */
+  }
+
+  /* --- Accessibilité : mouvements réduits --- */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
 :root {
   color-scheme: light dark;
 
@@ -161,6 +377,12 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-display);
+}
+
+/* Focus clavier (RGAA 10.7) — branché sur les tokens */
+:focus-visible {
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: var(--focus-offset);
 }
 
 main {
