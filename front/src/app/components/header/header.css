@@ -14,11 +14,6 @@
   margin: 0;
 }
 
-.header a:focus-visible,
-.header button:focus-visible {
-  outline: var(--focus-width) solid var(--focus);
-  outline-offset: var(--focus-offset);
-}
 .logo {
   display: flex;
   align-items: center;
@@ -95,6 +90,7 @@
   font-weight: 700;
   cursor: pointer;
 }
+
 .dropdown-list {
   position: absolute;
   top: calc(100% + 8px);
@@ -119,8 +115,14 @@
   font-weight: 600;
   white-space: nowrap;
 }
+.header a:focus-visible,
+.header button:focus-visible {
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: var(--focus-offset);
+}
 
-.dropdown-list a:hover {
+.dropdown-list a:hover,
+.dropdown-button:hover {
   text-decoration: underline;
 }
 
