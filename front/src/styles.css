@@ -94,6 +94,10 @@
   --shadow-menu: rgba(0, 0, 0, 0.28); /* Menu Profil déroulant */
   --error: light-dark(#c62828, #ff8a80); /* Toujours avec icône + texte */
 
+  /* ---------- Mise en page ---------- */
+  /* Marge gauche/droite : 50px au minimum ; au-delà, elle grandit pour limiter le contenu à 1920px */
+  --page-margin: max(50px, (100% - 1920px) / 2);
+
   /* ---------- Focus (RGAA 10.7) ---------- */
   --focus-width: 3px;
   --focus-offset: 3px;
@@ -137,6 +141,13 @@
   }
 }
 
+/* Marge mobile */
+@media (max-width: 768px) {
+  :root {
+    --page-margin: 20px;
+  }
+}
+
 /* Bouton de thème (aria-pressed) : forcer un mode précis */
 :root[data-theme='light'] {
   color-scheme: light;
@@ -146,9 +157,14 @@
 }
 
 body {
+  margin: 0;
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-display);
+}
+
+main {
+  padding: 0 var(--page-margin);
 }
 
 h1 {

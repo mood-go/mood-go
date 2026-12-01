@@ -1,0 +1,74 @@
+<header class="header">
+  <a class="logo" routerLink="/" aria-label="Moodgo, retour à l'accueil">
+    <img ngSrc="/assets/images/icon/logo.svg" width="44" height="44" alt="" aria-hidden="true" />
+    <span class="logo-text">Moodgo</span>
+  </a>
+
+  <div class="header-end">
+    <nav class="desktop-nav" aria-label="Navigation principale">
+      <ul>
+        <li
+          #dropdown
+          class="dropdown"
+          (keydown.escape)="closeDirectories(); directoriesButton.focus()"
+        >
+          <button
+            #directoriesButton
+            type="button"
+            class="dropdown-button"
+            aria-controls="directories-list"
+            [attr.aria-expanded]="isDirectoriesOpen()"
+            (click)="toggleDirectories()"
+          >
+            <span class="icon icon-directory" aria-hidden="true"></span>
+            Annuaires
+          </button>
+          @if (isDirectoriesOpen()) {
+            <ul id="directories-list" class="dropdown-list">
+              <li><a routerLink="" (click)="closeDirectories()">Activités intérieures</a></li>
+              <li><a routerLink="" (click)="closeDirectories()">Activités extérieures</a></li>
+            </ul>
+          }
+        </li>
+      </ul>
+    </nav>
+
+    <div class="actions">
+      <button type="button" class="round-button theme-button" aria-label="Changer de thème">
+        <span class="icon icon-theme" aria-hidden="true"></span>
+      </button>
+      <a class="round-button login-button" routerLink="" aria-label="Se connecter">
+        <span class="icon icon-profile" aria-hidden="true"></span>
+      </a>
+    </div>
+
+    <nav
+      class="mobile-nav"
+      aria-label="Navigation principale"
+      (keydown.escape)="closeMenu(); menuButton.focus()"
+    >
+      <button
+        #menuButton
+        type="button"
+        class="round-button menu-button"
+        aria-label="Menu"
+        aria-controls="mobile-menu"
+        [attr.aria-expanded]="isMenuOpen()"
+        (click)="toggleMenu()"
+      >
+        <span class="menu-icon" aria-hidden="true"></span>
+      </button>
+
+      @if (isMenuOpen()) {
+        <div id="mobile-menu" class="mobile-menu">
+          <a #loginLink routerLink="" (click)="closeMenu()">Se connecter</a>
+          <p id="directories-title">Annuaires</p>
+          <ul aria-labelledby="directories-title">
+            <li><a routerLink="" (click)="closeMenu()">Activités intérieures</a></li>
+            <li><a routerLink="" (click)="closeMenu()">Activités extérieures</a></li>
+          </ul>
+        </div>
+      }
+    </nav>
+  </div>
+</header>
