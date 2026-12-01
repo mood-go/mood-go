@@ -25,8 +25,12 @@
           </button>
           @if (isDirectoriesOpen()) {
             <ul id="directories-list" class="dropdown-list">
-              <li><a routerLink="" (click)="closeDirectories()">Activités intérieures</a></li>
-              <li><a routerLink="" (click)="closeDirectories()">Activités extérieures</a></li>
+              <li>
+                <a routerLink="film-series" (click)="closeDirectories()">Activités intérieures</a>
+              </li>
+              <li>
+                <a routerLink="" (click)="closeDirectories()">Activités extérieures</a>
+              </li>
             </ul>
           }
         </li>
