@@ -1,4 +1,4 @@
-export type TvShow = {
+export type TvShowAndMovie = {
   adult: boolean;
   backdrop_path: string;
   id: string;
@@ -16,9 +16,9 @@ export type TvShow = {
   origin_country: string[];
 };
 
-export type TvShowResponse = {
+export type TvShowAndMovieResponse = {
   page: number;
-  results: TvShow[];
+  results: TvShowAndMovie[];
   total_pages: number;
   total_results: number;
 };
