@@ -21,6 +21,6 @@ const response = await firstValueFrom(
 #### Fetch postman example
 
 1. Choice your http method for example `GET`
-2. Pate your url : `https://api.themoviedb.org/3/params`
+2. Past your url : `https://api.themoviedb.org/3/params`
 3. Add in Headers the key `Authorization` and value `Bearer eyJ....`
    ![alt text](postman-fetch.png)

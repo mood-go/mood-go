@@ -3,13 +3,13 @@ import { Status } from '../models/status.model';
 import { firstValueFrom } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../environments/environment';
-import { TvShowAndMovie, TvShowAndMovieResponse } from '../models/tvShowAndMovie.model';
+import { TvShow, TvShowResponse } from '../models/tvShow.model';
 
 @Service()
 export class TvShowService {
   private readonly http = inject(HttpClient);
 
-  private readonly trending = signal<TvShowAndMovie[]>([]);
+  private readonly trending = signal<TvShow[]>([]);
   readonly trendingStatus = signal<Status>('loading');
 
   async getAllByTrending(): Promise<void> {
@@ -17,12 +17,9 @@ export class TvShowService {
     try {
       const headers = { Authorization: `Bearer ${environment.tmdbApiTokenAccess}` };
       const response = await firstValueFrom(
-        this.http.get<TvShowAndMovieResponse>(
-          `${environment.tbmdApiUrl}/trending/tv/day?language=fr-FR`,
-          {
-            headers,
-          },
-        ),
+        this.http.get<TvShowResponse>(`${environment.tbmdApiUrl}/trending/tv/day?language=fr-FR`, {
+          headers,
+        }),
       );
       this.trending.set(response.results);
       this.trendingStatus.set('success');
