@@ -1,0 +1,36 @@
+<fieldset id="activity-choice">
+  <legend id="legende-choice">Choisissez une activité</legend>
+  <label
+    ><input
+      [checked]="choiceActivity() === 'tv'"
+      type="radio"
+      name="activity "
+      id="tv"
+      (change)="selectChoice('tv')"
+    />Serie</label
+  >
+  <label
+    ><input
+      [checked]="choiceActivity() === 'movie'"
+      type="radio"
+      name="activity "
+      id="movie"
+      (change)="selectChoice('movie')"
+    />Film</label
+  >
+  <label
+    ><input
+      [checked]="choiceActivity() === 'book'"
+      type="radio"
+      name="activity "
+      id="book"
+      (change)="selectChoice('book')"
+    />Livre</label
+  >
+</fieldset>
+
+@for (tv of visibleTvShow(); track tv.id) {
+  <h2>{{ tv.name }}</h2>
+} @empty {
+  <p>test</p>
+}

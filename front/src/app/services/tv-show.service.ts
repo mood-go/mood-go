@@ -8,8 +8,7 @@ import { TvShow, TvShowResponse } from '../models/tvShow.model';
 @Service()
 export class TvShowService {
   private readonly http = inject(HttpClient);
-
-  private readonly trending = signal<TvShow[]>([]);
+  readonly trending = signal<TvShow[]>([]);
   readonly trendingStatus = signal<Status>('loading');
 
   async getAllByTrending(): Promise<void> {
