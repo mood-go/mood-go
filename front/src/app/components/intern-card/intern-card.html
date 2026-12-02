@@ -1,1 +1,43 @@
-<p>intern-card works!</p>
+<article class="card">
+  <div class="card-media">
+    <img
+      class="card-placeholder"
+      src="assets/images/icon/no-asset.svg"
+      alt=""
+      width="40"
+      height="40"
+    />
+  </div>
+
+  <div class="card-body">
+    <div class="card-content">
+      <p class="card-badge">Films / séries</p>
+      <h3 class="card-title">
+        <a class="card-link" routerLink="">[Titre]</a>
+      </h3>
+      <p class="card-desc">[Desc courte]</p>
+    </div>
+
+    <button
+      class="card-favorite"
+      type="button"
+      aria-pressed="false"
+      aria-label="Ajouter [Titre] aux favoris"
+    >
+      <img
+        class="card-favorite-icon"
+        src="assets/images/icon/favorite.svg"
+        alt=""
+        width="20"
+        height="20"
+      />
+      <img
+        class="card-favorite-icon-active"
+        src="assets/images/icon/favorite-yellow.svg"
+        alt=""
+        width="20"
+        height="20"
+      />
+    </button>
+  </div>
+</article>
