@@ -1,35 +1,59 @@
 export type Event = {
-    isLocatedAt:{
-        adresse:{
-                streetAddress:string[],
-                postalCode:string,
-                addressLocality:string,
-            }},
-    hasDescription:{
-                description:{
-                        fr:string,
-                     },
-                shortDescription:{
-                        fr:string,
-                     },
-                },
+    isLocatedAt: {
+        geo: {
+            latitude: number,
+            longitude: number,
+        }
+        adresse: {
+            streetAddress: string[],
+            postalCode: string,
+            addressLocality: string,
+        }
+    },
+    hasDescription: {
+        description: {
+            fr: string,
+        },
+        shortDescription: {
+            fr: string,
+        },
+    },
     type: string[],
-    hasContact:{
-                legalName:string,
-                email:string[],
-                telephone:string[],
-                homepage:string[],
-            },
-    uuid:string,
-    hasMainRepresentation:{
-                credit:string,
-                locator:string,
-    },}
+    hasContact: {
+        legalName: string,
+        email: string[],
+        telephone: string[],
+        homepage: string[],
+    },
+    uuid: string,
+    hasMainRepresentation: [
+        hasAnnotation: [
+            credit: string[],
+            rightsEndDate: string,
+        ],
+        hasRelatedRessource: [
+            locator: string[],
+        ],
+    ],
+    takesPlaceAt: [
+        endTime: string,
+        startDate: string,
+    ],
+    offers: [
+        pricesSpecification: [
+            minPrice: number,
+            priceCurrency: string,
+            maxPrice: number,
+            identifier: string,
+        ],],
 
-    export type EventResponse = {
-        object:{
-            total: number,
-            page: number,
-            page_size: number,
-            total_pages: number,
-        }}
+}
+
+
+export type EventResponse = {
+    object: Event[]
+    total: number,
+    page: number,
+    page_size: number,
+    total_pages: number,
+}
