@@ -30,9 +30,9 @@ export class TvShowService {
       this.trendingStatus.set('error');
     }
   }
+
   async getWithFilter(filter: Filter = filterDefault): Promise<void> {
     this.trendingStatus.set('loading');
-
     try {
       const headers = { Authorization: `Bearer ${environment.tmdbApiTokenAccess}` };
       const params: Record<string, string | number | boolean> = {
