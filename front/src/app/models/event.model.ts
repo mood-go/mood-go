@@ -51,7 +51,7 @@ export type Event = {
 
 
 export type EventResponse = {
-    objects: Event[]
+    objects: event[],
     meta: {
     total: number,
     page: number,
