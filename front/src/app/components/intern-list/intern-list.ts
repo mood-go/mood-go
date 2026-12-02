@@ -1,13 +1,11 @@
 import { Component, inject, signal, computed } from '@angular/core';
 import { TvShow } from '../../models/tvShow.model';
 import { TvShowService } from '../../services/tv-show.service';
-import { NgOptimizedImage } from '@angular/common';
 import { InternCard } from '../intern-card/intern-card';
-
-type Activity = 'tv' | 'movie' | 'book';
+import { Activity } from '../../models/filter.model';
 
 @Component({
-  imports: [NgOptimizedImage, InternCard],
+  imports: [InternCard],
   selector: 'app-intern-list',
   styleUrl: './intern-list.css',
   templateUrl: './intern-list.html',

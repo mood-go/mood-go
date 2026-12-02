@@ -5,8 +5,15 @@
   gap: 20px;
 }
 
+/* Écran moyen : 3 cartes par ligne */
+@media (max-width: 1150px) {
+  :host {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 /* Tablette : 2 cartes par ligne */
-@media (max-width: 1024px) {
+@media (max-width: 950px) {
   :host {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

@@ -1,7 +1,8 @@
-/* ---------- Carte ---------- */
 .card {
   position: relative;
   box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
   height: 100%;
   overflow: hidden;
   border: 1px solid var(--border);
@@ -17,14 +18,19 @@
 .card-media {
   display: grid;
   place-items: center;
-  aspect-ratio: 16 / 9;
   background: var(--surface-raised);
+  position: relative;
+  width: 100%;
+  aspect-ratio: 280 / 156;
 }
-
+.card-media img {
+  object-fit: cover;
+  object-position: center;
+}
 .card-body {
   display: flex;
-  align-items: center;
-  gap: 16px;
+  align-items: flex-start;
+  flex: 1;
   padding: 14px 16px 16px;
 }
 
@@ -46,6 +52,7 @@
 
 .card-title {
   margin: 6px 0 4px;
+  padding-right: 64px;
   font-size: var(--fs-h2);
   line-height: 1.25;
 }
@@ -68,6 +75,11 @@
   color: var(--text-secondary);
   font-size: var(--fs-card-desc);
   line-height: 1.45;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+  overflow: hidden;
 }
 
 .card:hover .card-body {
@@ -79,10 +91,10 @@
 }
 
 .card-favorite {
-  position: relative;
+  position: absolute;
+  right: 16px;
   z-index: 1;
   display: grid;
-  flex-shrink: 0;
   place-items: center;
   width: 48px;
   height: 48px;

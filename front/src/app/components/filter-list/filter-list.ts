@@ -2,7 +2,7 @@ import { Component, inject, computed, signal } from '@angular/core';
 import { TvShowService } from '../../services/tv-show.service';
 import { TvShow } from '../../models/tvShow.model';
 import { JsonPipe } from '@angular/common';
-type Activity = 'tv' | 'movie' | 'book';
+import { Activity } from '../../models/filter.model';
 
 @Component({
   imports: [JsonPipe],

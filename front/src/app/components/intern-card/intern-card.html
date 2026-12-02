@@ -2,10 +2,10 @@
   <div class="card-media">
     <img
       class="card-placeholder"
-      src="assets/images/icon/no-asset.svg"
-      alt=""
-      width="40"
-      height="40"
+      fill
+      sizes="(max-width: 768px) 100vw, 50vw"
+      [ngSrc]="`${base_url}${tv().backdrop_path}`"
+      [alt]="tv().name"
     />
   </div>
 
@@ -13,9 +13,9 @@
     <div class="card-content">
       <p class="card-badge">Films / séries</p>
       <h3 class="card-title">
-        <a class="card-link" routerLink="">[Titre]</a>
+        <a class="card-link" routerLink="">{{ tv().name }}</a>
       </h3>
-      <p class="card-desc">[Desc courte]</p>
+      <p class="card-desc">{{ tv().overview }}</p>
     </div>
 
     <button

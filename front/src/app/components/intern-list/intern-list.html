@@ -1,5 +1,5 @@
 @for (tv of visibleTvShow(); track tv.id) {
-  <app-intern-card />
+  <app-intern-card [tv]="tv" />
 } @empty {
   <p>Indisponible !</p>
 }
