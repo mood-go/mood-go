@@ -3,6 +3,7 @@ import { TvShow } from '../../models/tvShow.model';
 import { TvShowService } from '../../services/tv-show.service';
 import { InternCard } from '../intern-card/intern-card';
 import { Activity } from '../../models/filter.model';
+import { GenreService } from '../../services/genre.service';
 
 @Component({
   imports: [InternCard],
@@ -13,7 +14,6 @@ import { Activity } from '../../models/filter.model';
 export class InternList {
   tvShowApi = inject(TvShowService);
   trending = signal<TvShow[]>([]);
-  choiceActivity = signal<Activity>('tv');
 
   constructor() {
     this.tvShowApi.getAllByTrending();
@@ -23,8 +23,4 @@ export class InternList {
     const tvShow = this.tvShowApi.trending();
     return tvShow;
   });
-
-  selectChoice(choice: Activity) {
-    this.choiceActivity.set(choice);
-  }
 }

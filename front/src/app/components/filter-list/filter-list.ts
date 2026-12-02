@@ -3,6 +3,8 @@ import { TvShowService } from '../../services/tv-show.service';
 import { TvShow } from '../../models/tvShow.model';
 import { JsonPipe } from '@angular/common';
 import { Activity } from '../../models/filter.model';
+import { GenreService } from '../../services/genre.service';
+import { Genre } from '../../models/genre.model';
 
 @Component({
   imports: [JsonPipe],
@@ -11,20 +13,22 @@ import { Activity } from '../../models/filter.model';
   templateUrl: './filter-list.html',
 })
 export class FilterList {
-  tvShowApi = inject(TvShowService);
-  trending = signal<TvShow[]>([]);
   choiceActivity = signal<Activity>('tv');
+  mediaGenre = inject(GenreService);
+  genreService = this.mediaGenre.genres();
+  genre = signal<Genre[]>([]);
 
+  //a mettre dans le service
   constructor() {
-    this.tvShowApi.getAllByTrending();
+    this.mediaGenre.getGenres(this.choiceActivity());
   }
-
-  visibleTvShow = computed(() => {
-    const tvShow = this.tvShowApi.trending();
-    return tvShow;
-  });
 
   selectChoice(choice: Activity) {
     this.choiceActivity.set(choice);
   }
+
+  visibleGenre = computed(() => {
+    const genre = this.mediaGenre.genres();
+    return genre;
+  });
 }
