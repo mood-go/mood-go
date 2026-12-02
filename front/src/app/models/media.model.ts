@@ -9,7 +9,7 @@ export type MediaDetails = {
   releaseDate: string | null;
   duration: {
     duration: number;
-    type: 'min' | 'pages' | 'saisons';
+    type: 'min' | 'page(s)' | 'saison(s)';
   } | null;
   description: string | null;
   providerUrl: string | null;
