@@ -7,7 +7,7 @@ import { PageDetails } from './components/page-details/page-details';
 export const routes: Routes = [
   { path: '', component: Home },
   {
-    path: 'evenement/details/:id',
+    path: 'evenement/details/:type/:id',
     component: PageDetails,
   },
   { path: 'film-series', component: MovieTvShowList },

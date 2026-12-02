@@ -1,3 +1,5 @@
+import { Company, Genre, ProductionCountry, SpokenLanguage } from './movieAndTvShow.model';
+
 export type TvShow = {
   softcore: boolean;
   adult: boolean;
@@ -22,4 +24,82 @@ export type TvShowResponse = {
   results: TvShow[];
   total_pages: number;
   total_results: number;
+};
+
+export type Creator = {
+  id: number;
+  credit_id: string;
+  name: string;
+  original_name: string;
+  gender: number;
+  profile_path: string | null;
+};
+
+export type Episode = {
+  id: number;
+  name: string;
+  overview: string;
+  vote_average: number;
+  vote_count: number;
+  air_date: string | null;
+  episode_number: number;
+  episode_type: string;
+  production_code: string;
+  runtime: number | null;
+  season_number: number;
+  show_id: number;
+  still_path: string | null;
+};
+
+export type Season = {
+  air_date: string | null;
+  episode_count: number;
+  id: number;
+  name: string;
+  overview: string;
+  poster_path: string | null;
+  season_number: number;
+  vote_average: number;
+};
+
+export type TvShowStatus =
+  'Returning Series' | 'Planned' | 'In Production' | 'Ended' | 'Canceled' | 'Pilot';
+
+export type TvShowType =
+  'Documentary' | 'News' | 'Miniseries' | 'Reality' | 'Scripted' | 'Talk Show' | 'Video';
+
+export type TvShowDetails = {
+  adult: boolean;
+  backdrop_path: string | null;
+  created_by: Creator[];
+  episode_run_time: number[];
+  first_air_date: string;
+  genres: Genre[];
+  homepage: string;
+  id: number;
+  in_production: boolean;
+  languages: string[];
+  last_air_date: string | null;
+  last_episode_to_air: Episode | null;
+  name: string;
+  next_episode_to_air: Episode | null;
+  networks: Company[];
+  number_of_episodes: number;
+  number_of_seasons: number;
+  origin_country: string[];
+  original_language: string;
+  original_name: string;
+  overview: string;
+  popularity: number;
+  poster_path: string | null;
+  production_companies: Company[];
+  production_countries: ProductionCountry[];
+  seasons: Season[];
+  softcore: boolean;
+  spoken_languages: SpokenLanguage[];
+  status: TvShowStatus;
+  tagline: string;
+  type: TvShowType;
+  vote_average: number;
+  vote_count: number;
 };
