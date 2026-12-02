@@ -4,7 +4,7 @@ export type Event = {
             latitude: number,
             longitude: number,
         }
-        adresse: {
+        adress: {
             streetAddress: string[],
             postalCode: string,
             addressLocality: string,
@@ -12,19 +12,19 @@ export type Event = {
     },
     hasDescription: {
         description: {
-            fr: string,
+            '@fr': string,
         },
         shortDescription: {
-            fr: string,
+            '@fr': string,
         },
     },
     type: string[],
-    hasContact: {
+    hasContact: [
         legalName: string,
         email: string[],
         telephone: string[],
         homepage: string[],
-    },
+    ],
     uuid: string,
     hasMainRepresentation: [
         hasAnnotation: [
@@ -35,25 +35,26 @@ export type Event = {
             locator: string[],
         ],
     ],
-    takesPlaceAt: [
+    takesPlaceAt: {
         endTime: string,
         startDate: string,
-    ],
-    offers: [
-        pricesSpecification: [
+    },
+    offers: [{
+        pricesSpecification: [{
             minPrice: number,
             priceCurrency: string,
             maxPrice: number,
             identifier: string,
-        ],],
+        },],},],
 
 }
 
 
 export type EventResponse = {
-    object: Event[]
+    objects: Event[]
+    meta: {
     total: number,
     page: number,
     page_size: number,
     total_pages: number,
-}
+},}
