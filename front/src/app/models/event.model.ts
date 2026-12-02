@@ -1,22 +1,24 @@
 export type Event = {
     isLocatedAt:{
         adresse:{
-                streetAddress:string,
+                streetAddress:string[],
                 postalCode:string,
                 addressLocality:string,
-            }}
-    description:{
-                fr:string,
-            },
-     shortDescription:{
-                fr:string,
-            },
-    type: string,
+            }},
+    hasDescription:{
+                description:{
+                        fr:string,
+                     },
+                shortDescription:{
+                        fr:string,
+                     },
+                },
+    type: string[],
     hasContact:{
                 legalName:string,
-                email:string,
-                telephone:string,
-                homepage:string,
+                email:string[],
+                telephone:string[],
+                homepage:string[],
             },
     uuid:string,
     hasMainRepresentation:{
@@ -25,8 +27,9 @@ export type Event = {
     },}
 
     export type EventResponse = {
-        page: number;
-        results: Event[];
-        total_pages: number;
-        total_results: number;
-    };
+        object:{
+            total: number,
+            page: number,
+            page_size: number,
+            total_pages: number,
+        }}
