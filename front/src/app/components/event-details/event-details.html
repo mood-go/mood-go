@@ -25,13 +25,19 @@
     <p class="details__meta">
       @if (mediaDetails().author; as author) {
         <span class="details__director">{{ author.type }} : {{ author.name.join(', ') }}</span>
-        <span aria-hidden="true">·</span>
       }
-      <time [dateTime]="mediaDetails().releaseDate">{{ mediaDetails().releaseDate }}</time>
-      <span aria-hidden="true">·</span>
-      <time [dateTime]="mediaDetails().duration?.duration"
-        >{{ mediaDetails().duration?.duration }} {{ mediaDetails().duration?.type }}</time
-      >
+      @if (mediaDetails().releaseDate; as releaseDate) {
+        @if (mediaDetails().author) {
+          <span aria-hidden="true">·</span>
+        }
+        <time [dateTime]="releaseDate">{{ releaseDate }}</time>
+      }
+      @if (mediaDetails().duration; as duration) {
+        @if (mediaDetails().author || mediaDetails().releaseDate) {
+          <span aria-hidden="true">·</span>
+        }
+        <span>{{ duration.duration }} {{ duration.type }}</span>
+      }
     </p>
 
     <p class="details__rating">
