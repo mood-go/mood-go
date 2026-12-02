@@ -21,7 +21,7 @@ export class MovieService {
       const headers = { Authorization: `Bearer ${environment.tmdbApiTokenAccess}` };
       const response = await firstValueFrom(
         this.http.get<MovieResponse>(
-          `${environment.tmdbdApiUrl}/trending/movie/day?language=fr-FR`,
+          `${environment.tmdbApiUrl}/trending/movie/day?language=fr-FR`,
           {
             headers,
           },
@@ -41,7 +41,7 @@ export class MovieService {
       const headers = { Authorization: `Bearer ${environment.tmdbApiTokenAccess}` };
       const response = await firstValueFrom(
         this.http.get<unknown>(
-          `${environment.tmdbdApiUrl}/movie/${id()}?language=fr-FR&append_to_response=credits,watch/providers`,
+          `${environment.tmdbApiUrl}/movie/${id()}?language=fr-FR&append_to_response=credits,watch/providers`,
           {
             headers,
           },
