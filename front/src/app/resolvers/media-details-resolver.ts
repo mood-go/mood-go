@@ -1,18 +1,11 @@
-import {
-  ActivatedRouteSnapshot,
-  RedirectCommand,
-  ResolveFn,
-  Router,
-} from '@angular/router';
+import { ActivatedRouteSnapshot, RedirectCommand, ResolveFn, Router } from '@angular/router';
 import { MediaDetails } from '../models/media.model';
 import { inject } from '@angular/core';
 import { MovieService } from '../services/movie.service';
 import { TvShowService } from '../services/tv-show.service';
 import { catchError, of } from 'rxjs';
 
-export const mediaDetailsResolver: ResolveFn<MediaDetails> = (
-  route: ActivatedRouteSnapshot,
-) => {
+export const mediaDetailsResolver: ResolveFn<MediaDetails> = (route: ActivatedRouteSnapshot) => {
   const router = inject(Router);
   const notFound = new RedirectCommand(router.parseUrl('/page-introuvable'));
   const movieService = inject(MovieService);
@@ -32,13 +25,13 @@ export const mediaDetailsResolver: ResolveFn<MediaDetails> = (
           return of(notFound);
         }),
       );
-    // case 'serie':
-    // return tvShowService.getById(id).pipe(
-    //   catchError((error) => {
-    //     console.error(error);
-    //     return of(new RedirectCommand(router.parseUrl('page-introuvable')));
-    //   }),
-    // );
+    case 'serie':
+      return tvShowService.getById(id).pipe(
+        catchError((error) => {
+          console.error(error);
+          return of(notFound);
+        }),
+      );
     default:
       return notFound;
   }
