@@ -1,16 +1,19 @@
-import { inject, Service, signal } from '@angular/core';
+import { inject, Service, Signal, signal } from '@angular/core';
 import { Status } from '../models/status.model';
 import { firstValueFrom } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../environments/environment';
-import { Movie, MovieResponse } from '../models/movie.model';
+import { isMovieDetails, Movie, MovieDetails, MovieResponse } from '../models/movie.model';
 
 @Service()
 export class MovieService {
   private readonly http = inject(HttpClient);
 
-  private readonly trending = signal<Movie[]>([]);
+  readonly trending = signal<Movie[]>([]);
   readonly trendingStatus = signal<Status>('loading');
+
+  readonly details = signal<MovieDetails | null>(null);
+  readonly detailsStatus = signal<Status>('loading');
 
   async getAllByTrending(): Promise<void> {
     this.trendingStatus.set('loading');
@@ -26,10 +29,31 @@ export class MovieService {
       );
       this.trending.set(response.results);
       this.trendingStatus.set('success');
-      console.log(response);
     } catch (e) {
       console.error(e);
       this.trendingStatus.set('error');
+    }
+  }
+
+  async getById(id: Signal<string>): Promise<void> {
+    this.detailsStatus.set('loading');
+    try {
+      const headers = { Authorization: `Bearer ${environment.tmdbApiTokenAccess}` };
+      const response = await firstValueFrom(
+        this.http.get<unknown>(`${environment.tbmdApiUrl}/movie/${id()}?language=fr-FR`, {
+          headers,
+        }),
+      );
+      if (isMovieDetails(response)) {
+        this.details.set(response);
+        this.detailsStatus.set('success');
+      } else {
+        console.error("Ceci n'est pas un film");
+        this.detailsStatus.set('error');
+      }
+    } catch (e) {
+      console.error(e);
+      this.detailsStatus.set('error');
     }
   }
 }
