@@ -36,6 +36,24 @@ export type Collection = {
 export type MovieStatus =
   'Rumored' | 'Planned' | 'In Production' | 'Post Production' | 'Released' | 'Canceled';
 
+export type Credits = {
+  crew: {
+    name: string;
+    job: string;
+  }[];
+  cast: {
+    name: string;
+  }[];
+};
+
+export type WatchProviders = {
+  results: {
+    FR?: {
+      link: string;
+    };
+  };
+};
+
 export type MovieDetails = {
   adult: boolean;
   backdrop_path: string | null;
@@ -64,7 +82,52 @@ export type MovieDetails = {
   video: boolean;
   vote_average: number;
   vote_count: number;
+  credits: Credits;
+  'watch/providers': WatchProviders;
 };
+
+function isCrewMember(value: unknown): value is Credits['crew'][number] {
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    'name' in value &&
+    typeof value.name === 'string' &&
+    'job' in value &&
+    typeof value.job === 'string'
+  );
+}
+
+function isCastMember(value: unknown): value is Credits['cast'][number] {
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    'name' in value &&
+    typeof value.name === 'string'
+  );
+}
+
+function isCredits(value: unknown): value is Credits {
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    'crew' in value &&
+    Array.isArray(value.crew) &&
+    value.crew.every(isCrewMember) &&
+    'cast' in value &&
+    Array.isArray(value.cast) &&
+    value.cast.every(isCastMember)
+  );
+}
+
+function isWatchProvider(value: unknown): value is WatchProviders {
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    'results' in value &&
+    typeof value.results === 'object' &&
+    value.results !== null
+  );
+}
 
 export function isMovieDetails(value: unknown): value is MovieDetails {
   return (
@@ -73,6 +136,10 @@ export function isMovieDetails(value: unknown): value is MovieDetails {
     'id' in value &&
     typeof value.id === 'number' &&
     'title' in value &&
-    typeof value.title === 'string'
+    typeof value.title === 'string' &&
+    'credits' in value &&
+    isCredits(value.credits) &&
+    'watch/providers' in value &&
+    isWatchProvider(value['watch/providers'])
   );
 }
