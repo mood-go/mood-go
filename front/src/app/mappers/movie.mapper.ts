@@ -2,7 +2,7 @@ import { environment } from '../../environments/environment';
 import { MediaDetails } from '../models/media.model';
 import { MovieDetails } from '../models/movie.model';
 
-const FALLBACK_IMAGE_URL = '/assets/images/icon/no-asset.svg';
+const FALLBACK_IMAGE_URL = '/assets/images/icon/no-assset.svg';
 
 function getImageUrl(movie: MovieDetails): string {
   if (movie.poster_path) {

@@ -17,6 +17,6 @@
 export const environment = {
   production: false,
   tmdbApiTokenAccess: 'ey...',
-  tmdbdApiUrl: 'https://api.themoviedb.org/3/',
+  tmdbApiUrl: 'https://api.themoviedb.org/3/',
 };
 ```
