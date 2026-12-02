@@ -1,4 +1,12 @@
-import { Company, Genre, ProductionCountry, SpokenLanguage } from './movieAndTvShow.model';
+import {
+  Company,
+  Genre,
+  isCastMember,
+  isWatchProvider,
+  ProductionCountry,
+  SpokenLanguage,
+  WatchProviders,
+} from './movieAndTvShow.model';
 
 export type Movie = {
   adult: boolean;
@@ -46,13 +54,6 @@ export type Credits = {
   }[];
 };
 
-export type WatchProviders = {
-  results: {
-    FR?: {
-      link: string;
-    };
-  };
-};
 
 export type MovieDetails = {
   adult: boolean;
@@ -97,15 +98,6 @@ function isCrewMember(value: unknown): value is Credits['crew'][number] {
   );
 }
 
-function isCastMember(value: unknown): value is Credits['cast'][number] {
-  return (
-    typeof value === 'object' &&
-    value !== null &&
-    'name' in value &&
-    typeof value.name === 'string'
-  );
-}
-
 function isCredits(value: unknown): value is Credits {
   return (
     typeof value === 'object' &&
@@ -116,16 +108,6 @@ function isCredits(value: unknown): value is Credits {
     'cast' in value &&
     Array.isArray(value.cast) &&
     value.cast.every(isCastMember)
-  );
-}
-
-function isWatchProvider(value: unknown): value is WatchProviders {
-  return (
-    typeof value === 'object' &&
-    value !== null &&
-    'results' in value &&
-    typeof value.results === 'object' &&
-    value.results !== null
   );
 }
 

@@ -20,3 +20,34 @@ export type SpokenLanguage = {
   iso_639_1: string;
   name: string;
 };
+
+export type CastMember = {
+  name: string;
+};
+
+export type WatchProviders = {
+  results: {
+    FR?: {
+      link: string;
+    };
+  };
+};
+
+export function isCastMember(value: unknown): value is CastMember {
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    'name' in value &&
+    typeof value.name === 'string'
+  );
+}
+
+export function isWatchProvider(value: unknown): value is WatchProviders {
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    'results' in value &&
+    typeof value.results === 'object' &&
+    value.results !== null
+  );
+}
