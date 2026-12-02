@@ -17,7 +17,7 @@ export class TvShowService {
     try {
       const headers = { Authorization: `Bearer ${environment.tmdbApiTokenAccess}` };
       const response = await firstValueFrom(
-        this.http.get<TvShowResponse>(`${environment.tbmdApiUrl}/trending/tv/day?language=fr-FR`, {
+        this.http.get<TvShowResponse>(`${environment.tmdbdApiUrl}/trending/tv/day?language=fr-FR`, {
           headers,
         }),
       );
