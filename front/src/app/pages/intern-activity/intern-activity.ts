@@ -1,8 +1,8 @@
 import { Component } from '@angular/core';
-import { MovieTvShowList } from '../../components/movie-tv-show-list/movie-tv-show-list';
-
+import { FilterList } from '../../components/filter-list/filter-list';
+import { InternList } from '../../components/intern-list/intern-list';
 @Component({
-  imports: [MovieTvShowList],
+  imports: [FilterList, InternList],
   selector: 'app-intern-activity',
   styleUrl: './intern-activity.css',
   templateUrl: './intern-activity.html',

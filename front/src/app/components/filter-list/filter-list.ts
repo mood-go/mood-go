@@ -1,16 +1,16 @@
 import { Component, inject, computed, signal } from '@angular/core';
 import { TvShowService } from '../../services/tv-show.service';
 import { TvShow } from '../../models/tvShow.model';
-import { NgOptimizedImage } from '@angular/common';
-import { Activity } from '../../models/activity.model';
 import { JsonPipe } from '@angular/common';
+type Activity = 'tv' | 'movie' | 'book';
+
 @Component({
-  imports: [NgOptimizedImage, JsonPipe],
-  selector: 'app-movie-tv-show-list',
-  styleUrl: './movie-tv-show-list.css',
-  templateUrl: './movie-tv-show-list.html',
+  imports: [JsonPipe],
+  selector: 'app-filter-list',
+  styleUrl: './filter-list.css',
+  templateUrl: './filter-list.html',
 })
-export class MovieTvShowList {
+export class FilterList {
   tvShowApi = inject(TvShowService);
   trending = signal<TvShow[]>([]);
   choiceActivity = signal<Activity>('tv');

@@ -29,8 +29,4 @@
   >
 </fieldset>
 
-@for (tv of visibleTvShow(); track tv.id) {
-  <h2>{{ tv.name }}</h2>
-} @empty {
-  <p>test</p>
-}
+<pre>{{ choiceActivity() | json }}</pre>

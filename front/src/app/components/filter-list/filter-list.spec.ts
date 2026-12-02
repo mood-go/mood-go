@@ -1,16 +1,16 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { MovieTvShowList } from './movie-tv-show-list';
+import { FilterList } from './filter-list';
 
-describe('MovieTvShowList', () => {
-  let component: MovieTvShowList;
-  let fixture: ComponentFixture<MovieTvShowList>;
+describe('FilterList', () => {
+  let component: FilterList;
+  let fixture: ComponentFixture<FilterList>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [MovieTvShowList],
+      imports: [FilterList],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(MovieTvShowList);
+    fixture = TestBed.createComponent(FilterList);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });
