@@ -14,7 +14,7 @@
   gap: 1rem;
   grid-template-columns: minmax(0, 1fr);
   grid-template-areas:
-    'video'
+    'image'
     'head'
     'summary'
     'casting'
@@ -24,8 +24,8 @@
   font-family: var(--font-body);
 }
 
-.details__video {
-  grid-area: video;
+.details__image {
+  grid-area: image;
 }
 .details__head {
   grid-area: head;
@@ -43,18 +43,19 @@
   grid-area: watch;
 }
 
-/* --- Vidéo : ratio 16/9 qui s'adapte à la largeur --- */
-.details__video {
+/* --- Image : ratio 16/9 qui s'adapte à la largeur --- */
+.details__image {
   aspect-ratio: 16 / 9;
   border-radius: 1rem;
   overflow: hidden;
   background: var(--surface-raised);
 }
 
-.details__video iframe {
+.details__image img {
+  display: block;
   width: 100%;
   height: 100%;
-  border: 0;
+  object-fit: cover;
 }
 
 /* --- En-tête --- */
@@ -225,9 +226,9 @@
     grid-template-columns: minmax(0, 2fr) minmax(16rem, 1fr);
     grid-template-rows: auto auto 1fr auto auto;
     grid-template-areas:
-      'video watch'
-      'video casting'
-      'video idea'
+      'image watch'
+      'image casting'
+      'image idea'
       'head .'
       'summary .';
     column-gap: 1.75rem;
