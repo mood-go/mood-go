@@ -1,9 +1,11 @@
-import { inject, Service, Signal, signal } from '@angular/core';
+import { inject, Service, signal } from '@angular/core';
 import { Status } from '../models/status.model';
-import { firstValueFrom } from 'rxjs';
+import { firstValueFrom, map, Observable } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../environments/environment';
-import { isMovieDetails, Movie, MovieDetails, MovieResponse } from '../models/movie.model';
+import { isMovieDetails, Movie, MovieResponse } from '../models/movie.model';
+import { MediaDetails } from '../models/media.model';
+import { toMovieMediaDetails } from '../mappers/movie.mapper';
 
 @Service()
 export class MovieService {
@@ -11,9 +13,6 @@ export class MovieService {
 
   readonly trending = signal<Movie[]>([]);
   readonly trendingStatus = signal<Status>('loading');
-
-  readonly details = signal<MovieDetails | null>(null);
-  readonly detailsStatus = signal<Status>('loading');
 
   async getAllByTrending(): Promise<void> {
     this.trendingStatus.set('loading');
@@ -35,28 +34,22 @@ export class MovieService {
     }
   }
 
-  async getById(id: Signal<string>): Promise<void> {
-    this.detailsStatus.set('loading');
-    try {
-      const headers = { Authorization: `Bearer ${environment.tmdbApiTokenAccess}` };
-      const response = await firstValueFrom(
-        this.http.get<unknown>(
-          `${environment.tmdbApiUrl}/movie/${id()}?language=fr-FR&append_to_response=credits,watch/providers`,
-          {
-            headers,
-          },
-        ),
+  getById(id: string): Observable<MediaDetails> {
+    const headers = { Authorization: `Bearer ${environment.tmdbApiTokenAccess}` };
+    return this.http
+      .get<unknown>(
+        `${environment.tmdbApiUrl}/movie/${id}?language=fr-FR&append_to_response=credits,watch/providers`,
+        {
+          headers,
+        },
+      )
+      .pipe(
+        map((response) => {
+          if (!isMovieDetails(response)) {
+            throw new Error(`Réponse invalide pour le film ${id}`);
+          }
+          return toMovieMediaDetails(response);
+        }),
       );
-      if (isMovieDetails(response)) {
-        this.details.set(response);
-        this.detailsStatus.set('success');
-      } else {
-        console.error("Ceci n'est pas un film");
-        this.detailsStatus.set('error');
-      }
-    } catch (e) {
-      console.error(e);
-      this.detailsStatus.set('error');
-    }
   }
 }
