@@ -10,7 +10,5 @@ import { MediaDetails } from '../../models/media.model';
   templateUrl: './page-details.html',
 })
 export class PageDetails {
-  type = input();
-  id = input.required<string>();
   mediaDetails = input.required<MediaDetails>();
 }
