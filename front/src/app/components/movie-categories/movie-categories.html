@@ -1,0 +1,6 @@
+<section>
+
+    @for(category of movieCategories; track $index){
+      <app-select-button [name]="category.nameType" [methode]="category.methodeType"></app-select-button>
+    }
+</section>
