@@ -2,7 +2,7 @@
   <legend id="legende-choice">Choisissez vos filtres</legend>
   <label
     ><input
-      [checked]="choiceActivity() === 'tv'"
+      [checked]="filter().activity === 'tv'"
       type="radio"
       name="activity "
       id="tv"
@@ -11,7 +11,7 @@
   >
   <label
     ><input
-      [checked]="choiceActivity() === 'movie'"
+      [checked]="filter().activity === 'movie'"
       type="radio"
       name="activity "
       id="movie"
@@ -20,7 +20,7 @@
   >
   <label
     ><input
-      [checked]="choiceActivity() === 'book'"
+      [checked]="filter().activity === 'book'"
       type="radio"
       name="activity "
       id="book"
@@ -31,8 +31,12 @@
 
 <fieldset id="genre-choice">
   <legend>Choisissez un ou plusieurs genres</legend>
-  @for (test of visibleGenre(); track test.name) {
-    <label><input type="checkbox" name="genre" value="{{ test.id }}" />{{ test.name }}</label>
+  @for (genre of visibleGenre(); track genre.name) {
+    <label
+      ><input #box type="checkbox" name="genre" (change)="toggleGenre(genre.id, box.checked)" />{{
+        genre.name
+      }}</label
+    >
   } @empty {
     <p>RIEN !!!!</p>
   }
@@ -54,4 +58,5 @@
   <option value="original_name.desc">Titre original (Z → A)</option>
 </select> -->
 
-<pre>{{ choiceActivity() | json }}</pre>
+<pre>{{ filter().activity | json }}</pre>
+<pre>{{ filter().typeGenre | json }}</pre>

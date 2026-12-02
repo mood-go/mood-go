@@ -4,25 +4,27 @@
       class="card-placeholder"
       fill
       sizes="(max-width: 768px) 100vw, 50vw"
-      [ngSrc]="`${base_url}${tv().backdrop_path}`"
-      [alt]="tv().name"
+      [ngSrc]="`${base_url}${media().backdrop_path}`"
+      [alt]="media().name"
     />
   </div>
 
   <div class="card-body">
     <div class="card-content">
-      <p class="card-badge">Films / séries</p>
+      @for (name of genreName(); track name) {
+        <p class="card-badge">{{ name }}</p>
+      }
       <h3 class="card-title">
-        <a class="card-link" routerLink="">{{ tv().name }}</a>
+        <a class="card-link" routerLink="">{{ media().name }}</a>
       </h3>
-      <p class="card-desc">{{ tv().overview }}</p>
+      <p class="card-desc">{{ media().overview }}</p>
     </div>
 
     <button
       class="card-favorite"
       type="button"
       aria-pressed="false"
-      aria-label="Ajouter [Titre] aux favoris"
+      aria-label="Ajouter '{{ media().name }}' aux favoris"
     >
       <img
         class="card-favorite-icon"

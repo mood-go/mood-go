@@ -2,7 +2,7 @@ import { Component, inject, signal, computed } from '@angular/core';
 import { TvShow } from '../../models/tvShow.model';
 import { TvShowService } from '../../services/tv-show.service';
 import { InternCard } from '../intern-card/intern-card';
-import { Activity } from '../../models/filter.model';
+import { Activity, Filter, filterDefault } from '../../models/filter.model';
 import { GenreService } from '../../services/genre.service';
 
 @Component({
@@ -14,13 +14,16 @@ import { GenreService } from '../../services/genre.service';
 export class InternList {
   tvShowApi = inject(TvShowService);
   trending = signal<TvShow[]>([]);
+  genreService = inject(GenreService);
+  mediaGenre = this.genreService.genres();
+  filter = signal<Filter>(filterDefault);
 
   constructor() {
-    this.tvShowApi.getAllByTrending();
+    this.tvShowApi.getWithFilter(this.filter());
   }
 
-  visibleTvShow = computed(() => {
-    const tvShow = this.tvShowApi.trending();
-    return tvShow;
+  visibleFilteredMedia = computed(() => {
+    const filteredMedia = this.tvShowApi.filtered();
+    return filteredMedia;
   });
 }

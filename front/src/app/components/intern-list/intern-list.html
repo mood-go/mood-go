@@ -1,5 +1,5 @@
-@for (tv of visibleTvShow(); track tv.id) {
-  <app-intern-card [tv]="tv" />
+@for (media of visibleFilteredMedia(); track media.id) {
+  <app-intern-card [media]="media" />
 } @empty {
-  <p>Indisponible !</p>
+  <h2>Votre sélection est trop précise, rien ne correspond !</h2>
 }

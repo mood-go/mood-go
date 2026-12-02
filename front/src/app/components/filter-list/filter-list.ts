@@ -1,10 +1,8 @@
 import { Component, inject, computed, signal } from '@angular/core';
-import { TvShowService } from '../../services/tv-show.service';
-import { TvShow } from '../../models/tvShow.model';
 import { JsonPipe } from '@angular/common';
-import { Activity } from '../../models/filter.model';
+import { Activity, Filter, filterDefault } from '../../models/filter.model';
 import { GenreService } from '../../services/genre.service';
-import { Genre } from '../../models/genre.model';
+import { TvShowService } from '../../services/tv-show.service';
 
 @Component({
   imports: [JsonPipe],
@@ -13,22 +11,35 @@ import { Genre } from '../../models/genre.model';
   templateUrl: './filter-list.html',
 })
 export class FilterList {
-  choiceActivity = signal<Activity>('tv');
-  mediaGenre = inject(GenreService);
-  genreService = this.mediaGenre.genres();
-  genre = signal<Genre[]>([]);
-
+  genreService = inject(GenreService);
+  filter = signal<Filter>(filterDefault);
+  tvShowService = inject(TvShowService);
   //a mettre dans le service
   constructor() {
-    this.mediaGenre.getGenres(this.choiceActivity());
+    this.genreService.getGenres(this.filter().activity);
   }
 
   selectChoice(choice: Activity) {
-    this.choiceActivity.set(choice);
+    this.filter.update((el) => ({ ...el, activity: choice }));
+    this.applyFilter();
   }
 
+  toggleGenre(id: number, checked: boolean) {
+    if (checked) {
+      this.filter.update((el) => ({ ...el, typeGenre: [...el.typeGenre, id] }));
+    } else {
+      this.filter.update((el) => ({
+        ...el,
+        typeGenre: el.typeGenre.filter((genreId) => genreId !== id),
+      }));
+    }
+    this.applyFilter();
+  }
+  private applyFilter() {
+    this.tvShowService.getWithFilter(this.filter());
+  }
   visibleGenre = computed(() => {
-    const genre = this.mediaGenre.genres();
+    const genre = this.genreService.genres();
     return genre;
   });
 }

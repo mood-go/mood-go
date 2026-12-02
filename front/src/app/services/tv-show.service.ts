@@ -42,7 +42,7 @@ export class TvShowService {
         include_adult: false,
       };
       if (filter.typeGenre.length > 0) {
-        params['with_genres'] = filter.typeGenre.join('|');
+        params['with_genres'] = filter.typeGenre.join(',');
       }
       const response = await firstValueFrom(
         this.http.get<TvShowResponse>(`${environment.tmdbdApiUrl}/discover/${filter.activity}`, {
