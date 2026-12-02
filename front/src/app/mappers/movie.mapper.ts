@@ -1,18 +1,6 @@
-import { environment } from '../../environments/environment';
 import { MediaDetails } from '../models/media.model';
 import { MovieDetails } from '../models/movie.model';
-
-const FALLBACK_IMAGE_URL = '/assets/images/icon/no-assset.svg';
-
-function getImageUrl(movie: MovieDetails): string {
-  if (movie.poster_path) {
-    return `${environment.tmdbaseImageUrl}${movie.poster_path}`;
-  }
-  if (movie.backdrop_path) {
-    return `${environment.tmdbaseImageUrl}${movie.backdrop_path}`;
-  }
-  return FALLBACK_IMAGE_URL;
-}
+import { getImageUrl } from './tmdb-image';
 
 function getAuthor(movie: MovieDetails): MediaDetails['author'] {
   const directors = movie.credits.crew
