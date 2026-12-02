@@ -1,117 +1,79 @@
 <article class="details" aria-labelledby="details-title">
-  <div class="details__video">
-    <iframe
-      src="https://www.youtube-nocookie.com/embed/VIDEO_ID"
-      title="Bande-annonce de Retour vers le futur (YouTube)"
-      loading="lazy"
-      allow="encrypted-media; picture-in-picture; fullscreen"
-      referrerpolicy="strict-origin-when-cross-origin"
-    ></iframe>
+  <div class="details__image">
+    <img
+      [src]="mediaDetails().imageUrl"
+      [alt]="'Affiche de ' + mediaDetails().title"
+      width="1280"
+      height="720"
+    />
   </div>
 
   <header class="details__head">
     <div class="details__title-row">
-      <h1 id="details-title" class="details__title">Retour vers le futur</h1>
+      <h1 id="details-title" class="details__title">{{ mediaDetails().title }}</h1>
       <button
         type="button"
         class="details__fav"
         aria-pressed="false"
-        aria-label="Ajouter Retour vers le futur aux favoris"
+        [ariaLabel]="'Ajouter ' + mediaDetails().title + ' aux favoris'"
+        [title]="'Ajouter ' + mediaDetails().title + ' aux favoris'"
       >
-        <svg
-          width="20"
-          height="20"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-          focusable="false"
-        >
-          <path
-            d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"
-          />
-        </svg>
+        <img src="./assets/images/icon/favorite.svg" alt="" />
       </button>
     </div>
 
     <p class="details__meta">
-      <a href="#" class="details__director">Robert Zemeckis</a>
+      @if (mediaDetails().author; as author) {
+        <span class="details__director">{{ author.type }} : {{ author.name.join(', ') }}</span>
+        <span aria-hidden="true">·</span>
+      }
+      <time [dateTime]="mediaDetails().releaseDate">{{ mediaDetails().releaseDate }}</time>
       <span aria-hidden="true">·</span>
-      <time datetime="1985">1985</time>
-      <span aria-hidden="true">·</span>
-      <time datetime="PT1H56M">1h56</time>
+      <time [dateTime]="mediaDetails().duration?.duration"
+        >{{ mediaDetails().duration?.duration }} {{ mediaDetails().duration?.type }}</time
+      >
     </p>
 
     <p class="details__rating">
-      <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-        <polygon
-          points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
-        />
-      </svg>
-      Note : 5 / 5
+      <img src="./assets/images/icon/stars.svg" alt="" />
+      Note : {{ mediaDetails().rating?.toFixed(1) || '-' }} / 10
     </p>
   </header>
 
   <section class="details__card details__summary" aria-labelledby="summary-title">
     <h2 id="summary-title" class="details__card-title">Résumé</h2>
     <p>
-      Le jeune Marty McFly mène une existence anonyme, auprès de sa petite amie Jennifer, seulement
-      troublée par sa famille en crise et un proviseur qui serait ravi de l'expulser du lycée. Ami
-      de l'excentrique professeur Emmett Brown, il l'accompagne tester sa nouvelle expérience : le
-      voyage dans le temps…
+      {{ mediaDetails().description }}
     </p>
   </section>
 
   <section class="details__card details__casting" aria-labelledby="casting-title">
     <h2 id="casting-title" class="details__card-title">Casting</h2>
     <ul class="details__cast-list">
-      <li>Michael J. Fox</li>
-      <li>Christopher Lloyd</li>
-      <li>Lea Thompson</li>
+      @for (cast of mediaDetails().casting; track `${$index}-${cast}`) {
+        <li>{{ cast }}</li>
+      }
     </ul>
   </section>
 
-  <div class="details__watch">
-    <button type="button" class="details__btn details__btn--primary">
-      <svg
-        width="20"
-        height="20"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true"
-        focusable="false"
+  @if (mediaDetails().providerUrl) {
+    <div class="details__watch">
+      <a
+        [href]="mediaDetails().providerUrl"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="details__btn details__btn--primary"
       >
-        <rect x="2" y="7" width="20" height="15" rx="2" ry="2" />
-        <polyline points="17 2 12 7 7 2" />
-      </svg>
-      Où regarder
-    </button>
-  </div>
+        <img src="./assets/images/icon/support.svg" alt="" />
+        Où regarder
+      </a>
+    </div>
+  }
 
   <div class="details__idea">
     <button type="button" class="details__btn details__btn--outline">
-      <svg
-        width="18"
-        height="18"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true"
-        focusable="false"
-      >
-        <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
-        <path d="M3 3v5h5" />
-      </svg>
+      <img src="./assets/images/icon/reload.svg" alt="" />
+
       Autre idée
     </button>
   </div>
