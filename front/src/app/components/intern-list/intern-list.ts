@@ -1,9 +1,9 @@
 import { Component, inject, signal, computed } from '@angular/core';
 import { TvShow } from '../../models/tvShow.model';
 import { TvShowService } from '../../services/tv-show.service';
-import { InternCard } from '../intern-card/intern-card';
-import { Activity, Filter, filterDefault } from '../../models/filter.model';
+import { Filter, filterDefault } from '../../models/filter.model';
 import { GenreService } from '../../services/genre.service';
+import { InternCard } from '../intern-card/intern-card';
 
 @Component({
   imports: [InternCard],
