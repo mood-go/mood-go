@@ -42,6 +42,7 @@
         type="button"
         class="round-button theme-button"
         aria-label="Changer de thème"
+        [aria-pressed]="themeService.themeState()"
         (click)="themeService.toggle()"
       >
         <span
