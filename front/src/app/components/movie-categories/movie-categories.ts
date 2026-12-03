@@ -1,8 +1,9 @@
 import { Component , inject } from '@angular/core';
 import { ServiceStep } from '../../services/service-step';
 import { SelectButton } from '../select-button/select-button';
+import { RouterLink } from '@angular/router';
 @Component({
-  imports: [SelectButton],
+  imports: [SelectButton, RouterLink],
   selector: 'app-movie-categories',
   styleUrl: './movie-categories.css',
   templateUrl: './movie-categories.html',
