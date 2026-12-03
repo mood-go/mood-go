@@ -266,7 +266,8 @@
 
   /* Sans « Où regarder » : pas de ligne vide (et donc pas d'écart) au-dessus du casting */
   .details--no-watch {
-    grid-template-rows: auto auto 1fr auto;
+    /* casting (auto) · idea (1fr : absorbe la hauteur de l'image) · head · summary */
+    grid-template-rows: auto 1fr auto auto;
     grid-template-areas:
       'image casting'
       'image idea'
