@@ -12,7 +12,7 @@
 ```ts
 const headers = { Authorization: `Bearer ${environment.tmdbApiTokenAccess}` };
 const response = await firstValueFrom(
-  this.http.get<TvShowResponse>(`${environment.tmdbdApiUrl}/params`, {
+  this.http.get<TvShowResponse>(`${environment.tmdbApiUrl}/params`, {
     headers,
   }),
 );

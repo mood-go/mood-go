@@ -18,7 +18,7 @@ export class GenreService {
       const headers = { Authorization: `Bearer ${environment.tmdbApiTokenAccess}` };
       const response = await firstValueFrom(
         this.http.get<GenreResponse>(
-          `${environment.tmdbdApiUrl}/genre/${activity}/list?language=fr-FR`,
+          `${environment.tmdbApiUrl}/genre/${activity}/list?language=fr-FR`,
           {
             headers,
           },

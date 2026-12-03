@@ -18,7 +18,7 @@ export class MovieService {
       const headers = { Authorization: `Bearer ${environment.tmdbApiTokenAccess}` };
       const response = await firstValueFrom(
         this.http.get<MovieResponse>(
-          `${environment.tmdbdApiUrl}/trending/movie/day?language=fr-FR`,
+          `${environment.tmdbApiUrl}/trending/movie/day?language=fr-FR`,
           {
             headers,
           },

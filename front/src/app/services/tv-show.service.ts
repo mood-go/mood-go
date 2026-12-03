@@ -19,7 +19,7 @@ export class TvShowService {
     try {
       const headers = { Authorization: `Bearer ${environment.tmdbApiTokenAccess}` };
       const response = await firstValueFrom(
-        this.http.get<TvShowResponse>(`${environment.tmdbdApiUrl}/trending/tv/day?language=fr-FR`, {
+        this.http.get<TvShowResponse>(`${environment.tmdbApiUrl}/trending/tv/day?language=fr-FR`, {
           headers,
         }),
       );
@@ -45,7 +45,7 @@ export class TvShowService {
         params['with_genres'] = filter.typeGenre.join(',');
       }
       const response = await firstValueFrom(
-        this.http.get<TvShowResponse>(`${environment.tmdbdApiUrl}/discover/${filter.activity}`, {
+        this.http.get<TvShowResponse>(`${environment.tmdbApiUrl}/discover/${filter.activity}`, {
           headers,
           params,
         }),

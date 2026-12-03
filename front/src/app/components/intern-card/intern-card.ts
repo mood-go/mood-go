@@ -12,7 +12,7 @@ import { GenreService } from '../../services/genre.service';
 })
 export class InternCard {
   media = input.required<TvShow>();
-  base_url = environment.baseUrlTbmd;
+  base_url = environment.tmdbBaseImageUrl;
   genreService = inject(GenreService);
 
   genreName = computed(() => {
