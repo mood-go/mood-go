@@ -69,6 +69,9 @@
 .icon-theme {
   --icon: url('/assets/images/icon/light-them.svg');
 }
+.icon-theme.light {
+  --icon: url('/assets/images/icon/dark-them.svg');
+}
 
 .icon-profile {
   --icon: url('/assets/images/icon/profil.svg');

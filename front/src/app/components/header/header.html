@@ -38,8 +38,17 @@
     </nav>
 
     <div class="actions">
-      <button type="button" class="round-button theme-button" aria-label="Changer de thème">
-        <span class="icon icon-theme" aria-hidden="true"></span>
+      <button
+        type="button"
+        class="round-button theme-button"
+        aria-label="Changer de thème"
+        (click)="themeService.toggle()"
+      >
+        <span
+          class="icon icon-theme"
+          aria-hidden="true"
+          [class.light]="!themeService.isDark()"
+        ></span>
       </button>
       <a class="round-button login-button" routerLink="" aria-label="Se connecter">
         <span class="icon icon-profile" aria-hidden="true"></span>
