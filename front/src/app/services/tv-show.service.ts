@@ -59,6 +59,7 @@ export class TvShowService {
       this.trendingStatus.set('error');
     }
   }
+
   getById(id: string): Observable<MediaDetails> {
     const headers = { Authorization: `Bearer ${environment.tmdbApiTokenAccess}` };
     return this.http

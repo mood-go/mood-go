@@ -17,7 +17,6 @@ export class InternList {
   genreService = inject(GenreService);
   mediaGenre = this.genreService.genres();
   filter = signal<Filter>(filterDefault);
-
   constructor() {
     this.tvShowApi.getWithFilter(this.filter());
   }

@@ -1,15 +1,17 @@
 import { Routes } from '@angular/router';
 import { NotFound } from './pages/not-found/not-found';
 import { Home } from './pages/home/home';
-import { InternActivity } from './pages/intern-activity/intern-activity';
+import { GeneralTermsOfUse } from './pages/general-terms-of-use/general-terms-of-use';
+import { LegalNotice } from './pages/legal-notice/legal-notice';
+import { Confidentiality } from './pages/confidentiality/confidentiality';
+import { Accessibility } from './pages/accessibility/accessibility';
 import { PageDetails } from './components/page-details/page-details';
 import { mediaDetailsResolver } from './resolvers/media-details-resolver';
-import { MovieTvShowList } from './pages/movie-tv-show-list/movie-tv-show-list';
+import { InternActivity } from './pages/intern-activity/intern-activity';
 
 export const routes: Routes = [
   { path: '', component: Home },
   { path: 'activites-interieur', component: InternActivity },
-  { path: '', component: Home },
   {
     path: 'evenement/details/:type/:id',
     component: PageDetails,
@@ -17,7 +19,10 @@ export const routes: Routes = [
       mediaDetails: mediaDetailsResolver,
     },
   },
-  { path: 'film-series', component: MovieTvShowList },
+  { path: 'mentions-legales', component: LegalNotice },
+  { path: 'cgu', component: GeneralTermsOfUse },
+  { path: 'confidentialite', component: Confidentiality },
+  { path: 'accessibilite', component: Accessibility },
   { path: 'page-introuvable', component: NotFound },
   { path: '**', component: NotFound },
 ];
