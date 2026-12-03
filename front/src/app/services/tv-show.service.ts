@@ -1,10 +1,12 @@
 import { inject, Service, signal } from '@angular/core';
 import { Status } from '../models/status.model';
-import { firstValueFrom } from 'rxjs';
+import { firstValueFrom, map, Observable } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../environments/environment';
-import { TvShow, TvShowResponse } from '../models/tvShow.model';
 import { Filter, filterDefault } from '../models/filter.model';
+import { isTvShowDetails, TvShow, TvShowResponse } from '../models/tvShow.model';
+import { MediaDetails } from '../models/media.model';
+import { toTvShowMediaDetails } from '../mappers/tvShow.mapper';
 
 @Service()
 export class TvShowService {
@@ -56,5 +58,23 @@ export class TvShowService {
       console.error(e);
       this.trendingStatus.set('error');
     }
+  }
+  getById(id: string): Observable<MediaDetails> {
+    const headers = { Authorization: `Bearer ${environment.tmdbApiTokenAccess}` };
+    return this.http
+      .get<unknown>(
+        `${environment.tmdbApiUrl}/tv/${id}?language=fr-FR&append_to_response=credits,watch/providers`,
+        {
+          headers,
+        },
+      )
+      .pipe(
+        map((response) => {
+          if (!isTvShowDetails(response)) {
+            throw new Error(`Réponse invalide pour la série ${id}`);
+          }
+          return toTvShowMediaDetails(response);
+        }),
+      );
   }
 }
