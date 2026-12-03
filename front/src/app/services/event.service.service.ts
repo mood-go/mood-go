@@ -7,7 +7,7 @@ import { EventResponse, Event } from '../models/event.model';
 
 
 @Service()
-export class EventServiceService {
+export class EventService {
     private readonly http = inject(HttpClient);
 
   private readonly trending = signal<Event[]>([]);
@@ -16,10 +16,10 @@ export class EventServiceService {
   async getAllByTrending(): Promise<void> {
     this.trendingStatus.set('loading');
     try {
-      const headers = { Authorization: `Bearer ${environment.dataTourismToken}` };
+      const headers = { Authorization: `Bearer ${environment.dataTourismToken}` }; //utilisation de la clée pour récuper l'API
       const response = await firstValueFrom(
         this.http.get<EventResponse>(
-          `${environment.dataTourismUrl}?page_size=20&insee=37261&department=37`,
+          `${environment.dataTourismUrl}?page_size=20&insee=37261&department=37`, //Url + filtres de l'API pour récupérer les événements de Tours
           {
             headers,
           },

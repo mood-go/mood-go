@@ -1,0 +1,14 @@
+import { Component, computed, inject } from '@angular/core';
+import { EventService } from '../../services/event.service.service';
+import { Event } from '../../models/event.model';
+
+@Component({
+  imports: [],
+  selector: 'app-event-list',
+  styleUrl: './event-list.css',
+  templateUrl: './event-list.html',
+})
+export class EventList {
+
+ 
+}
