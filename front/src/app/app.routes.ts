@@ -6,7 +6,7 @@ import { GeneralTermsOfUse } from './pages/general-terms-of-use/general-terms-of
 import { LegalNotice } from './pages/legal-notice/legal-notice';
 import { Confidentiality } from './pages/confidentiality/confidentiality';
 import { Accessibility } from './pages/accessibility/accessibility';
-import { PageDetails } from './components/page-details/page-details';
+import { PageDetails } from './pages/page-details/page-details';
 import { mediaDetailsResolver } from './resolvers/media-details-resolver';
 
 export const routes: Routes = [
