@@ -12,11 +12,11 @@
 ---
 
 ## Example of `environments` file
+
 ```ts
 export const environment = {
   production: false,
-  tmdbApiTokenAccess:
-    'ey...',
-  tbmdApiUrl: 'https://api.themoviedb.org/3/',
+  tmdbApiTokenAccess: 'ey...',
+  tmdbApiUrl: 'https://api.themoviedb.org/3/',
 };
 ```

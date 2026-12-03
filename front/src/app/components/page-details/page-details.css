@@ -1,0 +1,4 @@
+.event-details {
+  min-height: 80vh;
+  padding: var(--page-margin);
+}

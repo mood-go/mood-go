@@ -1,0 +1,277 @@
+/* ============================================================
+   Détail d'un film / d'une série
+   Mobile d'abord : une colonne, bouton « Où regarder » fixé en bas.
+   Desktop (≥ 900px) : contenu à gauche, actions + casting à droite.
+   ============================================================ */
+
+:host {
+  display: block;
+}
+
+/* --- Grille : ordre mobile --- */
+.details {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    'image'
+    'head'
+    'summary'
+    'casting'
+    'idea'
+    'watch';
+  padding-block: 1rem 6rem; /* 6rem : place pour le bouton fixé en bas */
+  font-family: var(--font-body);
+}
+
+/* Sans « Où regarder » : pas besoin de réserver la place du bouton fixé en bas */
+.details--no-watch {
+  padding-block-end: 1rem;
+}
+
+.details__image {
+  grid-area: image;
+}
+.details__head {
+  grid-area: head;
+}
+.details__summary {
+  grid-area: summary;
+}
+.details__casting {
+  grid-area: casting;
+}
+.details__idea {
+  grid-area: idea;
+}
+.details__watch {
+  grid-area: watch;
+}
+
+/* --- Image : ratio 16/9 qui s'adapte à la largeur --- */
+.details__image {
+  aspect-ratio: 16 / 9;
+  border-radius: 1rem;
+  overflow: hidden;
+  background: var(--surface-raised);
+}
+
+.details__image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* affiche entière, centrée, sans être rognée */
+}
+
+/* --- En-tête --- */
+.details__head {
+  display: grid;
+  gap: 0.5rem;
+  justify-items: start;
+}
+
+.details__title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap; /* sur petit écran, favori + note passent sous le titre */
+  gap: 1rem;
+  width: 100%;
+}
+
+/* Favori et note collés l'un à l'autre */
+.details__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+.details__title {
+  font-size: var(--fs-h1);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.5px;
+}
+
+.details__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  color: var(--text-secondary);
+  font-size: var(--fs-card-desc);
+}
+
+/* Bouton favori : cible tactile de 44px minimum */
+.details__fav {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 2px solid var(--border);
+  border-radius: 50%;
+  color: var(--text);
+}
+
+/* Survol : pastille pleine couleur primaire, cœur rempli en jaune (maquette) */
+.details__fav:hover {
+  border-color: var(--primary);
+  background: var(--primary);
+}
+
+.details__fav:hover svg {
+  fill: var(--accent);
+  stroke: var(--accent);
+}
+
+/* État « en favori » : cœur plein */
+.details__fav[aria-pressed='true'] svg {
+  fill: currentColor;
+}
+
+/* Pastille de note */
+.details__rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: var(--surface-raised);
+  font-size: var(--fs-badge);
+  font-weight: 700;
+}
+
+.details__rating svg {
+  fill: var(--accent);
+  stroke: var(--accent);
+}
+
+/* --- Cartes Résumé / Casting --- */
+.details__card {
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--surface);
+}
+
+.details__card-title {
+  margin-bottom: 0.5rem;
+  font-size: var(--fs-h2);
+}
+
+.details__card p,
+.details__cast-list {
+  color: var(--text-secondary);
+  font-size: var(--fs-card-desc);
+  line-height: 1.6;
+}
+
+/* Résumé coupé à 4 lignes avec « … » (le texte complet reste lu par les lecteurs d'écran) */
+.details__summary p {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+  overflow: hidden;
+}
+
+/* Puces dessinées en CSS : la liste reste une vraie liste pour les lecteurs d'écran */
+.details__cast-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.details__cast-list li::before {
+  content: '';
+  width: 0.3rem;
+  height: 0.3rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* --- Boutons --- */
+.details__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: var(--fs-button);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.details__btn--primary {
+  width: 100%;
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.details__btn--primary:hover {
+  filter: brightness(1.1);
+}
+
+.details__btn--outline {
+  border: 2px solid var(--text);
+  color: var(--text);
+}
+
+/* Survol : bouton plein couleur primaire, texte et icône foncés (maquette) */
+.details__btn--outline:hover {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.details__idea {
+  display: flex;
+  justify-content: center;
+}
+
+/* Mobile : bouton principal toujours accessible au pouce */
+.details__watch {
+  position: fixed;
+  inset-inline: var(--page-margin);
+  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  z-index: 1;
+}
+
+/* ============================================================
+   Desktop : deux colonnes
+   ============================================================ */
+@media (min-width: 900px) {
+  .details {
+    grid-template-columns: minmax(0, 2fr) minmax(16rem, 1fr);
+    grid-template-rows: auto auto 1fr auto auto;
+    grid-template-areas:
+      'image watch'
+      'image casting'
+      'image idea'
+      'head .'
+      'summary .';
+    column-gap: 1.75rem;
+    align-items: start;
+    padding-block: 1.5rem;
+  }
+
+  /* Le bouton reprend sa place dans la grille */
+  .details__watch {
+    position: static;
+  }
+
+  /* Sans « Où regarder » : pas de ligne vide (et donc pas d'écart) au-dessus du casting */
+  .details--no-watch {
+    /* casting (auto) · idea (1fr : absorbe la hauteur de l'image) · head · summary */
+    grid-template-rows: auto 1fr auto auto;
+    grid-template-areas:
+      'image casting'
+      'image idea'
+      'head .'
+      'summary .';
+  }
+}
