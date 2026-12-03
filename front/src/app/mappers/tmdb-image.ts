@@ -6,10 +6,10 @@ type TmdbMedia = { poster_path: string | null; backdrop_path: string | null };
 
 export function getImageUrl(media: TmdbMedia): string {
   if (media.poster_path) {
-    return `${environment.tmdbaseImageUrl}${media.poster_path}`;
+    return `${environment.tmdbBaseImageUrl}${media.poster_path}`;
   }
   if (media.backdrop_path) {
-    return `${environment.tmdbaseImageUrl}${media.backdrop_path}`;
+    return `${environment.tmdbBaseImageUrl}${media.backdrop_path}`;
   }
   return FALLBACK_IMAGE_URL;
 }
