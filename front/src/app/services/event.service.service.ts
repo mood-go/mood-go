@@ -10,7 +10,7 @@ import { EventResponse, Event } from '../models/event.model';
 export class EventService {
     private readonly http = inject(HttpClient);
 
-  private readonly trending = signal<Event[]>([]);
+  readonly trending = signal<Event[]>([]);
   readonly trendingStatus = signal<Status>('loading');
 
   async getAllByTrending(): Promise<void> {

@@ -10,5 +10,13 @@ import { Event } from '../../models/event.model';
 })
 export class EventList {
 
+   private readonly eventService = inject(EventService);
+
+  events = this.eventService.trending();
+
+  loading = this.eventService.trendingStatus;
+  error = this.eventService.trendingStatus;
+
+
  
 }

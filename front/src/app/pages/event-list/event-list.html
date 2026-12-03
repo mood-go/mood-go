@@ -1,1 +1,11 @@
-<p>event-list works!</p>
+<article class="event-list">
+    @if (eventService.trendingStatus() === 'loading'){
+        <p>Chargement...</p>
+    }@else if (eventService.trendingStatus() === 'error'){
+        <p>Erreur lors du chargement des événements.</p>
+    }@else if (eventService.trendingStatus() === 'success'){
+        @for (event of eventService.trending(); track event.uuid){
+            <p>{{ event.hasContact.legalName}}</p>
+        },},
+
+</article>
