@@ -8,6 +8,7 @@ import { Confidentiality } from './pages/confidentiality/confidentiality';
 import { Accessibility } from './pages/accessibility/accessibility';
 import { PageDetails } from './pages/page-details/page-details';
 import { mediaDetailsResolver } from './resolvers/media-details-resolver';
+import { EventNotFound } from './pages/event-not-found/event-not-found';
 
 export const routes: Routes = [
   { path: '', component: Home },
@@ -18,6 +19,7 @@ export const routes: Routes = [
       mediaDetails: mediaDetailsResolver,
     },
   },
+  { path: 'evenement/introuvable', component: EventNotFound },
   { path: 'film-series', component: MovieTvShowList },
   { path: 'mentions-legales', component: LegalNotice },
   { path: 'cgu', component: GeneralTermsOfUse },

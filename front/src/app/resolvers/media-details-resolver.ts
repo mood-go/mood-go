@@ -7,7 +7,7 @@ import { catchError, of } from 'rxjs';
 
 export const mediaDetailsResolver: ResolveFn<MediaDetails> = (route: ActivatedRouteSnapshot) => {
   const router = inject(Router);
-  const notFound = new RedirectCommand(router.parseUrl('/page-introuvable'));
+  const notFound = new RedirectCommand(router.parseUrl('/evenement/introuvable'));
   const movieService = inject(MovieService);
   const tvShowService = inject(TvShowService);
   const id = route.paramMap.get('id');
