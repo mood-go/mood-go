@@ -1,9 +1,8 @@
-import { Component, inject, signal, computed } from '@angular/core';
-import { TvShow } from '../../models/tvShow.model';
+import { Component, inject, input, computed } from '@angular/core';
 import { TvShowService } from '../../services/tv-show.service';
-import { Filter, filterDefault } from '../../models/filter.model';
-import { GenreService } from '../../services/genre.service';
+import { Activity, Filter } from '../../models/filter.model';
 import { InternCard } from '../intern-card/intern-card';
+import { MovieService } from '../../services/movie.service';
 
 @Component({
   imports: [InternCard],
@@ -12,17 +11,18 @@ import { InternCard } from '../intern-card/intern-card';
   templateUrl: './intern-list.html',
 })
 export class InternList {
-  tvShowApi = inject(TvShowService);
-  trending = signal<TvShow[]>([]);
-  genreService = inject(GenreService);
-  mediaGenre = this.genreService.genres();
-  filter = signal<Filter>(filterDefault);
-  constructor() {
-    this.tvShowApi.getWithFilter(this.filter());
-  }
+  tvShowService = inject(TvShowService);
+  movieService = inject(MovieService);
+  filter = input.required<Filter>();
 
   visibleFilteredMedia = computed(() => {
-    const filteredMedia = this.tvShowApi.filtered();
-    return filteredMedia;
+    switch (this.filter().activity) {
+      case 'tv':
+        return this.tvShowService.filtered();
+      case 'movie':
+        return this.movieService.filtered();
+      case 'book':
+        return [];
+    }
   });
 }

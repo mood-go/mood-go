@@ -31,12 +31,24 @@
 
 <fieldset id="genre-choice">
   <legend>Choisissez un ou plusieurs genres</legend>
-  @for (genre of visibleGenre(); track genre.name) {
-    <label
-      ><input #box type="checkbox" name="genre" (change)="toggleGenre(genre.id, box.checked)" />{{
-        genre.name
-      }}</label
-    >
+  @for (genre of visibleGenre(); track genre.id) {
+    @if (
+      genre.id !== 10766 &&
+      genre.id !== 10762 &&
+      genre.id !== 10763 &&
+      genre.id !== 10767 &&
+      genre.id !== 10768
+    ) {
+      <label
+        ><input
+          #box
+          [checked]="filter().typeGenre.includes(genre.id)"
+          type="checkbox"
+          name="genre"
+          (change)="toggleGenre(genre.id, box.checked)"
+        />{{ genre.name }}</label
+      >
+    }
   } @empty {
     <p>RIEN !!!!</p>
   }

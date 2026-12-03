@@ -4,17 +4,18 @@ import { firstValueFrom, map, Observable } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../environments/environment';
 import { Filter, filterDefault } from '../models/filter.model';
-import { isTvShowDetails, TvShow, TvShowResponse } from '../models/tvShow.model';
+import { isTvShowDetails, isTvShowResponse, TvShow, TvShowResponse } from '../models/tvShow.model';
 import { MediaDetails } from '../models/media.model';
-import { toTvShowMediaDetails } from '../mappers/tvShow.mapper';
+import { toTvShowCards, toTvShowMediaDetails } from '../mappers/tvShow.mapper';
+import { GenreService } from './genre.service';
 
 @Service()
 export class TvShowService {
   private readonly http = inject(HttpClient);
   readonly trending = signal<TvShow[]>([]);
   readonly trendingStatus = signal<Status>('loading');
-
-  readonly filtered = signal<TvShow[]>([]);
+  readonly filtered = signal<MediaDetails[]>([]);
+  private readonly genreService = inject(GenreService);
 
   async getAllByTrending(): Promise<void> {
     this.trendingStatus.set('loading');
@@ -34,6 +35,7 @@ export class TvShowService {
   }
 
   async getWithFilter(filter: Filter = filterDefault): Promise<void> {
+    await this.genreService.getGenres('tv');
     this.trendingStatus.set('loading');
     try {
       const headers = { Authorization: `Bearer ${environment.tmdbApiTokenAccess}` };
@@ -47,12 +49,18 @@ export class TvShowService {
         params['with_genres'] = filter.typeGenre.join(',');
       }
       const response = await firstValueFrom(
-        this.http.get<TvShowResponse>(`${environment.tmdbApiUrl}/discover/${filter.activity}`, {
+        this.http.get<unknown>(`${environment.tmdbApiUrl}/discover/tv`, {
           headers,
           params,
         }),
       );
-      this.filtered.set(response.results);
+
+      if (!isTvShowResponse(response)) {
+        throw new Error('Réponse invalide pour la liste des séries');
+      }
+      const genres = this.genreService.genres();
+      this.filtered.set(response.results.map((tvShow) => toTvShowCards(tvShow, genres)));
+
       this.trendingStatus.set('success');
     } catch (e) {
       console.error(e);

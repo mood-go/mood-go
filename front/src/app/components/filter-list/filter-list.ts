@@ -1,8 +1,9 @@
-import { Component, inject, computed, signal } from '@angular/core';
+import { Component, inject, computed, model } from '@angular/core';
 import { JsonPipe } from '@angular/common';
 import { Activity, Filter, filterDefault } from '../../models/filter.model';
 import { GenreService } from '../../services/genre.service';
 import { TvShowService } from '../../services/tv-show.service';
+import { MovieService } from '../../services/movie.service';
 
 @Component({
   imports: [JsonPipe],
@@ -12,15 +13,16 @@ import { TvShowService } from '../../services/tv-show.service';
 })
 export class FilterList {
   genreService = inject(GenreService);
-  filter = signal<Filter>(filterDefault);
   tvShowService = inject(TvShowService);
-  //a mettre dans le service
+  movieService = inject(MovieService);
+  filter = model<Filter>(filterDefault);
+
   constructor() {
-    this.genreService.getGenres(this.filter().activity);
+    this.applyFilter();
   }
 
   selectChoice(choice: Activity) {
-    this.filter.update((el) => ({ ...el, activity: choice }));
+    this.filter.update((el) => ({ ...el, activity: choice, typeGenre: [] }));
     this.applyFilter();
   }
 
@@ -35,11 +37,20 @@ export class FilterList {
     }
     this.applyFilter();
   }
-  private applyFilter() {
-    this.tvShowService.getWithFilter(this.filter());
-  }
+
   visibleGenre = computed(() => {
     const genre = this.genreService.genres();
     return genre;
   });
+
+  private applyFilter() {
+    switch (this.filter().activity) {
+      case 'tv':
+        this.tvShowService.getWithFilter(this.filter());
+        break;
+      case 'movie':
+        this.movieService.getWithFilter(this.filter());
+        break;
+    }
+  }
 }

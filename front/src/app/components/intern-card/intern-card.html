@@ -1,30 +1,34 @@
 <article class="card">
   <div class="card-media">
-    <img
-      class="card-placeholder"
-      fill
-      sizes="(max-width: 768px) 100vw, 50vw"
-      [ngSrc]="`${base_url}${media().backdrop_path}`"
-      [alt]="media().name"
-    />
+    @if (media().imageUrl; as imageUrl) {
+      <img
+        class="card-placeholder"
+        fill
+        sizes="(max-width: 768px) 100vw, 50vw"
+        [ngSrc]="imageUrl"
+        alt=""
+      />
+    }
   </div>
 
   <div class="card-body">
     <div class="card-content">
-      @for (name of genreName(); track name) {
+      @for (name of media().genres; track name) {
         <p class="card-badge">{{ name }}</p>
       }
       <h3 class="card-title">
-        <a class="card-link" routerLink="">{{ media().name }}</a>
+        <a class="card-link" [routerLink]="['/evenement/details', media().mediaType, media().id]">{{
+          media().title
+        }}</a>
       </h3>
-      <p class="card-desc">{{ media().overview }}</p>
+      <p class="card-desc">{{ media().description }}</p>
     </div>
 
     <button
       class="card-favorite"
       type="button"
       aria-pressed="false"
-      aria-label="Ajouter '{{ media().name }}' aux favoris"
+      aria-label="Ajouter '{{ media().title }}' aux favoris"
     >
       <img
         class="card-favorite-icon"

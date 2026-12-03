@@ -1,4 +1,4 @@
 <section>
-  <app-filter-list />
-  <app-intern-list />
+  <app-filter-list [(filter)]="filter" />
+  <app-intern-list [filter]="filter()" />
 </section>

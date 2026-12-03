@@ -123,3 +123,42 @@ export function isMovieDetails(value: unknown): value is MovieDetails {
     isWatchProvider(value['watch/providers'])
   );
 }
+
+function isMovie(value: unknown): value is Movie {
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    'id' in value &&
+    typeof value.id === 'number' &&
+    'title' in value &&
+    typeof value.title === 'string' &&
+    'release_date' in value &&
+    typeof value.release_date === 'string' &&
+    'overview' in value &&
+    typeof value.overview === 'string' &&
+    'vote_average' in value &&
+    typeof value.vote_average === 'number' &&
+    'genre_ids' in value &&
+    Array.isArray(value.genre_ids) &&
+    'poster_path' in value &&
+    (typeof value.poster_path === 'string' || value.poster_path === null) &&
+    'backdrop_path' in value &&
+    (typeof value.backdrop_path === 'string' || value.backdrop_path === null)
+  );
+}
+
+export function isMovieResponse(value: unknown): value is MovieResponse {
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    'page' in value &&
+    typeof value.page === 'number' &&
+    'results' in value &&
+    Array.isArray(value.results) &&
+    value.results.every(isMovie) &&
+    'total_pages' in value &&
+    typeof value.total_pages === 'number' &&
+    'total_results' in value &&
+    typeof value.total_results === 'number'
+  );
+}

@@ -1,6 +1,8 @@
 import { MediaDetails } from '../models/media.model';
-import { TvShowDetails } from '../models/tvShow.model';
+import { Genre } from '../models/genre.model';
+import { TvShowDetails, TvShow } from '../models/tvShow.model';
 import { getImageUrl } from './tmdb-image';
+import { getGenreNames } from './tmdb-genre';
 
 function getAuthor(tvShow: TvShowDetails): MediaDetails['author'] {
   const authors = tvShow.created_by.map((author) => author.name);
@@ -32,5 +34,21 @@ export function toTvShowMediaDetails(tvShow: TvShowDetails): MediaDetails {
     rating: tvShow.vote_average,
     imageUrl: getImageUrl(tvShow),
     genres: tvShow.genres.map((genre) => genre.name),
+  };
+}
+export function toTvShowCards(tvShow: TvShow, genres: Genre[]): MediaDetails {
+  return {
+    id: tvShow.id.toString(),
+    mediaType: 'tv',
+    title: tvShow.name,
+    author: null,
+    releaseDate: tvShow.first_air_date,
+    duration: null,
+    description: tvShow.overview,
+    providerUrl: null,
+    casting: null,
+    rating: tvShow.vote_average,
+    imageUrl: getImageUrl(tvShow),
+    genres: getGenreNames(tvShow.genre_ids, genres),
   };
 }
