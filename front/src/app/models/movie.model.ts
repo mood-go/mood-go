@@ -1,4 +1,5 @@
 import {
+  CastMember,
   Company,
   Genre,
   isCastMember,
@@ -49,11 +50,8 @@ export type Credits = {
     name: string;
     job: string;
   }[];
-  cast: {
-    name: string;
-  }[];
+  cast: CastMember[];
 };
-
 
 export type MovieDetails = {
   adult: boolean;
