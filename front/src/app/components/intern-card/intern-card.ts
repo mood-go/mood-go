@@ -1,8 +1,8 @@
-import { Component, input, inject, computed } from '@angular/core';
+import { Component, input, booleanAttribute } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { NgOptimizedImage } from '@angular/common';
 import { MediaDetails } from '../../models/media.model';
-import { filter } from 'rxjs';
+
 @Component({
   imports: [RouterLink, NgOptimizedImage],
   selector: 'app-intern-card',
@@ -11,4 +11,5 @@ import { filter } from 'rxjs';
 })
 export class InternCard {
   media = input.required<MediaDetails>();
+  priority = input(false, { transform: booleanAttribute });
 }

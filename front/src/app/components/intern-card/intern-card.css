@@ -39,7 +39,6 @@
   min-width: 0;
 }
 
-/* Réserve la place du bouton favori (48px + 16px), comme pour le titre */
 .card-badges {
   display: flex;
   flex-wrap: wrap;

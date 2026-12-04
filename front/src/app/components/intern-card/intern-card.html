@@ -7,6 +7,7 @@
         sizes="(max-width: 768px) 100vw, 50vw"
         [ngSrc]="imageUrl"
         alt=""
+        [priority]="priority()"
       />
     }
   </div>
@@ -32,7 +33,6 @@
       aria-pressed="false"
       aria-label="Ajouter '{{ media().title }}' aux favoris"
     >
-      <!-- SVG en ligne : le contour prend la couleur du texte (currentColor) et suit le thème -->
       <svg
         class="card-favorite-icon"
         viewBox="0 0 15 15"
