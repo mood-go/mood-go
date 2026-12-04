@@ -75,6 +75,7 @@
   min-width: min(100%, 14rem);
   min-height: 3rem; /* Cible tactile ≥ 44px */
   padding: 0.75rem 2rem;
+  border: 2px solid transparent; /* Réserve la place de la bordure du survol */
   border-radius: 999px;
   background: var(--primary);
   color: var(--on-primary);
@@ -82,22 +83,22 @@
   font-size: var(--fs-button);
   font-weight: 700;
   line-height: 1;
-  transition: filter 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
 }
 
+/* Survol : fond sombre, bordure et texte clairs */
 .hero-cta:hover {
-  filter: brightness(1.1);
+  background: var(--surface);
+  border-color: var(--text);
+  color: var(--text);
 }
 
-/* La flèche glisse un peu au survol (désactivé si mouvements réduits, via le reset global) */
+/* La flèche garde sa taille même si le bouton manque de place */
 .hero-cta-arrow {
   flex-shrink: 0;
-  transition: transform 0.2s ease;
-}
-
-.hero-cta:hover .hero-cta-arrow,
-.hero-cta:focus-visible .hero-cta-arrow {
-  transform: translateX(3px);
 }
 
 /* Mode contraste élevé Windows : garder un contour visible au bouton */
