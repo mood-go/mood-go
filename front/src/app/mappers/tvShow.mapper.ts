@@ -1,8 +1,8 @@
 import { MediaDetails } from '../models/media.model';
 import { Genre } from '../models/genre.model';
 import { TvShowDetails, TvShow } from '../models/tvShow.model';
-import { getImageUrl } from './tmdb-image';
-import { getGenreNames } from './tmdb-genre';
+import { getImageUrl } from '../utils/tmdb-image';
+import { getGenreNames } from '../utils/tmdb-genre';
 
 function getAuthor(tvShow: TvShowDetails): MediaDetails['author'] {
   const authors = tvShow.created_by.map((author) => author.name);

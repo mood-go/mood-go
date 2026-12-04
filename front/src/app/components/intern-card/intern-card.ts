@@ -1,6 +1,7 @@
-import { Component, input, booleanAttribute } from '@angular/core';
+import { Component, input, computed } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { MediaDetails } from '../../models/media.model';
+import { MEDIA_TYPE_SLUG } from '../../utils/media-type.utils';
 
 @Component({
   imports: [RouterLink],
@@ -10,4 +11,5 @@ import { MediaDetails } from '../../models/media.model';
 })
 export class InternCard {
   media = input.required<MediaDetails>();
+  readonly routeType = computed(() => MEDIA_TYPE_SLUG[this.media().mediaType]);
 }

@@ -19,7 +19,7 @@
         }
       </ul>
       <h3 class="card-title">
-        <a class="card-link" [routerLink]="['/evenement/details', media().mediaType, media().id]">{{
+        <a class="card-link" [routerLink]="['/evenement/details', routeType(), media().id]">{{
           media().title
         }}</a>
       </h3>

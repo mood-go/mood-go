@@ -1,9 +1,9 @@
 import { MediaDetails } from '../models/media.model';
 import { MovieDetails } from '../models/movie.model';
 import { Genre } from '../models/genre.model';
-import { getImageUrl } from './tmdb-image';
+import { getImageUrl } from '../utils/tmdb-image';
 import { Movie } from '../models/movie.model';
-import { getGenreNames } from './tmdb-genre';
+import { getGenreNames } from '../utils/tmdb-genre';
 
 function getAuthor(movie: MovieDetails): MediaDetails['author'] {
   const directors = movie.credits.crew
