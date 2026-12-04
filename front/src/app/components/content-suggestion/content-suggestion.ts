@@ -14,6 +14,7 @@ export class ContentSuggestion  {
   choiceCategory= this.serviceStep.choiceCategories  ;
   suggestion = this.serviceStep.suggestion ;
   loading = this.serviceStep.loading;
+  messageError = this.serviceStep.messageError
 
 
 

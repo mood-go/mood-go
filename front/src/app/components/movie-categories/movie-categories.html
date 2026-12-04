@@ -1,8 +1,11 @@
 <section>
 
+    <div>
+        <p>{{alert()}}</p>
+    </div>
     @for(category of movieCategories; track $index){
-      <app-select-button [name]="category.nameType" [methode]="category.methodeType"></app-select-button>
+      <app-select-button [name]="category.nameCategory" [methode]="category.methodeCategory"  ></app-select-button>
     }
-    <a routerLink="test4">Types</a>
+    <a routerLink="/suggestedMovieOrTVShow">Suivant</a>
 </section>
  

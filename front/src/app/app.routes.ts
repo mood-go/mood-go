@@ -31,15 +31,27 @@ export const routes: Routes = [
     path: 'test', component: ActivityInternal,
   },
     {
-    path: 'test2', component: MovieTypes,
+    path: 'movie', component: MovieTypes,
   }, 
 
    {
-    path: 'test3', component: MovieCategories,
+    path: 'popular', component: MovieCategories,
+  },
+
+    {
+    path: 'now_playing', component: MovieCategories,
+  },
+
+    {
+    path: 'top_rated', component: MovieCategories,
+  },
+
+    {
+    path: 'upcoming', component: MovieCategories,
   },
 
    {
-    path: 'test4', component: ContentSuggestion,
+    path: 'suggestedMovieOrTVShow', component: ContentSuggestion,
   },
   { path: 'mentions-legales', component: LegalNotice },
   { path: 'connexion', component: Login },

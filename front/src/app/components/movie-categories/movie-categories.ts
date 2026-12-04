@@ -1,4 +1,4 @@
-import { Component , inject } from '@angular/core';
+import { Component , inject , signal} from '@angular/core';
 import { ServiceStep } from '../../services/service-step';
 import { SelectButton } from '../select-button/select-button';
 import { RouterLink } from '@angular/router';
@@ -14,55 +14,56 @@ export class MovieCategories {
   serviceStep = inject(ServiceStep);
 
   choiceCategories= this.serviceStep.choiceCategories;
+  alert = signal<string>('');
 
-  movieCategories = [{ nameType: "Action", methodeType: this.choiceAction.bind(this)},
+  movieCategories = [{ nameCategory: "Action", methodeCategory: this.choiceAction.bind(this)},
   {
-    nameType: "Animation", methodeType: this.choiceAnimation.bind(this)
+    nameCategory: "Animation", methodeCategory: this.choiceAnimation.bind(this)
   },
   {
-    nameType: "Comédie", methodeType: this.choiceComedy.bind(this)
+    nameCategory: "Comédie", methodeCategory: this.choiceComedy.bind(this)
   },
   {
-    nameType: "Documentaire film", methodeType: this.choiceDocumentary.bind(this)
+    nameCategory: "Documentaire film",methodeCategory: this.choiceDocumentary.bind(this)
 
   },  {
-    nameType: "Drame", methodeType: this.choiceDrama.bind(this)
+    nameCategory: "Drame", methodeCategory: this.choiceDrama.bind(this)
     
   },  {
-    nameType: "famille", methodeType: this.choiceFamily.bind(this)
+    nameCategory: "famille", methodeCategory: this.choiceFamily.bind(this)
     
   },  {
-    nameType: "Fantastique", methodeType: this.choiceFantasy.bind(this)
+    nameCategory: "Fantastique", methodeCategory: this.choiceFantasy.bind(this)
     
   },  {
-    nameType: "Histoire", methodeType: this.choiceHistory.bind(this)
+    nameCategory: "Histoire", methodeCategory: this.choiceHistory.bind(this)
     
   },  {
-    nameType: "Horreur", methodeType: this.choiceHorror.bind(this)
+   nameCategory: "Horreur", methodeCategory: this.choiceHorror.bind(this)
     
   }, 
   {
-    nameType: "Science fiction", methodeType: this.choiceScienceFiction.bind(this)
+    nameCategory: "Science fiction", methodeCategory: this.choiceScienceFiction.bind(this)
     
   }, 
   {
-    nameType: "Musique", methodeType: this.choiceMusic.bind(this)
+    nameCategory: "Musique", methodeCategory: this.choiceMusic.bind(this)
     
   }, 
   {
-    nameType: "Mystère", methodeType: this.choiceMystery.bind(this)
+    nameCategory: "Mystère",methodeCategory: this.choiceMystery.bind(this)
     
   }, 
    {
-    nameType: "Thriller", methodeType: this.choiceThriller.bind(this)
+    nameCategory: "Thriller", methodeCategory: this.choiceThriller.bind(this)
     
   },
    {
-    nameType: "Guerre", methodeType: this.choiceWar.bind(this)
+    nameCategory: "Guerre", methodeCategory: this.choiceWar.bind(this)
     
   },
   {
-    nameType: "Western", methodeType: this.choiceWestern.bind(this)
+    nameCategory: "Western", methodeCategory: this.choiceWestern.bind(this)
     
   }
   ]
@@ -74,8 +75,11 @@ export class MovieCategories {
       categories.filter(id => id !== 28));
     }
 
-    else if (this.choiceCategories().length < 2) {
+    else if (this.choiceCategories().length < 3) {
     this.choiceCategories.update(categories => [...categories, 28]);
+  }
+  else {
+    this.alert.set('Vous ne pouvez sélectionner que 3 catégories maximum.');
   }
   }
 
@@ -85,8 +89,11 @@ export class MovieCategories {
       categories.filter(id => id !== 16));
     }
 
-    else if (this.choiceCategories().length < 2) {
+    else if (this.choiceCategories().length < 3) {
     this.choiceCategories.update(categories => [...categories, 16]);
+  }
+  else {
+    this.alert.set('Vous ne pouvez sélectionner que 3 catégories maximum.');
   }
   };
 
@@ -97,8 +104,11 @@ export class MovieCategories {
       categories.filter(id => id !== 35));
     }
 
-    else if (this.choiceCategories().length < 2) {
+    else if (this.choiceCategories().length < 3) {
     this.choiceCategories.update(categories => [...categories, 35]);
+  }
+  else {
+    this.alert.set('Vous ne pouvez sélectionner que 3 catégories maximum.');
   }
   };
 
@@ -110,8 +120,11 @@ export class MovieCategories {
       categories.filter(id => id !== 99));
     }
 
-    else if (this.choiceCategories().length < 2) {
+    else if (this.choiceCategories().length < 3) {
     this.choiceCategories.update(categories => [...categories, 99]);
+  }
+  else {
+    this.alert.set('Vous ne pouvez sélectionner que 3 catégories maximum.');
   }
   };
 
@@ -124,8 +137,11 @@ export class MovieCategories {
       categories.filter(id => id !== 18));
     }
 
-    else if (this.choiceCategories().length < 2) {
+    else if (this.choiceCategories().length < 3) {
     this.choiceCategories.update(categories => [...categories, 18]);
+  }
+  else {
+    this.alert.set('Vous ne pouvez sélectionner que 3 catégories maximum.');
   }
   };
 
@@ -138,8 +154,11 @@ export class MovieCategories {
       categories.filter(id => id !== 10751));
     }
 
-    else if (this.choiceCategories().length < 2) {
+    else if (this.choiceCategories().length < 3) {
     this.choiceCategories.update(categories => [...categories, 10751]);
+  }
+  else {
+    this.alert.set('Vous ne pouvez sélectionner que 3 catégories maximum.');
   }
   };
 
@@ -151,8 +170,11 @@ export class MovieCategories {
       categories.filter(id => id !== 14));
     }
 
-    else if (this.choiceCategories().length < 2) {
+    else if (this.choiceCategories().length < 3) {
     this.choiceCategories.update(categories => [...categories, 14]);
+  }
+  else {
+    this.alert.set('Vous ne pouvez sélectionner que 3 catégories maximum.');
   }
   };
 
@@ -163,8 +185,11 @@ export class MovieCategories {
       categories.filter(id => id !== 36));
     }
 
-    else if (this.choiceCategories().length < 2) {
+    else if (this.choiceCategories().length < 3) {
     this.choiceCategories.update(categories => [...categories, 36]);
+  }
+  else {
+    this.alert.set('Vous ne pouvez sélectionner que 3 catégories maximum.');
   }
   };
 
@@ -175,8 +200,11 @@ export class MovieCategories {
       categories.filter(id => id !== 27));
     }
 
-    else if (this.choiceCategories().length < 2) {
+    else if (this.choiceCategories().length < 3) {
     this.choiceCategories.update(categories => [...categories, 27]);
+  }
+  else {
+    this.alert.set('Vous ne pouvez sélectionner que 3 catégories maximum.');
   }
   };
 
@@ -187,8 +215,11 @@ export class MovieCategories {
       categories.filter(id => id !== 9648));
     }
 
-    else if (this.choiceCategories().length < 2) {
+    else if (this.choiceCategories().length < 3) {
     this.choiceCategories.update(categories => [...categories, 9648]);
+  }
+  else {
+    this.alert.set('Vous ne pouvez sélectionner que 3 catégories maximum.');
   }
   };
 
@@ -200,8 +231,11 @@ export class MovieCategories {
       categories.filter(id => id !== 10402));
     }
 
-    else if (this.choiceCategories().length < 2) {
+    else if (this.choiceCategories().length < 3) {
     this.choiceCategories.update(categories => [...categories, 10402]);
+  }
+  else {
+    this.alert.set('Vous ne pouvez sélectionner que 3 catégories maximum.');
   }
   };
 
@@ -213,8 +247,11 @@ export class MovieCategories {
       categories.filter(id => id !== 878));
     }
 
-    else if (this.choiceCategories().length < 2) {
+    else if (this.choiceCategories().length < 3) {
     this.choiceCategories.update(categories => [...categories, 878]);
+  }
+  else {
+    this.alert.set('Vous ne pouvez sélectionner que 3 catégories maximum.');
   }
   };
 
@@ -226,8 +263,11 @@ export class MovieCategories {
       categories.filter(id => id !== 53));
     }
 
-    else if (this.choiceCategories().length < 2) {
+    else if (this.choiceCategories().length < 3) {
     this.choiceCategories.update(categories => [...categories, 53]);
+  }
+  else {
+    this.alert.set('Vous ne pouvez sélectionner que 3 catégories maximum.');
   }
   };
 
@@ -239,8 +279,11 @@ export class MovieCategories {
       categories.filter(id => id !== 10752));
     }
 
-    else if (this.choiceCategories().length < 2) {
+    else if (this.choiceCategories().length < 3) {
     this.choiceCategories.update(categories => [...categories, 10752]);
+  }
+  else {
+    this.alert.set('Vous ne pouvez sélectionner que 3 catégories maximum.');
   }
   };
 
@@ -251,8 +294,11 @@ export class MovieCategories {
       categories.filter(id => id !== 37));
     }
 
-    else if (this.choiceCategories().length < 2) {
+    else if (this.choiceCategories().length < 3) {
     this.choiceCategories.update(categories => [...categories, 37]);
+  }
+  else {
+    this.alert.set('Vous ne pouvez sélectionner que 3 catégories maximum.');
   }
   };
 
