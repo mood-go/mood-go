@@ -1,6 +1,6 @@
 import { Component, input } from '@angular/core';
-import { EventDetails } from '../event-details/event-details';
-import { Breadcrumb } from '../breadcrumb/breadcrumb';
+import { EventDetails } from '../../components/event-details/event-details';
+import { Breadcrumb } from '../../components/breadcrumb/breadcrumb';
 import { MediaDetails } from '../../models/media.model';
 
 @Component({

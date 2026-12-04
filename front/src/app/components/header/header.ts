@@ -1,10 +1,19 @@
 import { NgOptimizedImage } from '@angular/common';
-import { afterRenderEffect, Component, ElementRef, inject, signal, viewChild } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import {
+  afterRenderEffect,
+  Component,
+  computed,
+  ElementRef,
+  inject,
+  signal,
+  viewChild,
+} from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
+import { LoadingBar } from '../loading-bar/loading-bar';
 import { ThemeService } from '../../services/theme.service';
 
 @Component({
-  imports: [NgOptimizedImage, RouterLink],
+  imports: [NgOptimizedImage, RouterLink, LoadingBar],
   selector: 'app-header',
   styleUrl: './header.css',
   templateUrl: './header.html',
@@ -15,11 +24,13 @@ import { ThemeService } from '../../services/theme.service';
 export class Header {
   themeService = inject(ThemeService);
 
-
   protected readonly isMenuOpen = signal(false);
   protected readonly isDirectoriesOpen = signal(false);
   private readonly dropdown = viewChild.required<ElementRef<HTMLElement>>('dropdown');
   private readonly loginLink = viewChild<ElementRef<HTMLAnchorElement>>('loginLink');
+
+  private readonly router = inject(Router);
+  isNavigating = computed(() => !!this.router.currentNavigation());
 
   constructor() {
     afterRenderEffect(() => this.loginLink()?.nativeElement.focus());

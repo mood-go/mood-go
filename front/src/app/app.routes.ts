@@ -6,8 +6,9 @@ import { GeneralTermsOfUse } from './pages/general-terms-of-use/general-terms-of
 import { LegalNotice } from './pages/legal-notice/legal-notice';
 import { Confidentiality } from './pages/confidentiality/confidentiality';
 import { Accessibility } from './pages/accessibility/accessibility';
-import { PageDetails } from './components/page-details/page-details';
+import { PageDetails } from './pages/page-details/page-details';
 import { mediaDetailsResolver } from './resolvers/media-details-resolver';
+import { EventNotFound } from './pages/event-not-found/event-not-found';
 import { Login } from './pages/login/login';
 
 export const routes: Routes = [
@@ -19,6 +20,7 @@ export const routes: Routes = [
       mediaDetails: mediaDetailsResolver,
     },
   },
+  { path: 'evenement/introuvable', component: EventNotFound },
   { path: 'film-series', component: MovieTvShowList },
   { path: 'mentions-legales', component: LegalNotice },
   { path: 'connexion', component: Login },
