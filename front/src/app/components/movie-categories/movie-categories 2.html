@@ -1,0 +1,8 @@
+<section>
+
+    @for(category of movieCategories; track $index){
+      <app-select-button [name]="category.nameType" [methode]="category.methodeType"></app-select-button>
+    }
+    <a routerLink="test4">Types</a>
+</section>
+ 

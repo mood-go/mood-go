@@ -1,16 +1,18 @@
 import { inject, Service, signal } from '@angular/core';
 import { Status } from '../models/status.model';
-import { firstValueFrom } from 'rxjs';
+import { firstValueFrom, map, Observable } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../environments/environment';
-import { Movie, MovieResponse } from '../models/movie.model';
+import { isMovieDetails, Movie, MovieResponse } from '../models/movie.model';
+import { MediaDetails } from '../models/media.model';
+import { toMovieMediaDetails } from '../mappers/movie.mapper';
 
 
 @Service()
 export class MovieService {
   private readonly http = inject(HttpClient);
 
-  private readonly trending = signal<Movie[]>([]);
+  readonly trending = signal<Movie[]>([]);
   readonly trendingStatus = signal<Status>('loading');
 
   
@@ -29,10 +31,28 @@ export class MovieService {
       );
       this.trending.set(response.results);
       this.trendingStatus.set('success');
-      console.log(response);
     } catch (e) {
       console.error(e);
       this.trendingStatus.set('error');
     }
+  }
+
+  getById(id: string): Observable<MediaDetails> {
+    const headers = { Authorization: `Bearer ${environment.tmdbApiTokenAccess}` };
+    return this.http
+      .get<unknown>(
+        `${environment.tmdbApiUrl}/movie/${id}?language=fr-FR&append_to_response=credits,watch/providers`,
+        {
+          headers,
+        },
+      )
+      .pipe(
+        map((response) => {
+          if (!isMovieDetails(response)) {
+            throw new Error(`Réponse invalide pour le film ${id}`);
+          }
+          return toMovieMediaDetails(response);
+        }),
+      );
   }
 }

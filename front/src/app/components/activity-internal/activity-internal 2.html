@@ -1,0 +1,9 @@
+<section>
+
+    @for(activity of activityInternal; track $index){
+         <app-select-link [nameLink]="activity.nameActivityInternal" [methodLink]="activity.methode" [routerLink] = "activity.nameActivityInternal"></app-select-link>
+    } @empty {
+        <p>Désolé</p>
+    }
+    <a routerLink="test2">Types</a>
+</section>
