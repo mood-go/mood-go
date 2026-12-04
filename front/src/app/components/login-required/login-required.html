@@ -1,0 +1,30 @@
+<section class="login-required" aria-labelledby="login-required-title">
+  <div class="login-required__icon" aria-hidden="true">
+    <svg
+      viewBox="0 0 50 50"
+      width="32"
+      height="32"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="3.75"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      focusable="false"
+    >
+      <path
+        d="M14.58 20.83h20.84a4.17 4.17 0 0 1 4.16 4.17v12.5a4.17 4.17 0 0 1-4.16 4.17H14.58a4.17 4.17 0 0 1-4.16-4.17V25a4.17 4.17 0 0 1 4.16-4.17Z"
+      />
+      <path d="M16.67 20.83v-6.25a8.33 8.33 0 0 1 16.66 0v6.25" />
+      <path d="M25 29.17v4.16" />
+    </svg>
+  </div>
+
+  <h2 id="login-required-title" class="login-required__title">Connecte-toi pour continuer</h2>
+
+  <a routerLink="/connexion" class="login-required__btn">Se connecter</a>
+
+  <p class="login-required__signup">
+    Pas encore de compte ?
+    <a routerLink="/inscription" class="login-required__link">Créer un compte</a>
+  </p>
+</section>

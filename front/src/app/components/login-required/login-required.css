@@ -1,0 +1,80 @@
+/* Carte centrée, largeur limitée, qui rétrécit sur mobile */
+.login-required {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  width: min(100%, 27rem);
+  margin-inline: auto;
+  padding: clamp(1.5rem, 5vw, 2rem);
+  border: 1px solid var(--divider);
+  border-radius: 1.5rem;
+  background: var(--surface);
+  color: var(--text);
+  text-align: center;
+}
+
+/* Pastille ronde du cadenas */
+.login-required__icon {
+  display: grid;
+  place-items: center;
+  width: 5rem;
+  height: 5rem;
+  border-radius: 50%;
+  background: var(--surface-raised);
+  color: var(--primary);
+}
+
+/* Titre de la carte */
+.login-required__title {
+  margin-block-end: 2rem;
+  font-family: var(--font-display);
+  font-size: var(--fs-tagline);
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+/* Bouton principal : pilule pleine largeur, zone cliquable ≥ 44px */
+.login-required__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.75rem 1.25rem;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--on-primary);
+  font-family: var(--font-display);
+  font-size: var(--fs-button);
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+}
+
+/* Survol : bouton « contour », fond de la carte, bordure et texte clairs */
+.login-required__btn:hover {
+  border-color: var(--border);
+  background: transparent;
+  color: var(--text);
+}
+
+/* Phrase d'inscription en bas */
+.login-required__signup {
+  font-family: var(--font-body);
+  font-size: var(--fs-badge);
+  color: var(--text-secondary);
+}
+
+/* Lien souligné : ne repose pas que sur la couleur (RGAA 10.6) */
+.login-required__link {
+  color: var(--link);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.login-required__link:hover {
+  text-decoration-thickness: 2px;
+}
