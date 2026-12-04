@@ -39,6 +39,15 @@
   min-width: 0;
 }
 
+/* Réserve la place du bouton favori (48px + 16px), comme pour le titre */
+.card-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin: 0;
+  padding-right: 64px;
+}
+
 .card-badge {
   display: inline-block;
   padding: 2px 10px;
@@ -102,6 +111,7 @@
   border: 2px solid var(--border);
   border-radius: 50%;
   background: var(--surface);
+  color: var(--text);
   cursor: pointer;
 }
 
