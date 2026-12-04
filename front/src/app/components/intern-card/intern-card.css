@@ -91,11 +91,7 @@
 }
 
 .card:hover .card-body {
-  background: var(--border);
-}
-
-.card:hover .card-badge {
-  border-color: transparent;
+  background: light-dark(#e6eaf7, #1f2d5c);
 }
 
 .card-favorite {

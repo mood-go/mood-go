@@ -4,6 +4,7 @@ import { inject } from '@angular/core';
 import { MovieService } from '../services/movie.service';
 import { TvShowService } from '../services/tv-show.service';
 import { catchError, of } from 'rxjs';
+import { MEDIA_TYPE_SLUG } from '../utils/media-type.utils';
 
 export const mediaDetailsResolver: ResolveFn<MediaDetails> = (route: ActivatedRouteSnapshot) => {
   const router = inject(Router);
@@ -18,14 +19,14 @@ export const mediaDetailsResolver: ResolveFn<MediaDetails> = (route: ActivatedRo
   }
 
   switch (type) {
-    case 'film':
+    case MEDIA_TYPE_SLUG.movie:
       return movieService.getById(id).pipe(
         catchError((error) => {
           console.error(error);
           return of(notFound);
         }),
       );
-    case 'serie':
+    case MEDIA_TYPE_SLUG.tv:
       return tvShowService.getById(id).pipe(
         catchError((error) => {
           console.error(error);
