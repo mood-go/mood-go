@@ -1,14 +1,14 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Service, signal } from '@angular/core';
-import { environment } from '../../environments/environment.example';
 import { firstValueFrom } from 'rxjs/internal/firstValueFrom';
 import { Status } from '../models/status.model';
 import { EventResponse, Event } from '../models/event.model';
+import { environment } from '../../environments/environment';
 
 
 @Service()
 export class EventService {
-    private readonly http = inject(HttpClient);
+  private readonly http = inject(HttpClient);
 
   readonly trending = signal<Event[]>([]);
   readonly trendingStatus = signal<Status>('loading');
@@ -16,7 +16,7 @@ export class EventService {
   async getAllByTrending(): Promise<void> {
     this.trendingStatus.set('loading');
     try {
-      const headers = { Authorization: `Bearer ${environment.dataTourismToken}` }; //utilisation de la clée pour récuper l'API
+      const headers = { 'X-API-Key': environment.dataTourismToken }; //utilisation de la clée pour récuper l'API
       const response = await firstValueFrom(
         this.http.get<EventResponse>(
           `${environment.dataTourismUrl}?page_size=20&insee=37261&department=37`, //Url + filtres de l'API pour récupérer les événements de Tours

@@ -7,6 +7,7 @@ import { EventList } from './pages/event-list/event-list';
 export const routes: Routes = [
   { path: '', component: Home },
   { path: 'film-series', component: MovieTvShowList },
+  { path: 'events', component: EventList },
   { path: '**', component: NotFound },
-  { path: 'events', component: EventList }
+  
 ];

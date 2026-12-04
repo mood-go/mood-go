@@ -4,8 +4,13 @@
     }@else if (eventService.trendingStatus() === 'error'){
         <p>Erreur lors du chargement des événements.</p>
     }@else if (eventService.trendingStatus() === 'success'){
-        @for (event of eventService.trending(); track event.uuid){
-            <p>{{ event.hasContact.legalName}}</p>
-        },},
-
+        @for (events of eventService.trending(); track events.uuid){
+            <img [src]="events.offers" [alt]="events.label">
+            <p>ID: {{ events.uuid}}</p>
+            <p>Nom manif: {{events.label['@fr']}}</p>
+            <p>Type : {{events.type}}type</p>
+            @for (dates of events.appliesOnPeriod; track $index) {
+            <p>dates: {{dates.startDate}} fin : {{dates.endTime}}</p>
+            }
+        }}
 </article>

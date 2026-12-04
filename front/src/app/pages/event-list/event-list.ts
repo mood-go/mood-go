@@ -17,6 +17,8 @@ export class EventList {
   loading = this.eventService.trendingStatus;
   error = this.eventService.trendingStatus;
 
-
+constructor() {
+    this.eventService.getAllByTrending();
+  };
  
 }
