@@ -1,6 +1,7 @@
 import { NgOptimizedImage } from '@angular/common';
-import { afterRenderEffect, Component, ElementRef, signal, viewChild } from '@angular/core';
+import { afterRenderEffect, Component, ElementRef, inject, signal, viewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { ThemeService } from '../../services/theme.service';
 
 @Component({
   imports: [NgOptimizedImage, RouterLink],
@@ -12,6 +13,9 @@ import { RouterLink } from '@angular/router';
   },
 })
 export class Header {
+  themeService = inject(ThemeService);
+
+
   protected readonly isMenuOpen = signal(false);
   protected readonly isDirectoriesOpen = signal(false);
   private readonly dropdown = viewChild.required<ElementRef<HTMLElement>>('dropdown');
