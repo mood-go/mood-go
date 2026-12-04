@@ -1,0 +1,18 @@
+.loading-bar {
+  background: var(--accent);
+  width: 0%;
+  height: 3px;
+  position: absolute;
+  animation: loading 3s ease-out forwards;
+  z-index: 999;
+  top: 68px;
+}
+
+@keyframes loading {
+  0% {
+    width: 0%;
+  }
+  100% {
+    width: 90%;
+  }
+}
