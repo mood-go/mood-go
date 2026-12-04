@@ -10,6 +10,7 @@ import {
 } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { LoadingBar } from '../loading-bar/loading-bar';
+import { ThemeService } from '../../services/theme.service';
 
 @Component({
   imports: [NgOptimizedImage, RouterLink, LoadingBar],
@@ -21,6 +22,8 @@ import { LoadingBar } from '../loading-bar/loading-bar';
   },
 })
 export class Header {
+  themeService = inject(ThemeService);
+
   protected readonly isMenuOpen = signal(false);
   protected readonly isDirectoriesOpen = signal(false);
   private readonly dropdown = viewChild.required<ElementRef<HTMLElement>>('dropdown');

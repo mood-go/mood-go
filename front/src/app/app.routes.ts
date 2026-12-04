@@ -9,6 +9,7 @@ import { Accessibility } from './pages/accessibility/accessibility';
 import { PageDetails } from './pages/page-details/page-details';
 import { mediaDetailsResolver } from './resolvers/media-details-resolver';
 import { EventNotFound } from './pages/event-not-found/event-not-found';
+import { Login } from './pages/login/login';
 
 export const routes: Routes = [
   { path: '', component: Home },
@@ -22,6 +23,7 @@ export const routes: Routes = [
   { path: 'evenement/introuvable', component: EventNotFound },
   { path: 'film-series', component: MovieTvShowList },
   { path: 'mentions-legales', component: LegalNotice },
+  { path: 'connexion', component: Login },
   { path: 'cgu', component: GeneralTermsOfUse },
   { path: 'confidentialite', component: Confidentiality },
   { path: 'accessibilite', component: Accessibility },
