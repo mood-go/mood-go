@@ -1,0 +1,102 @@
+/* ============================================================
+   Aucune activité trouvée
+   Bouton « Retour » en haut à gauche, message centré dessous.
+   ============================================================ */
+
+:host {
+  display: block;
+}
+
+.event-not-found {
+  padding-block: 1rem 4rem;
+  padding-inline: var(--page-margin); /* Même marge latérale que le header et le footer */
+  font-family: var(--font-body);
+}
+
+/* --- Icônes en masque : prennent la couleur du texte --- */
+.icon {
+  display: inline-block;
+  background: currentColor;
+  mask: var(--icon) center / contain no-repeat;
+}
+
+.icon-back {
+  --icon: url('/assets/images/icon/arrow-left.svg');
+  width: 1rem;
+  height: 1rem;
+}
+
+.icon-not-found {
+  --icon: url('/assets/images/icon/notfound.svg');
+  width: 2rem;
+  height: 2rem;
+}
+
+/* --- Bouton « Retour » : présenté comme un lien --- */
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0;
+  border: none;
+  background: none;
+  color: var(--link);
+  font-size: var(--fs-footer);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* --- Message centré --- */
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  margin-block-start: 2rem;
+  text-align: center;
+}
+
+.illustration {
+  display: grid;
+  place-items: center;
+  width: 5rem;
+  height: 5rem;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--primary);
+}
+
+.title {
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: var(--fs-tagline);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+/* --- Boutons d'action --- */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.btn {
+  padding: 0.75rem 1.25rem;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  font-size: var(--fs-badge);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.btn-secondary {
+  border-color: var(--text);
+  color: var(--text);
+}
