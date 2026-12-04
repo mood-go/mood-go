@@ -2,6 +2,7 @@
 
 [Documentation for application development](./docs/DEV.md)
 [API Documentation](./docs/API.md)
+[List of components](./docs/COMPONENTS.md)
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.7.
 

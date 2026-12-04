@@ -2,6 +2,7 @@
 
 [README](../README.md)
 [API Documentation](./API.md)
+[List of components](./COMPONENTS.md)
 
 ## Use the environment files
 
