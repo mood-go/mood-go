@@ -3,8 +3,8 @@ import { MovieTvShowList } from './pages/movie-tv-show-list/movie-tv-show-list';
 import { NotFound } from './pages/not-found/not-found';
 import { Home } from './pages/home/home';
 import { ActivityInternal } from './components/activity-internal/activity-internal';
-import { MovieCategories } from './components/movie-categories/movie-categories';
-import { MovieTypes } from './components/movie-types/movie-types';
+import { Categories } from './components/movie-categories/categories';
+import { Types } from './components/types/types';
 import { ContentSuggestion } from './components/content-suggestion/content-suggestion';
 import { GeneralTermsOfUse } from './pages/general-terms-of-use/general-terms-of-use';
 import { LegalNotice } from './pages/legal-notice/legal-notice';
@@ -27,30 +27,17 @@ export const routes: Routes = [
   { path: 'evenement/introuvable', component: EventNotFound },
   { path: 'film-series', component: MovieTvShowList },
 
-    {
-    path: 'test', component: ActivityInternal,
+  {
+    path: 'activityInternal', component: ActivityInternal,
   },
-    {
-    path: 'movie', component: MovieTypes,
-  }, 
-
-   {
-    path: 'popular', component: MovieCategories,
+  {
+    path: 'types', component: Types,
   },
 
-    {
-    path: 'now_playing', component: MovieCategories,
+  {
+    path: 'Categories', component: Categories,
   },
-
-    {
-    path: 'top_rated', component: MovieCategories,
-  },
-
-    {
-    path: 'upcoming', component: MovieCategories,
-  },
-
-   {
+  {
     path: 'suggestedMovieOrTVShow', component: ContentSuggestion,
   },
   { path: 'mentions-legales', component: LegalNotice },

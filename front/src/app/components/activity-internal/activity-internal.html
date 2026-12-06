@@ -1,8 +1,13 @@
 <section>
-
+<p>Etapes {{step()}}</p>
+</section>
+<section>
     @for(activity of activityInternal; track $index){
-         <app-select-link [nameLink]="activity.nameActivityInternal" [methodLink]="activity.methode" [routerLink] = "activity.routerLink"></app-select-link>
+         <app-select-link [nameLink]="activity.nameActivityInternal" [methodLink]="activity.methode"  [routerLink]="activity.routerLink"></app-select-link>
     } @empty {
         <p>Désolé</p>
     }
+</section>
+<section>
+    <app-link-navigation-activity-internal></app-link-navigation-activity-internal>
 </section>

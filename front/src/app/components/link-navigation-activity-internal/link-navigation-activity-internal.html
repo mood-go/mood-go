@@ -1,0 +1,19 @@
+<section>
+ <div>
+    @if(step() === '1 sur 3'){
+     <a disabled>{{linkBack()}}</a>
+    }
+     @else if(step() === '2 sur 3'){
+     <a [routerLink]="routerLinkActivityInternal">{{linkBack()}}</a>
+    }
+   
+     @else if(step() === '3 sur 3'){
+     <a [routerLink]="routerLinkTypes">{{linkBack()}}</a>
+    }
+   
+ </div>
+   <a  [routerLink]="routerLinkActivityInternal">{{linkStartOver()}}</a>
+<div>
+
+</div>
+</section>

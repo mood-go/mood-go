@@ -51,3 +51,22 @@ export function isWatchProvider(value: unknown): value is WatchProviders {
     value.results !== null
   );
 }
+
+
+export type type = {
+  nameType : string ;
+  methodeType: () =>void;
+  routerLink: string ;
+}
+
+export type ActivityInt = {
+ nameActivityInternal: string;
+  methode: () => void;
+  routerLink: string;
+  
+}
+
+export type Category = {
+   nameCategory : string;
+   methodeCategory: ()=>void;
+}

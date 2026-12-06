@@ -16,6 +16,8 @@ export class ServiceStep {
 
     choiceCategories = signal<number[]>([]);
 
+    step = signal<string>('');
+
     loading = signal<string>('Chargement en cours');
 
     messageError = signal<string>('');
@@ -47,12 +49,18 @@ export class ServiceStep {
         const randomIndex = Math.floor(
             Math.random() * response.results.length
         );
+       
 
-   const reponsesugestion =  response.results[randomIndex] ?? null;
+   let reponsesugestion =  response.results[randomIndex] ?? null;
 
+
+   if(reponsesugestion ===  this.suggestion())
+   {
+     this.suggestion.set(null)
+   }
+
+   reponsesugestion =  response.results[randomIndex] ?? null;
           this.suggestion.set(reponsesugestion)
-
-
     }
 
 

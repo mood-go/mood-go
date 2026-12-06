@@ -1,22 +1,36 @@
-import { Component , inject , signal} from '@angular/core';
+import { Component , inject , input, signal} from '@angular/core';
 import { ServiceStep } from '../../services/service-step';
 import { SelectButton } from '../select-button/select-button';
 import { RouterLink } from '@angular/router';
+import { Category } from '../../models/movieAndTvShow.model';
+import { LinkNavigationActivityInternal } from '../link-navigation-activity-internal/link-navigation-activity-internal';
+
 @Component({
-  imports: [SelectButton, RouterLink],
-  selector: 'app-movie-categories',
-  styleUrl: './movie-categories.css',
-  templateUrl: './movie-categories.html',
+  imports: [SelectButton, RouterLink,LinkNavigationActivityInternal ],
+  selector: 'app-categories',
+  styleUrl: './categories.css',
+  templateUrl: './categories.html',
 })
-export class MovieCategories {
+export class Categories {
 
-
+ 
   serviceStep = inject(ServiceStep);
+  step = this.serviceStep.step;
+
+  choiceActivityInternal = this.serviceStep.choiceActivityInternal;
 
   choiceCategories= this.serviceStep.choiceCategories;
   alert = signal<string>('');
 
-  movieCategories = [{ nameCategory: "Action", methodeCategory: this.choiceAction.bind(this)},
+  categories = signal<Category[]>([]);
+
+
+  constructor(){
+    this.step.set('3 sur 3')
+    this.loadCategories();
+  }
+
+  movieCategories: Category []= [{ nameCategory: "Action", methodeCategory: this.choiceAction.bind(this)},
   {
     nameCategory: "Animation", methodeCategory: this.choiceAnimation.bind(this)
   },
@@ -68,6 +82,19 @@ export class MovieCategories {
   }
   ]
 
+  tvCategories : Category []= [];
+
+
+  loadCategories(): void{
+
+    if (this.choiceActivityInternal() === "movie")
+    {
+       this.categories.set(this.movieCategories)
+    }
+    else if (this.choiceActivityInternal() === "tv"){
+    this.categories.set(this.tvCategories);
+    }
+  }
 
   choiceAction(){
     if (this.choiceCategories().includes(28)){

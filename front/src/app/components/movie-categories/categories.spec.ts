@@ -1,16 +1,16 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { MovieTypes } from './movie-types';
+import { Categories } from './categories';
 
-describe('MovieTypes', () => {
-  let component: MovieTypes;
-  let fixture: ComponentFixture<MovieTypes>;
+describe('MovieCategories', () => {
+  let component: Categories;
+  let fixture: ComponentFixture<Categories>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [MovieTypes],
+      imports: [Categories],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(MovieTypes);
+    fixture = TestBed.createComponent(Categories);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });
