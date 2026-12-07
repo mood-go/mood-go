@@ -1,12 +1,11 @@
 import { Component, inject, computed, model } from '@angular/core';
-import { JsonPipe } from '@angular/common';
 import { Activity, Filter, filterDefault } from '../../models/filter.model';
 import { GenreService } from '../../services/genre.service';
 import { TvShowService } from '../../services/tv-show.service';
 import { MovieService } from '../../services/movie.service';
 
 @Component({
-  imports: [JsonPipe],
+  imports: [],
   selector: 'app-filter-list',
   styleUrl: './filter-list.css',
   templateUrl: './filter-list.html',
