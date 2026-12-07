@@ -27,8 +27,10 @@
 }
 </section>
 <section>
-    <a [routerLink]="'evenement/details/:type/:id'"></a>
-    <a [routerLink]="routerLinkOtherSuggestion">Autre idée</a>
+   <a [routerLink]="['/evenement/details', choiceActivityInternaletranslate(), suggestion()?.id]">
+  Affiche details
+</a>
+    <a [routerLink]="routerLinkOtherSuggestion" (click)="otherSuggestionActivityInternal()">Autre idée</a>
 </section>
 
 

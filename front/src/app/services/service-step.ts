@@ -10,20 +10,13 @@ import { activityInternal } from '../models/model-serviceStep';
 
 @Service()
 export class ServiceStep {
-
+    private readonly http = inject(HttpClient);
     choiceActivityInternal = signal<activityInternal>('');
     choiceType = signal<string>('');
-
-    choiceCategories = signal<number[]>([]);
-
+    choiceCategory = signal<number[]>([]);
     step = signal<string>('');
-
     loading = signal<string>('Chargement en cours');
-
     messageError = signal<string>('');
-
-    http = inject(HttpClient);
-
     suggestion = signal<Movie | TvShow | null>(null);
 
 
@@ -34,7 +27,7 @@ export class ServiceStep {
         };
 
         const params = {
-            with_genres: this.choiceCategories().join(','),
+            with_genres: this.choiceCategory().join(','),
             sort_by: this.choiceType()
         };
 
@@ -49,18 +42,12 @@ export class ServiceStep {
         const randomIndex = Math.floor(
             Math.random() * response.results.length
         );
-       
-
-   let reponsesugestion =  response.results[randomIndex] ?? null;
 
 
-   if(reponsesugestion ===  this.suggestion())
-   {
-     this.suggestion.set(null)
-   }
+        const reponsesugestion = response.results[randomIndex] ?? null;
 
-   reponsesugestion =  response.results[randomIndex] ?? null;
-          this.suggestion.set(reponsesugestion)
+
+        this.suggestion.set(reponsesugestion)
     }
 
 
@@ -72,7 +59,7 @@ export class ServiceStep {
         };
 
         const params = {
-            with_genres: this.choiceCategories().join(','),
+            with_genres: this.choiceCategory().join(','),
             sort_by: this.choiceType()
         };
 
@@ -91,9 +78,9 @@ export class ServiceStep {
 
         const randomIndex = Math.floor(Math.random() * response.results.length);
 
-        const reponsesugestion =  response.results[randomIndex] ?? null;
+        const reponsesugestion = response.results[randomIndex] ?? null;
 
-          this.suggestion.set(reponsesugestion)
+        this.suggestion.set(reponsesugestion)
 
 
     }
@@ -103,19 +90,19 @@ export class ServiceStep {
 
         try {
             if (this.choiceActivityInternal() === 'movie') {
-               await this.suggestionMovie();
+                await this.suggestionMovie();
             }
 
             if (this.choiceActivityInternal() === 'tv') {
                 await this.suggestionTv();
             }
 
-            
+
         }
 
         catch (e) {
             this.messageError.set('Une erreur est survenue.');
-           
+
         }
 
         finally {

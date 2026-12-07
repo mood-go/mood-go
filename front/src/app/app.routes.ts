@@ -35,7 +35,7 @@ export const routes: Routes = [
   },
 
   {
-    path: 'Categories', component: Categories,
+    path: 'categories', component: Categories,
   },
   {
     path: 'suggestedMovieOrTVShow', component: ContentSuggestion,

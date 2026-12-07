@@ -14,33 +14,30 @@ import { LinkNavigationActivityInternal } from '../link-navigation-activity-inte
 })
 export class Types {
 
-  
+
 
   serviceStep = inject(ServiceStep);
   step = this.serviceStep.step;
   choiceActivityInternal = this.serviceStep.choiceActivityInternal;
-
   choiceType = this.serviceStep.choiceType;
-
-
   types = signal<type[]>([]);
 
   constructor() {
     this.step.set('2 sur 3')
-   this.loadTypes();
+    this.loadTypes();
 
-}
+  }
 
 
-  movieTypes: type[] = [{ nameType: "Films actuellement", methodeType: this.nowPlaying.bind(this), routerLink: "movieCategories" },
+  movieTypes: type[] = [{ nameType: "Films actuellement", methodeType: this.nowPlaying.bind(this), routerLink: "/categories" },
   {
-    nameType: "Film populaires", methodeType: this.popular.bind(this), routerLink: "/Categories"
+    nameType: "Film populaires", methodeType: this.popular.bind(this), routerLink: "/categories"
   },
   {
-    nameType: "Films les mieux notés", methodeType: this.topRated.bind(this), routerLink: "/Categories"
+    nameType: "Films les mieux notés", methodeType: this.topRated.bind(this), routerLink: "/categories"
   },
   {
-    nameType: "Prochaines sorties", methodeType: this.upComing.bind(this), routerLink: "/Categories"
+    nameType: "Prochaines sorties", methodeType: this.upComing.bind(this), routerLink: "/categories"
   }
   ]
 

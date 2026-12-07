@@ -1,9 +1,10 @@
 <section>
 <p>Etapes {{step()}}</p>
+
 </section>
 <section>
     <div>
-        <p>{{alert()}}</p>
+        <p>{{messageNumberCategory()}}</p>
     </div>
     @for(category of categories(); track $index){
       <app-select-button [name]="category.nameCategory" [methode]="category.methodeCategory"  ></app-select-button>
@@ -11,7 +12,4 @@
     </section>
 <section>
     <app-link-navigation-activity-internal></app-link-navigation-activity-internal>
-</section>
-<section>
-    <a routerLink="/suggestedMovieOrTVShow">Suivant</a>
 </section>
