@@ -36,7 +36,7 @@ export class TvShowService {
   }
 
   async getWithFilter(filter: Filter = filterDefault): Promise<void> {
-    await this.genreService.getGenres('tv');
+    await this.genreService.getAllGenres('tv');
     this.filteringStatus.set('loading');
     try {
       const headers = { Authorization: `Bearer ${environment.tmdbApiTokenAccess}` };

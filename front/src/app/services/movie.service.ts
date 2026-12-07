@@ -38,7 +38,7 @@ export class MovieService {
     }
   }
   async getWithFilter(filter: Filter = filterDefault): Promise<void> {
-    await this.genreService.getGenres('movie');
+    await this.genreService.getAllGenres('movie');
     this.filteringStatus.set('loading');
 
     try {

@@ -12,7 +12,7 @@ export class GenreService {
   readonly genres = signal<Genre[]>([]);
   readonly genreStatus = signal<Status>('loading');
 
-  async getGenres(activity: Activity): Promise<void> {
+  async getAllGenres(activity: Activity): Promise<void> {
     this.genreStatus.set('loading');
     try {
       const headers = { Authorization: `Bearer ${environment.tmdbApiTokenAccess}` };
