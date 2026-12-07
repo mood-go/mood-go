@@ -1,9 +1,10 @@
 import { Component, computed, effect, inject } from '@angular/core';
 import { EventService } from '../../services/event.service.service';
 import { Event } from '../../models/event.model';
+import { EventCard } from '../../event-card/event-card';
 
 @Component({
-  imports: [],
+  imports: [EventCard],
   selector: 'app-event-list',
   styleUrl: './event-list.css',
   templateUrl: './event-list.html',
@@ -17,15 +18,7 @@ export class EventList {
   loading = this.eventService.eventStatus;
   error = this.eventService.eventStatus;
 
-// constructor() {
-//     this.eventService.getAllByevents();
-//     effect(() => {
-//       const events = this.eventService.events();
-//       if (events?.length) {
-//         console.log(events[0]);
-//       }
-//     });
-//   };
+
  constructor() {
     this.eventService.getAllByevents();
           
