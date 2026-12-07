@@ -3,16 +3,20 @@ import { Status } from '../models/status.model';
 import { firstValueFrom, map, Observable } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../environments/environment';
-import { isTvShowDetails, TvShow, TvShowResponse } from '../models/tvShow.model';
+import { Filter, filterDefault } from '../models/filter.model';
+import { isTvShowDetails, isTvShowResponse, TvShow, TvShowResponse } from '../models/tvShow.model';
 import { MediaDetails } from '../models/media.model';
-import { toTvShowMediaDetails } from '../mappers/tvShow.mapper';
+import { toTvShowCards, toTvShowMediaDetails } from '../mappers/tvShow.mapper';
+import { GenreService } from './genre.service';
 
 @Service()
 export class TvShowService {
   private readonly http = inject(HttpClient);
-
-  private readonly trending = signal<TvShow[]>([]);
+  readonly trending = signal<TvShow[]>([]);
   readonly trendingStatus = signal<Status>('loading');
+  readonly filtered = signal<MediaDetails[]>([]);
+  private readonly genreService = inject(GenreService);
+  readonly filteringStatus = signal<Status>('loading');
 
   async getAllByTrending(): Promise<void> {
     this.trendingStatus.set('loading');
@@ -28,6 +32,40 @@ export class TvShowService {
     } catch (e) {
       console.error(e);
       this.trendingStatus.set('error');
+    }
+  }
+
+  async getWithFilter(filter: Filter = filterDefault): Promise<void> {
+    await this.genreService.getGenres('tv');
+    this.filteringStatus.set('loading');
+    try {
+      const headers = { Authorization: `Bearer ${environment.tmdbApiTokenAccess}` };
+      const params: Record<string, string | number | boolean> = {
+        sort_by: filter.sortBy,
+        page: filter.pageNumber,
+        language: 'fr-FR',
+        include_adult: false,
+      };
+      if (filter.typeGenre.length > 0) {
+        params['with_genres'] = filter.typeGenre.join(',');
+      }
+      const response = await firstValueFrom(
+        this.http.get<unknown>(`${environment.tmdbApiUrl}/discover/tv`, {
+          headers,
+          params,
+        }),
+      );
+
+      if (!isTvShowResponse(response)) {
+        throw new Error('Réponse invalide pour la liste des séries');
+      }
+      const genres = this.genreService.genres();
+      this.filtered.set(response.results.map((tvShow) => toTvShowCards(tvShow, genres)));
+
+      this.filteringStatus.set('success');
+    } catch (e) {
+      console.error(e);
+      this.filteringStatus.set('error');
     }
   }
 

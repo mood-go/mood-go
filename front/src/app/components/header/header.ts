@@ -1,4 +1,3 @@
-import { NgOptimizedImage } from '@angular/common';
 import {
   afterRenderEffect,
   Component,
@@ -13,7 +12,7 @@ import { LoadingBar } from '../loading-bar/loading-bar';
 import { ThemeService } from '../../services/theme.service';
 
 @Component({
-  imports: [NgOptimizedImage, RouterLink, LoadingBar],
+  imports: [RouterLink, LoadingBar],
   selector: 'app-header',
   styleUrl: './header.css',
   templateUrl: './header.html',

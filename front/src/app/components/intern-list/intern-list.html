@@ -1,0 +1,5 @@
+@for (media of visibleFilteredMedia(); track media.id) {
+  <app-intern-card [media]="media" />
+} @empty {
+  <h2>Votre sélection est trop précise, rien ne correspond !</h2>
+}
