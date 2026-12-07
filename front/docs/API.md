@@ -2,6 +2,7 @@
 
 [README](../README.md)
 [Documentation for application development](./DEV.md)
+[List of components](./COMPONENTS.md)
 
 ## themoviedb
 

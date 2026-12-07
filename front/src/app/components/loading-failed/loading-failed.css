@@ -1,0 +1,75 @@
+/* Bloc centré verticalement et horizontalement */
+.loading-failed {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 4rem var(--page-margin);
+  text-align: center;
+}
+
+/* Pastille ronde de l'icône */
+.icon {
+  display: grid;
+  place-items: center;
+  width: 5.5rem;
+  height: 5.5rem;
+  border-radius: 50%;
+  background: var(--surface-raised);
+  color: var(--error);
+}
+
+/* Le SVG sert de masque : sa couleur vient de --error et suit le thème */
+.icon-time-out {
+  width: 2.25rem;
+  height: 2.25rem;
+  background: currentColor;
+  mask: url('/assets/images/icon/time-out.svg') center / contain no-repeat;
+}
+
+h2 {
+  font-size: var(--fs-h1);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -1px;
+  color: var(--text);
+}
+
+p {
+  max-width: 40rem;
+  font-family: var(--font-display);
+  font-size: var(--fs-intro);
+  color: var(--text-secondary);
+}
+
+/* Les boutons passent l'un sous l'autre sur petit écran */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: var(--fs-button);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.btn-secondary {
+  border: 2px solid var(--text);
+  color: var(--text);
+}

@@ -1,0 +1,13 @@
+<section class="loading-failed" aria-labelledby="loading-failed-title">
+  <div class="icon" aria-hidden="true">
+    <span class="icon-time-out"></span>
+  </div>
+
+  <h2 id="loading-failed-title">Impossible de charger tes {{ pageName() }}</h2>
+  <p>Impossible de charger tes {{pageName()}}, merci de réessayer dans quelques minutes.</p>
+
+  <div class="actions">
+    <button type="button" class="btn btn-primary" (click)="reload()">Rechargez la page</button>
+    <a routerLink="/" class="btn btn-secondary">Retour</a>
+  </div>
+</section>
