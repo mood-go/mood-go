@@ -1,15 +1,31 @@
-<section>
-<p>Etapes {{step()}}</p>
-
-</section>
-<section>
-    <div>
-        <p>{{messageNumberCategory()}}</p>
+<section class="step-page" aria-labelledby="step-title">
+  <div class="step-progress">
+    <p class="step-label">Étape {{step()}}</p>
+    <!-- Barres décoratives : le texte « Étape 3 sur 3 » donne déjà l'info -->
+    <div class="step-bars" aria-hidden="true">
+      <span class="bar is-done"></span>
+      <span class="bar is-done"></span>
+      <span class="bar is-done"></span>
     </div>
+  </div>
+
+  <header class="step-header">
+    <h1 id="step-title" class="step-title">En mode Cocooning !</h1>
+    <!-- aria-live : le lecteur d'écran annonce le compteur et le message de limite -->
+    <p class="step-subtitle" aria-live="polite">
+      {{messageNumberCategory()}} · {{choiceCategory().length}} sélectionné(s)
+    </p>
+  </header>
+
+  <div class="choices">
     @for(category of categories(); track $index){
-      <app-select-button [name]="category.nameCategory" [methode]="category.methodeCategory"  ></app-select-button>
+      <app-select-button
+        [name]="category.nameCategory"
+        [methode]="category.methodeCategory"
+        [selected]="choiceCategory().includes(category.idCategory)"
+      ></app-select-button>
     }
-    </section>
-<section>
-    <app-link-navigation-activity-internal></app-link-navigation-activity-internal>
+  </div>
+
+  <app-link-navigation-activity-internal></app-link-navigation-activity-internal>
 </section>

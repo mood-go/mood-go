@@ -1,36 +1,47 @@
-
-<section>
-
 @if (suggestion(); as result) {
-   
-  @if ('original_title' in result) {
-    <p>{{ result.original_title }}</p>
-    <p>{{ result.release_date }}</p>
-     <p>{{ result.overview }}</p>
-     <p>{{ choiceCategory()}}</p>
-     <p>{{ result.vote_average}}</p>
-  }
+  <!-- Les films ont title / release_date, les séries name / first_air_date -->
+  @let title = 'title' in result ? result.title : result.name;
+  @let date = 'release_date' in result ? result.release_date : result.first_air_date;
 
-  @if ('original_name' in result) {
-    <p>{{ result.original_name }}</p>
-    <p>{{ result.first_air_date }}</p>
-    <p>{{ result.overview }}</p>
-    <p>{{  choiceCategory()}}</p>
-    <p>{{ result.vote_average}}</p>
+  <article class="suggestion" aria-labelledby="suggestion-title">
+    <img class="poster" [src]="posterUrl()" [alt]="'Affiche de ' + title" width="500" height="750" />
 
-  }
+    <div class="content">
+      <p class="overline">Ton idée du moment</p>
+      <h1 id="suggestion-title" class="title">{{ title }}</h1>
+
+      <div class="meta">
+        <!-- Note TMDB sur 10 affichée en 5 étoiles : l'étoile n est pleine si la note ≥ 2n - 1 -->
+        <span class="stars" aria-hidden="true">
+          @for (star of [1, 2, 3, 4, 5]; track star) {
+            <span class="star">{{ result.vote_average >= star * 2 - 1 ? '★' : '☆' }}</span>
+          }
+        </span>
+        <span class="visually-hidden">Note : {{ result.vote_average / 2 | number: '1.0-1' }} sur 5</span>
+
+        @if (date) {
+          <span class="year">[{{ date.slice(0, 4) }}]</span>
+        }
+      </div>
+
+      @if (result.overview) {
+        <p class="overview">{{ result.overview }}</p>
+      }
+
+      <div class="actions">
+        <a class="button button-primary" [routerLink]="['/evenement/details', choiceActivityInternaletranslate(), result.id]">
+          Voir le détail<span class="icon icon-next" aria-hidden="true"></span>
+        </a>
+        <button class="button button-secondary" type="button" (click)="otherSuggestionActivityInternal()">
+          <span class="icon icon-restart" aria-hidden="true"></span>Autre idée
+        </button>
+      </div>
+    </div>
+  </article>
+} @else if (messageError()) {
+  <p class="message" role="alert">{{ messageError() }}</p>
+} @else if (loading()) {
+  <p class="message" role="status">{{ loading() }}</p>
+} @else {
+  <p class="message">Aucune idée trouvée pour ces choix.</p>
 }
-
-
-@else{
-<p>{{messageError()}}</p>
-}
-</section>
-<section>
-   <a [routerLink]="['/evenement/details', choiceActivityInternaletranslate(), suggestion()?.id]">
-  Affiche details
-</a>
-    <a [routerLink]="routerLinkOtherSuggestion" (click)="otherSuggestionActivityInternal()">Autre idée</a>
-</section>
-
-

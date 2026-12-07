@@ -12,4 +12,7 @@ export class SelectButton {
 
   methode = input.required<() => void>();
 
+  // true quand le choix fait partie de la sélection (garde la couleur du survol)
+  selected = input<boolean>(false);
+
 }

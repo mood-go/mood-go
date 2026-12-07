@@ -68,5 +68,6 @@ export type ActivityInt = {
 
 export type Category = {
    nameCategory : string;
+   idCategory: number;
    methodeCategory: ()=>void;
 }

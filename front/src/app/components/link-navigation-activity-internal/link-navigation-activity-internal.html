@@ -1,21 +1,27 @@
-<section>
- <div>
+<nav class="step-nav" aria-label="Navigation entre les étapes">
+  <div class="secondary-actions">
     @if(step() === '1 sur 3'){
-     <a disabled>{{linkBack()}}</a>
+      <a class="nav-button" disabled>
+        <span class="icon icon-back" aria-hidden="true"></span>{{linkBack()}}
+      </a>
     }
-     @else if(step() === '2 sur 3'){
-     <a [routerLink]="routerLinkActivityInternal">{{linkBack()}}</a>
+    @else if(step() === '2 sur 3'){
+      <a class="nav-button" [routerLink]="routerLinkActivityInternal">
+        <span class="icon icon-back" aria-hidden="true"></span>{{linkBack()}}
+      </a>
     }
-   
-     @else if(step() === '3 sur 3'){
-     <a [routerLink]="routerLinkTypes">{{linkBack()}}</a>
+    @else if(step() === '3 sur 3'){
+      <a class="nav-button" [routerLink]="routerLinkTypes">
+        <span class="icon icon-back" aria-hidden="true"></span>{{linkBack()}}
+      </a>
     }
-   
- </div>
- <div>
-   <a  [routerLink]="routerLinkActivityInternal">{{linkStartOver()}}</a>
-</div>
-   <div>
-    <a routerLink="/suggestedMovieOrTVShow">Suivant</a>
-</div>
-</section>
+
+    <a class="nav-button" [routerLink]="routerLinkActivityInternal">
+      <span class="icon icon-restart" aria-hidden="true"></span>{{linkStartOver()}}
+    </a>
+  </div>
+
+  <a class="nav-button nav-button-primary" routerLink="/suggestedMovieOrTVShow">
+    Suivant<span class="icon icon-next" aria-hidden="true"></span>
+  </a>
+</nav>

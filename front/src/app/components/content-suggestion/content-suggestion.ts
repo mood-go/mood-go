@@ -3,8 +3,10 @@ import { ServiceStep } from '../../services/service-step';
 import { MovieResponse, Movie } from '../../models/movie.model';
 import { TvShow, TvShowResponse } from '../../models/tvShow.model';
 import { RouterLink } from '@angular/router';
+import { DecimalPipe } from '@angular/common';
+import { getImageUrl } from '../../mappers/tmdb-image';
 @Component({
-  imports: [RouterLink],
+  imports: [RouterLink, DecimalPipe],
   selector: 'app-content-suggestion',
   styleUrl: './content-suggestion.css',
   templateUrl: './content-suggestion.html',
@@ -19,6 +21,16 @@ export class ContentSuggestion  {
   messageError = this.serviceStep.messageError;
   routerLinkOtherSuggestion = '/suggestedMovieOrTVShow'
 
+
+// Affiche verticale : on ne passe que poster_path,
+// sinon le mapper choisit l'image paysage (backdrop_path)
+posterUrl = computed(() => {
+  const result = this.suggestion();
+  if (result === null) {
+    return '';
+  }
+  return getImageUrl({ poster_path: result.poster_path, backdrop_path: null });
+});
 
 choiceActivityInternaletranslate = computed(()=> {
   if (this.choiceActivityInternale() === 'movie'){
