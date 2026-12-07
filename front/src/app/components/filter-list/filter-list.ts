@@ -11,21 +11,21 @@ import { MovieService } from '../../services/movie.service';
   templateUrl: './filter-list.html',
 })
 export class FilterList {
-  genreService = inject(GenreService);
-  tvShowService = inject(TvShowService);
-  movieService = inject(MovieService);
+  private genreService = inject(GenreService);
+  private tvShowService = inject(TvShowService);
+  private movieService = inject(MovieService);
   filter = model<Filter>(filterDefault);
 
   constructor() {
     this.applyFilter();
   }
 
-  selectChoice(choice: Activity) {
+  private selectChoice(choice: Activity) {
     this.filter.update((el) => ({ ...el, activity: choice, typeGenre: [] }));
     this.applyFilter();
   }
 
-  toggleGenre(id: number, checked: boolean) {
+  private toggleGenre(id: number, checked: boolean) {
     if (checked) {
       this.filter.update((el) => ({ ...el, typeGenre: [...el.typeGenre, id] }));
     } else {
@@ -38,8 +38,7 @@ export class FilterList {
   }
 
   visibleGenre = computed(() => {
-    const genre = this.genreService.genres();
-    return genre;
+    return this.genreService.genres();
   });
 
   private applyFilter() {

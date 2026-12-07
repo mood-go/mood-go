@@ -16,6 +16,7 @@ export class MovieService {
   readonly filtered = signal<MediaDetails[]>([]);
   readonly trending = signal<Movie[]>([]);
   readonly trendingStatus = signal<Status>('loading');
+  readonly filteringStatus = signal<Status>('loading');
 
   async getAllByTrending(): Promise<void> {
     this.trendingStatus.set('loading');
@@ -38,7 +39,7 @@ export class MovieService {
   }
   async getWithFilter(filter: Filter = filterDefault): Promise<void> {
     await this.genreService.getGenres('movie');
-    this.trendingStatus.set('loading');
+    this.filteringStatus.set('loading');
 
     try {
       const headers = { Authorization: `Bearer ${environment.tmdbApiTokenAccess}` };
@@ -64,10 +65,10 @@ export class MovieService {
       const genres = this.genreService.genres();
       this.filtered.set(response.results.map((movie) => toMovieCards(movie, genres)));
 
-      this.trendingStatus.set('success');
+      this.filteringStatus.set('success');
     } catch (e) {
       console.error(e);
-      this.trendingStatus.set('error');
+      this.filteringStatus.set('error');
     }
   }
   getById(id: string): Observable<MediaDetails> {

@@ -16,6 +16,7 @@ export class TvShowService {
   readonly trendingStatus = signal<Status>('loading');
   readonly filtered = signal<MediaDetails[]>([]);
   private readonly genreService = inject(GenreService);
+  readonly filteringStatus = signal<Status>('loading');
 
   async getAllByTrending(): Promise<void> {
     this.trendingStatus.set('loading');
@@ -36,7 +37,7 @@ export class TvShowService {
 
   async getWithFilter(filter: Filter = filterDefault): Promise<void> {
     await this.genreService.getGenres('tv');
-    this.trendingStatus.set('loading');
+    this.filteringStatus.set('loading');
     try {
       const headers = { Authorization: `Bearer ${environment.tmdbApiTokenAccess}` };
       const params: Record<string, string | number | boolean> = {
@@ -61,10 +62,10 @@ export class TvShowService {
       const genres = this.genreService.genres();
       this.filtered.set(response.results.map((tvShow) => toTvShowCards(tvShow, genres)));
 
-      this.trendingStatus.set('success');
+      this.filteringStatus.set('success');
     } catch (e) {
       console.error(e);
-      this.trendingStatus.set('error');
+      this.filteringStatus.set('error');
     }
   }
 

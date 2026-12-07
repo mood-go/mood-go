@@ -1,8 +1,8 @@
 import { Component, inject, input, computed } from '@angular/core';
 import { TvShowService } from '../../services/tv-show.service';
-import { Activity, Filter } from '../../models/filter.model';
-import { InternCard } from '../intern-card/intern-card';
+import { Filter } from '../../models/filter.model';
 import { MovieService } from '../../services/movie.service';
+import { InternCard } from '../intern-card/intern-card';
 
 @Component({
   imports: [InternCard],
@@ -11,8 +11,8 @@ import { MovieService } from '../../services/movie.service';
   templateUrl: './intern-list.html',
 })
 export class InternList {
-  tvShowService = inject(TvShowService);
-  movieService = inject(MovieService);
+  private tvShowService = inject(TvShowService);
+  private movieService = inject(MovieService);
   filter = input.required<Filter>();
 
   visibleFilteredMedia = computed(() => {
