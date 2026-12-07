@@ -11,26 +11,26 @@ export class EventService {
   private readonly http = inject(HttpClient);
 
   readonly trending = signal<Event[]>([]);
-  readonly trendingStatus = signal<Status>('loading');
+  readonly eventStatus = signal<Status>('loading');
 
   async getAllByTrending(): Promise<void> {
-    this.trendingStatus.set('loading');
+    this.eventStatus.set('loading');
     try {
       const headers = { 'X-API-Key': environment.dataTourismToken }; //utilisation de la clée pour récuper l'API
       const response = await firstValueFrom(
         this.http.get<EventResponse>(
-          `${environment.dataTourismUrl}?page_size=20&insee=37261&department=37`, //Url + filtres de l'API pour récupérer les événements de Tours
+          `${environment.dataTourismUrl}?geo_distance=47.3941%2C0.6848%2C20km&fields=label%2CtakesPlaceAt&lang=fr&page_size=100&page=1`, //Url + filtres de l'API pour récupérer les événements de Tours
           {
             headers,
           },
         ),
       );
       this.trending.set(response.objects);
-      this.trendingStatus.set('success');
+      this.eventStatus.set('success');
       console.log(response);
     } catch (e) {
       console.error(e);
-      this.trendingStatus.set('error');
+      this.eventStatus.set('error');
     }
   }
 }

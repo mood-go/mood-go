@@ -37,10 +37,12 @@ export type Event = {
             locator: string[],
         ],
     ],
-    appliesOnPeriod: [{
+    takesPlaceAt: {
         endTime: string,
         startDate: string,
-    }],
+        endDate: string,
+        startTime: string,
+    }[],
     offers: [{
         pricesSpecification: [{
             minPrice: number,

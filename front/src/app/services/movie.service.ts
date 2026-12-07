@@ -10,26 +10,26 @@ export class MovieService {
   private readonly http = inject(HttpClient);
 
   private readonly trending = signal<Movie[]>([]);
-  readonly trendingStatus = signal<Status>('loading');
+  readonly eventStatus = signal<Status>('loading');
 
   async getAllByTrending(): Promise<void> {
-    this.trendingStatus.set('loading');
+    this.eventStatus.set('loading');
     try {
       const headers = { Authorization: `Bearer ${environment.tmdbApiTokenAccess}` };
       const response = await firstValueFrom(
         this.http.get<MovieResponse>(
-          `${environment.tbmdApiUrl}/trending/movie/day?language=fr-FR`,
+          `${environment.tmdbApiUrl}/trending/movie/day?language=fr-FR`,
           {
             headers,
           },
         ),
       );
       this.trending.set(response.results);
-      this.trendingStatus.set('success');
+      this.eventStatus.set('success');
       console.log(response);
     } catch (e) {
       console.error(e);
-      this.trendingStatus.set('error');
+      this.eventStatus.set('error');
     }
   }
 }
