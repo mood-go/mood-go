@@ -150,16 +150,7 @@ svg { display: block; flex-shrink: 0; }
   color: var(--text-muted);
 }
 
-/* Grille de cartes */
-.events {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px 20px;
-  margin-top: 20px;
-}
 
-/* Angular : le composant <app-event-card> (élément hôte) est l'enfant direct de la grille */
-.events > * { display: block; min-width: 0; }
 
 .event-card {
   display: flex;
