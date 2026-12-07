@@ -12,19 +12,28 @@ export class EventList {
 
    private readonly eventService = inject(EventService);
 
-  events = this.eventService.trending();
+  events = this.eventService.events();
 
   loading = this.eventService.eventStatus;
   error = this.eventService.eventStatus;
 
-constructor() {
-    this.eventService.getAllByTrending();
+// constructor() {
+//     this.eventService.getAllByevents();
+//     effect(() => {
+//       const events = this.eventService.events();
+//       if (events?.length) {
+//         console.log(events[0]);
+//       }
+//     });
+//   };
+ constructor() {
+    this.eventService.getAllByevents();
+          
+
     effect(() => {
-      const events = this.eventService.trending();
-      if (events?.length) {
-        console.log(events[0].takesPlaceAt);
-      }
+  console.log(this.eventService.getAllByevents());
+
+      
     });
   };
- 
 }

@@ -10,22 +10,22 @@ import { environment } from '../../environments/environment';
 export class EventService {
   private readonly http = inject(HttpClient);
 
-  readonly trending = signal<Event[]>([]);
+  readonly events = signal<Event[]>([]);
   readonly eventStatus = signal<Status>('loading');
 
-  async getAllByTrending(): Promise<void> {
+  async getAllByevents(): Promise<void> {
     this.eventStatus.set('loading');
     try {
       const headers = { 'X-API-Key': environment.dataTourismToken }; //utilisation de la clée pour récuper l'API
       const response = await firstValueFrom(
         this.http.get<EventResponse>(
-          `${environment.dataTourismUrl}?geo_distance=47.3941%2C0.6848%2C20km&fields=label%2CtakesPlaceAt&lang=fr&page_size=100&page=1`, //Url + filtres de l'API pour récupérer les événements de Tours
+          `${environment.dataTourismUrl}?department=37`, //Url + filtres de l'API pour récupérer les événements de Tours
           {
             headers,
           },
         ),
       );
-      this.trending.set(response.objects);
+      this.events.set(response.objects);
       this.eventStatus.set('success');
       console.log(response);
     } catch (e) {

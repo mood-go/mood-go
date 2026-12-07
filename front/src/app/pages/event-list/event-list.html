@@ -4,7 +4,7 @@
     }@else if (eventService.eventStatus() === 'error'){
         <p>Erreur lors du chargement des événements.</p>
     }@else if (eventService.eventStatus() === 'success'){
-        @for (events of eventService.trending(); track events.uuid){
+        @for (events of eventService.events(); track events.uuid){
             <img [src]="events.offers" [alt]="events.label">
             <p>ID: {{ events.uuid}}</p>
             <p>Nom manif: {{events.label['@fr']}}</p>
