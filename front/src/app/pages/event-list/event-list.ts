@@ -1,9 +1,9 @@
 import { Component, computed, effect, inject } from '@angular/core';
 import { EventService } from '../../services/event.service.service';
 import { Event } from '../../models/event.model';
-import { JsonPipe } from '@angular/common';
+
 @Component({
-  imports: [JsonPipe],
+  imports: [],
   selector: 'app-event-list',
   styleUrl: './event-list.css',
   templateUrl: './event-list.html',

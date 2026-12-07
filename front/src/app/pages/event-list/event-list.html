@@ -5,12 +5,12 @@
         <p>Erreur lors du chargement des événements.</p>
     }@else if (eventService.eventStatus() === 'success'){
         @for (events of eventService.events(); track events.uuid){
-            <img [src]="events.offers" [alt]="events.label">
+            <p> photos :</p><img [src]="events.offers" [alt]="events.label['@fr']"/>
             <p>ID: {{ events.uuid}}</p>
             <p>Nom manif: {{events.label['@fr']}}</p>
             <p>Type : {{events.type}}type</p>
             @for (dates of events.takesPlaceAt; track $index) {
-            <p>{{dates.startDate|json}}</p>
+            <p>DATES: Du {{dates.startDate}} au {{dates.endDate}}</p>
             }
         }}
 </article>
