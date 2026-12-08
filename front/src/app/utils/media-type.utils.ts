@@ -1,9 +1,10 @@
-import { Activity } from '../models/filter.model';
+import { Activity, SortBy } from '../models/filter.model';
 export type APIs = {
   init: Activity;
   displayName: string;
   slug: string;
   genreToKeep: { label: string; id: number }[] | null;
+  sortOptions: { label: string; value: SortBy }[] | null;
 };
 
 export const MEDIA_TYPE_SLUG: Record<Activity, APIs> = {
@@ -23,6 +24,18 @@ export const MEDIA_TYPE_SLUG: Record<Activity, APIs> = {
       { label: 'Reality', id: 10764 },
       { label: 'Science-Fiction & Fantastique', id: 10765 },
       { label: 'Western', id: 37 },
+    ],
+    sortOptions: [
+      { label: 'Plus populaires', value: 'popularity.desc' },
+      { label: 'Moins populaires', value: 'popularity.asc' },
+      { label: 'Mieux notés', value: 'vote_average.desc' },
+      { label: 'Moins bien notés', value: 'vote_average.asc' },
+      { label: 'Plus de votes', value: 'vote_count.desc' },
+      { label: 'Moins de votes', value: 'vote_count.asc' },
+      { label: 'Titre A→Z', value: 'name.asc' },
+      { label: 'Titre Z→A', value: 'name.desc' },
+      { label: 'Plus récents', value: 'first_air_date.desc' },
+      { label: 'Plus anciens', value: 'first_air_date.asc' },
     ],
   },
   movie: {
@@ -50,6 +63,18 @@ export const MEDIA_TYPE_SLUG: Record<Activity, APIs> = {
       { label: 'Guerre', id: 10752 },
       { label: 'Western', id: 37 },
     ],
+    sortOptions: [
+      { label: 'Plus populaires', value: 'popularity.desc' },
+      { label: 'Moins populaires', value: 'popularity.asc' },
+      { label: 'Mieux notés', value: 'vote_average.desc' },
+      { label: 'Moins bien notés', value: 'vote_average.asc' },
+      { label: 'Plus de votes', value: 'vote_count.desc' },
+      { label: 'Moins de votes', value: 'vote_count.asc' },
+      { label: 'Titre A→Z', value: 'title.asc' },
+      { label: 'Titre Z→A', value: 'title.desc' },
+      { label: 'Plus récents', value: 'primary_release_date.desc' },
+      { label: 'Plus anciens', value: 'primary_release_date.asc' },
+    ],
   },
-  book: { init: 'book', slug: 'livre', displayName: 'Livre', genreToKeep: null },
+  book: { init: 'book', slug: 'livre', displayName: 'Livre', genreToKeep: null, sortOptions: null },
 };

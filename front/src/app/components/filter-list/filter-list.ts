@@ -24,7 +24,13 @@ export class FilterList {
   }
 
   protected selectChoice(choice: Activity) {
-    this.filter.update((el) => ({ ...el, activity: choice, typeGenre: [] }));
+    this.filter.update((el) => ({
+      ...el,
+      activity: choice,
+      typeGenre: [],
+      sortBy: filterDefault.sortBy,
+    }));
+
     this.applyFilter();
   }
 
@@ -53,6 +59,16 @@ export class FilterList {
     return genres.filter((genre) => idsToKeep.includes(genre.id));
   });
 
+  visibleSort = computed(() => MEDIA_TYPE_SLUG[this.filter().activity].sortOptions);
+
+  protected selectSort(index: number) {
+    const chosen = this.visibleSort()?.[index];
+    if (!chosen) {
+      return;
+    }
+    this.filter.update((el) => ({ ...el, sortBy: chosen.value }));
+    this.applyFilter();
+  }
   private applyFilter() {
     switch (this.filter().activity) {
       case 'tv':

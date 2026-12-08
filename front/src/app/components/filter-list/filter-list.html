@@ -30,3 +30,16 @@
     <p>Erreur de récupération des genres !</p>
   }
 </fieldset>
+
+@if (visibleSort(); as sortOptions) {
+  <div id="sort-choice">
+    <label for="sort-select">Trier par</label>
+    <select id="sort-select" #sortSelect (change)="selectSort(sortSelect.selectedIndex)">
+      @for (sort of sortOptions; track sort.value) {
+        <option [value]="sort.value" [selected]="filter().sortBy === sort.value">
+          {{ sort.label }}
+        </option>
+      }
+    </select>
+  </div>
+}

@@ -61,6 +61,71 @@ label:has(input:focus-visible) {
   outline-offset: var(--focus-offset);
 }
 
+#genre-choice label:hover,
+#genre-choice label:has(input:focus-visible) {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
 input:focus-visible {
   outline: none;
+}
+
+#sort-choice {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: fit-content;
+}
+
+#sort-choice label {
+  position: static;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  font-size: var(--fs-label);
+  font-weight: 700;
+  cursor: default;
+}
+
+#sort-select {
+  appearance: none;
+  padding: 9px 44px 9px 16px;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: var(--fs-input);
+  cursor: pointer;
+}
+
+#sort-select:hover {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+#sort-select:focus-visible {
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: var(--focus-offset);
+}
+
+#sort-choice::after {
+  content: '';
+  position: absolute;
+  right: 18px;
+  bottom: 20px;
+  width: 8px;
+  height: 8px;
+  border: solid var(--text);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+#sort-choice:has(#sort-select:hover)::after {
+  border-color: var(--on-primary);
 }
