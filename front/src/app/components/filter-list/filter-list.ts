@@ -3,9 +3,11 @@ import { Activity, Filter, filterDefault } from '../../models/filter.model';
 import { GenreService } from '../../services/genre.service';
 import { TvShowService } from '../../services/tv-show.service';
 import { MovieService } from '../../services/movie.service';
+import { MEDIA_TYPE_SLUG } from '../../utils/media-type.utils';
+import { KeyValuePipe } from '@angular/common';
 
 @Component({
-  imports: [],
+  imports: [KeyValuePipe],
   selector: 'app-filter-list',
   styleUrl: './filter-list.css',
   templateUrl: './filter-list.html',
@@ -15,6 +17,7 @@ export class FilterList {
   private tvShowService = inject(TvShowService);
   private movieService = inject(MovieService);
   filter = model<Filter>(filterDefault);
+  protected mediaTypes = MEDIA_TYPE_SLUG;
 
   constructor() {
     this.applyFilter();
@@ -38,7 +41,16 @@ export class FilterList {
   }
 
   visibleGenre = computed(() => {
-    return this.genreService.genres();
+    const genres = this.genreService.genres();
+    const activity = this.filter().activity;
+    const genreToKeep = MEDIA_TYPE_SLUG[activity].genreToKeep;
+
+    if (!genreToKeep) {
+      return genres;
+    }
+
+    const idsToKeep = genreToKeep.map((genre) => genre.id);
+    return genres.filter((genre) => idsToKeep.includes(genre.id));
   });
 
   private applyFilter() {
