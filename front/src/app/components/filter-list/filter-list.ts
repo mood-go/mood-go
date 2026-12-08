@@ -20,12 +20,12 @@ export class FilterList {
     this.applyFilter();
   }
 
-  private selectChoice(choice: Activity) {
+  protected selectChoice(choice: Activity) {
     this.filter.update((el) => ({ ...el, activity: choice, typeGenre: [] }));
     this.applyFilter();
   }
 
-  private toggleGenre(id: number, checked: boolean) {
+  protected toggleGenre(id: number, checked: boolean) {
     if (checked) {
       this.filter.update((el) => ({ ...el, typeGenre: [...el.typeGenre, id] }));
     } else {
