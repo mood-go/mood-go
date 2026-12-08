@@ -4,7 +4,7 @@ import { MovieResponse, Movie } from '../../models/movie.model';
 import { TvShow, TvShowResponse } from '../../models/tvShow.model';
 import { RouterLink } from '@angular/router';
 import { DecimalPipe } from '@angular/common';
-import { getImageUrl } from '../../mappers/tmdb-image';
+import { getImageUrl } from '../../utils/tmdb-image'; 
 @Component({
   imports: [RouterLink, DecimalPipe],
   selector: 'app-content-suggestion',

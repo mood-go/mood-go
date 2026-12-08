@@ -2,7 +2,7 @@ import { Component, inject, signal, input, effect } from '@angular/core';
 import { ServiceStep } from '../../services/service-step';
 import { SelectLink } from '../select-link/select-link';
 import { type } from '../../models/movieAndTvShow.model';
-import { Categories } from '../movie-categories/categories';
+import { Categories } from '../categories/categories';
 import { RouterLink } from '@angular/router';
 import { LinkNavigationActivityInternal } from '../link-navigation-activity-internal/link-navigation-activity-internal';
 
