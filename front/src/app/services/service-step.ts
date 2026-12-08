@@ -14,6 +14,7 @@ export class ServiceStep {
     choiceActivityInternal = signal<activityInternal>('');
     choiceType = signal<string>('');
     choiceCategory = signal<number[]>([]);
+    choiceCountry = signal<string>('');
     step = signal<string>('');
     loading = signal<string>('Chargement en cours');
     messageError = signal<string>('');
@@ -27,8 +28,9 @@ export class ServiceStep {
         };
 
         const params = {
+            sort_by: this.choiceType(),
             with_genres: this.choiceCategory().join(','),
-            sort_by: this.choiceType()
+            with_origin_country: this.choiceCountry(),
         };
 
         const response = await firstValueFrom(

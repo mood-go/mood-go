@@ -1,11 +1,12 @@
 <section class="step-page" aria-labelledby="step-title">
   <div class="step-progress">
     <p class="step-label">Étape {{step()}}</p>
-    <!-- Barres décoratives : le texte « Étape 3 sur 3 » donne déjà l'info -->
+    <!-- Barres décoratives : le texte « Étape 3 sur 4 » donne déjà l'info -->
     <div class="step-bars" aria-hidden="true">
       <span class="bar is-done"></span>
       <span class="bar is-done"></span>
       <span class="bar is-done"></span>
+      <span class="bar"></span>
     </div>
   </div>
 
@@ -21,11 +22,14 @@
     @for(category of categories(); track $index){
       <app-select-button
         [name]="category.nameCategory"
-        [methode]="category.methodeCategory"
+        [method]="category.methodCategory"
         [selected]="choiceCategory().includes(category.idCategory)"
       ></app-select-button>
     }
   </div>
 
   <app-link-navigation-activity-internal></app-link-navigation-activity-internal>
+    <a  routerLink="/originCountries">
+    Suivant
+  </a>
 </section>

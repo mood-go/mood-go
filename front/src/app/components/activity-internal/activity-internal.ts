@@ -18,22 +18,22 @@ export class ActivityInternal {
  
 
   constructor(){
-     this.step.set('1 sur 3')
+     this.step.set('1 sur 4')
   }
  activityInternal: ActivityInt[] = [
   {
     nameActivityInternal: 'Livre',
-    methode: this.choiceBook.bind(this),
+    method: this.choiceBook.bind(this),
     routerLink: '/types'
   },
   {
     nameActivityInternal: 'Film',
-    methode: this.choiceMovie.bind(this),
+    method: this.choiceMovie.bind(this),
     routerLink: '/types'
   },
   {
     nameActivityInternal: 'Série',
-    methode: this.choiceTv.bind(this),
+    method: this.choiceTv.bind(this),
     routerLink: '/types'
   }
 ];

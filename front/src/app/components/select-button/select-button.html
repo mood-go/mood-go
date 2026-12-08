@@ -3,7 +3,7 @@
   type="button"
   [class.is-selected]="selected()"
   [attr.aria-pressed]="selected()"
-  (click)="methode()()"
+  (click)="method()()"
 >
   @if (selected()) {
     <span class="check" aria-hidden="true"></span>

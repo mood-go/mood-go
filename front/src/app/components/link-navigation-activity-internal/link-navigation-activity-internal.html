@@ -1,17 +1,22 @@
 <nav class="step-nav" aria-label="Navigation entre les étapes">
   <div class="secondary-actions">
-    @if(step() === '1 sur 3'){
+    @if(step() === '1 sur 4'){
       <a class="nav-button" disabled>
         <span class="icon icon-back" aria-hidden="true"></span>{{linkBack()}}
       </a>
     }
-    @else if(step() === '2 sur 3'){
+    @else if(step() === '2 sur 4'){
       <a class="nav-button" [routerLink]="routerLinkActivityInternal">
         <span class="icon icon-back" aria-hidden="true"></span>{{linkBack()}}
       </a>
     }
-    @else if(step() === '3 sur 3'){
+    @else if(step() === '3 sur 4'){
       <a class="nav-button" [routerLink]="routerLinkTypes">
+        <span class="icon icon-back" aria-hidden="true"></span>{{linkBack()}}
+      </a>
+    }
+    @else if(step() === '4 sur 4'){
+      <a class="nav-button" [routerLink]="routerLinkCategories">
         <span class="icon icon-back" aria-hidden="true"></span>{{linkBack()}}
       </a>
     }
@@ -21,7 +26,18 @@
     </a>
   </div>
 
-  <a class="nav-button nav-button-primary" routerLink="/suggestedMovieOrTVShow">
-    Suivant<span class="icon icon-next" aria-hidden="true"></span>
-  </a>
+  <!-- Suivant : seulement à l'étape des catégories -->
+  @if(step() === '3 sur 4'){
+    @if(choiceCategory().length > 0){
+      <a class="nav-button nav-button-primary" [routerLink]="routerLinkOriginCountries">
+        {{linkNext()}}<span class="icon icon-next" aria-hidden="true"></span>
+      </a>
+    }
+    @else {
+      <!-- Aucune catégorie choisie : bouton désactivé, pas de navigation possible -->
+      <button type="button" class="nav-button nav-button-primary" disabled>
+        {{linkNext()}}<span class="icon icon-next" aria-hidden="true"></span>
+      </button>
+    }
+  }
 </nav>

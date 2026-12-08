@@ -14,6 +14,7 @@ import { mediaDetailsResolver } from './resolvers/media-details-resolver';
 import { InternActivity } from './pages/intern-activity/intern-activity';
 import { EventNotFound } from './pages/event-not-found/event-not-found';
 import { Login } from './pages/login/login';
+import { OriginCountries } from './components/origin-countries/origin-countries';
 
 
 
@@ -39,6 +40,10 @@ export const routes: Routes = [
 
   {
     path: 'categories', component: Categories,
+  },
+
+   {
+    path: 'originCountries', component: OriginCountries,
   },
   {
     path: 'suggestedMovieOrTVShow', component: ContentSuggestion,

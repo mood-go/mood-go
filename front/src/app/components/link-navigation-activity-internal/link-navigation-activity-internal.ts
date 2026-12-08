@@ -11,10 +11,13 @@ import { ServiceStep } from '../../services/service-step';
 export class LinkNavigationActivityInternal {
    serviceStep = inject(ServiceStep);
   step = this.serviceStep.step;
+  choiceCategory = this.serviceStep.choiceCategory;
   linkBack = signal<string>('Retour');
   linkStartOver = signal<string>('Recommencer');
+  linkNext = signal<string>('Suivant');
   routerLinkTypes = "/types"
   routerLinkCategories = "/categories"
+  routerLinkOriginCountries = "/originCountries"
   routerLinkActivityInternal = "/activityInternal"
   routerLinkActivity = "/activity"
 }

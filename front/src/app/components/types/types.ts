@@ -23,21 +23,21 @@ export class Types {
   types = signal<type[]>([]);
 
   constructor() {
-    this.step.set('2 sur 3')
+    this.step.set('2 sur 4')
     this.loadTypes();
 
   }
 
 
-  movieTypes: type[] = [{ nameType: "Films actuellement", methodeType: this.nowPlaying.bind(this), routerLink: "/categories" },
+  movieTypes: type[] = [{ nameType: "Films actuellement", methodType: this.nowPlaying.bind(this), routerLink: "/categories" },
   {
-    nameType: "Film populaires", methodeType: this.popular.bind(this), routerLink: "/categories"
+    nameType: "Film populaires", methodType: this.popular.bind(this), routerLink: "/categories"
   },
   {
-    nameType: "Films les mieux notés", methodeType: this.topRated.bind(this), routerLink: "/categories"
+    nameType: "Films les mieux notés", methodType: this.topRated.bind(this), routerLink: "/categories"
   },
   {
-    nameType: "Prochaines sorties", methodeType: this.upComing.bind(this), routerLink: "/categories"
+    nameType: "Prochaines sorties", methodType: this.upComing.bind(this), routerLink: "/categories"
   }
   ]
 

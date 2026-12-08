@@ -63,6 +63,19 @@
   background: var(--link);
 }
 
+/* Suivant désactivé (aucune catégorie choisie) */
+button.nav-button {
+  cursor: pointer;
+}
+
+.nav-button:disabled,
+.nav-button:disabled:hover {
+  border-color: var(--primary);
+  background: var(--primary);
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
 /* Icônes : le SVG sert de masque, la couleur suit le texte */
 .icon {
   width: 20px;

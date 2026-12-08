@@ -27,58 +27,58 @@ export class Categories {
 
 
   constructor(){
-    this.step.set('3 sur 3')
+    this.step.set('3 sur 4')
     this.loadCategories();
   }
 
-  movieCategories: Category []= [{ nameCategory: "Action", idCategory: 28, methodeCategory: this.choiceAction.bind(this)},
+  movieCategories: Category []= [{ nameCategory: "Action", idCategory: 28, methodCategory: this.choiceAction.bind(this)},
   {
-    nameCategory: "Animation", idCategory: 16, methodeCategory: this.choiceAnimation.bind(this)
+    nameCategory: "Animation", idCategory: 16, methodCategory: this.choiceAnimation.bind(this)
   },
   {
-    nameCategory: "Comédie", idCategory: 35, methodeCategory: this.choiceComedy.bind(this)
+    nameCategory: "Comédie", idCategory: 35, methodCategory: this.choiceComedy.bind(this)
   },
   {
-    nameCategory: "Documentaire film", idCategory: 99,methodeCategory: this.choiceDocumentary.bind(this)
+    nameCategory: "Documentaire film", idCategory: 99,methodCategory: this.choiceDocumentary.bind(this)
 
   },  {
-    nameCategory: "Drame", idCategory: 18, methodeCategory: this.choiceDrama.bind(this)
+    nameCategory: "Drame", idCategory: 18, methodCategory: this.choiceDrama.bind(this)
     
   },  {
-    nameCategory: "famille", idCategory: 10751, methodeCategory: this.choiceFamily.bind(this)
+    nameCategory: "famille", idCategory: 10751, methodCategory: this.choiceFamily.bind(this)
     
   },  {
-    nameCategory: "Fantastique", idCategory: 14, methodeCategory: this.choiceFantasy.bind(this)
+    nameCategory: "Fantastique", idCategory: 14, methodCategory: this.choiceFantasy.bind(this)
     
   },  {
-    nameCategory: "Histoire", idCategory: 36, methodeCategory: this.choiceHistory.bind(this)
+    nameCategory: "Histoire", idCategory: 36, methodCategory: this.choiceHistory.bind(this)
     
   },  {
-   nameCategory: "Horreur", idCategory: 27, methodeCategory: this.choiceHorror.bind(this)
+   nameCategory: "Horreur", idCategory: 27, methodCategory: this.choiceHorror.bind(this)
     
   }, 
   {
-    nameCategory: "Science fiction", idCategory: 878, methodeCategory: this.choiceScienceFiction.bind(this)
+    nameCategory: "Science fiction", idCategory: 878, methodCategory: this.choiceScienceFiction.bind(this)
     
   }, 
   {
-    nameCategory: "Musique", idCategory: 10402, methodeCategory: this.choiceMusic.bind(this)
+    nameCategory: "Musique", idCategory: 10402, methodCategory: this.choiceMusic.bind(this)
     
   }, 
   {
-    nameCategory: "Mystère", idCategory: 9648,methodeCategory: this.choiceMystery.bind(this)
+    nameCategory: "Mystère", idCategory: 9648,methodCategory: this.choiceMystery.bind(this)
     
   }, 
    {
-    nameCategory: "Thriller", idCategory: 53, methodeCategory: this.choiceThriller.bind(this)
+    nameCategory: "Thriller", idCategory: 53, methodCategory: this.choiceThriller.bind(this)
     
   },
    {
-    nameCategory: "Guerre", idCategory: 10752, methodeCategory: this.choiceWar.bind(this)
+    nameCategory: "Guerre", idCategory: 10752, methodCategory: this.choiceWar.bind(this)
     
   },
   {
-    nameCategory: "Western", idCategory: 37, methodeCategory: this.choiceWestern.bind(this)
+    nameCategory: "Western", idCategory: 37, methodCategory: this.choiceWestern.bind(this)
     
   }
   ]

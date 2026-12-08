@@ -1,10 +1,11 @@
 <section class="step-page" aria-labelledby="step-title">
   <div class="step-progress">
     <p class="step-label">Étape {{step()}}</p>
-    <!-- Barres décoratives : le texte « Étape 2 sur 3 » donne déjà l'info -->
+    <!-- Barres décoratives : le texte « Étape 2 sur 4 » donne déjà l'info -->
     <div class="step-bars" aria-hidden="true">
       <span class="bar is-done"></span>
       <span class="bar is-done"></span>
+      <span class="bar"></span>
       <span class="bar"></span>
     </div>
   </div>
@@ -16,7 +17,7 @@
 
   <div class="choices">
     @for(type of types(); track $index){
-      <app-select-link [nameLink]="type.nameType" [methodLink]="type.methodeType" [routerLink]="type.routerLink"></app-select-link>
+      <app-select-link [nameLink]="type.nameType" [methodLink]="type.methodType" [routerLink]="type.routerLink"></app-select-link>
     }
   </div>
 

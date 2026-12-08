@@ -1,9 +1,10 @@
 <section class="step-page" aria-labelledby="step-title">
   <div class="step-progress">
     <p class="step-label">Étape {{step()}}</p>
-    <!-- Barres décoratives : le texte « Étape 1 sur 3 » donne déjà l'info -->
+    <!-- Barres décoratives : le texte « Étape 1 sur 4 » donne déjà l'info -->
     <div class="step-bars" aria-hidden="true">
       <span class="bar is-done"></span>
+      <span class="bar"></span>
       <span class="bar"></span>
       <span class="bar"></span>
     </div>
@@ -16,7 +17,7 @@
 
   <div class="choices">
     @for(activity of activityInternal; track $index){
-      <app-select-link [nameLink]="activity.nameActivityInternal" [methodLink]="activity.methode" [routerLink]="activity.routerLink"></app-select-link>
+      <app-select-link [nameLink]="activity.nameActivityInternal" [methodLink]="activity.method" [routerLink]="activity.routerLink"></app-select-link>
     } @empty {
       <p class="empty">Désolé</p>
     }
