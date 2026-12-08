@@ -121,10 +121,7 @@ export type TvShowDetails = {
 
 function isCreator(value: unknown): value is Creator {
   return (
-    typeof value === 'object' &&
-    value !== null &&
-    'name' in value &&
-    typeof value.name === 'string'
+    typeof value === 'object' && value !== null && 'name' in value && typeof value.name === 'string'
   );
 }
 
@@ -153,5 +150,43 @@ export function isTvShowDetails(value: unknown): value is TvShowDetails {
     isTvShowCredits(value.credits) &&
     'watch/providers' in value &&
     isWatchProvider(value['watch/providers'])
+  );
+}
+function isTvShow(value: unknown): value is TvShow {
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    'id' in value &&
+    typeof value.id === 'number' &&
+    'name' in value &&
+    typeof value.name === 'string' &&
+    'first_air_date' in value &&
+    typeof value.first_air_date === 'string' &&
+    'overview' in value &&
+    typeof value.overview === 'string' &&
+    'vote_average' in value &&
+    typeof value.vote_average === 'number' &&
+    'genre_ids' in value &&
+    Array.isArray(value.genre_ids) &&
+    'poster_path' in value &&
+    (typeof value.poster_path === 'string' || value.poster_path === null) &&
+    'backdrop_path' in value &&
+    (typeof value.backdrop_path === 'string' || value.backdrop_path === null)
+  );
+}
+
+export function isTvShowResponse(value: unknown): value is TvShowResponse {
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    'page' in value &&
+    typeof value.page === 'number' &&
+    'results' in value &&
+    Array.isArray(value.results) &&
+    value.results.every(isTvShow) &&
+    'total_pages' in value &&
+    typeof value.total_pages === 'number' &&
+    'total_results' in value &&
+    typeof value.total_results === 'number'
   );
 }

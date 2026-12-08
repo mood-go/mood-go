@@ -1,6 +1,9 @@
 import { MediaDetails } from '../models/media.model';
 import { MovieDetails } from '../models/movie.model';
-import { getImageUrl } from './tmdb-image';
+import { Genre } from '../models/genre.model';
+import { getImageUrl } from '../utils/tmdb-image';
+import { Movie } from '../models/movie.model';
+import { getGenreNames } from '../utils/tmdb-genre';
 
 function getAuthor(movie: MovieDetails): MediaDetails['author'] {
   const directors = movie.credits.crew
@@ -34,5 +37,21 @@ export function toMovieMediaDetails(movie: MovieDetails): MediaDetails {
     rating: movie.vote_average,
     imageUrl: getImageUrl(movie),
     genres: movie.genres.map((genre) => genre.name),
+  };
+}
+export function toMovieCards(movie: Movie, genres: Genre[]): MediaDetails {
+  return {
+    id: movie.id.toString(),
+    mediaType: 'movie',
+    title: movie.title,
+    author: null,
+    releaseDate: movie.release_date,
+    duration: null,
+    description: movie.overview,
+    providerUrl: null,
+    casting: null,
+    rating: movie.vote_average,
+    imageUrl: getImageUrl(movie),
+    genres: getGenreNames(movie.genre_ids, genres),
   };
 }

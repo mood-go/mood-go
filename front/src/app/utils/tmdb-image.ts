@@ -1,6 +1,6 @@
 import { environment } from '../../environments/environment';
 
-const FALLBACK_IMAGE_URL = '/assets/images/icon/no-assset.svg';
+const FALLBACK_IMAGE_URL = '/assets/images/icon/no-asset.svg';
 
 type TmdbMedia = { poster_path: string | null; backdrop_path: string | null };
 
