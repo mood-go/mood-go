@@ -6,6 +6,14 @@
   margin-top: 20px;
   min-height: 50vh;
 }
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 16px 8px;
+  width: 100%;
+}
 
 /* Angular : le composant <app-event-card> (élément hôte) est l'enfant direct de la grille */
 .events > * { display: block; min-width: 0; }

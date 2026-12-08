@@ -8,3 +8,8 @@
             <app-event-card [events]="events"></app-event-card>
         }}
 </article>
+<nav class="pagination" aria-label="Pages du catalogue">
+  <button (click)="eventStore.goTo(eventStore.page() - 1)" [disabled]="eventStore.page() === 0">Précédent</button>
+  <span>Page {{ eventStore.page() + 1 }} sur {{ eventStore.pageCount() }}</span>
+  <button (click)="eventStore.goTo(eventStore.page() + 1)" [disabled]="eventStore.page() + 1 === eventStore.pageCount()">Suivant</button>
+</nav>

@@ -33,4 +33,14 @@ export class EventService {
       this.eventStatus.set('error');
     }
   }
+  getPage(skip: number, limit:number): Promise<EventResponse> {
+    return firstValueFrom(
+      this.http.get<EventResponse>(
+        `${environment.dataTourismUrl}?geo_distance=47.3941%2C0.6848%2C20km&fields=label%2CtakesPlaceAt&lang=fr&page_size=${limit}&page=${skip / limit + 1}`,
+        {
+          headers: { 'X-API-Key': environment.dataTourismToken },
+        }
+      )
+    );
+  }
 }
