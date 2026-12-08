@@ -8,11 +8,8 @@ import { Component, input } from '@angular/core';
 })
 export class SelectButton {
 
-  name= input.required<string>();
-
+  name = input.required<string>();
   method = input.required<() => void>();
-
-  // true quand le choix fait partie de la sélection (garde la couleur du survol)
   selected = input<boolean>(false);
 
 }

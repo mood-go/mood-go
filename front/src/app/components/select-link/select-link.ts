@@ -9,8 +9,8 @@ import { RouterLink } from '@angular/router';
   templateUrl: './select-link.html',
 })
 export class SelectLink {
-   nameLink= input.required<string>();
+  nameLink = input.required<string>();
   methodLink = input.required<() => void>();
   routerLink = input.required<string>();
-   
+
 }

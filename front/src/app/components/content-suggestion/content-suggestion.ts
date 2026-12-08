@@ -4,54 +4,54 @@ import { MovieResponse, Movie } from '../../models/movie.model';
 import { TvShow, TvShowResponse } from '../../models/tvShow.model';
 import { RouterLink } from '@angular/router';
 import { DecimalPipe } from '@angular/common';
-import { getImageUrl } from '../../utils/tmdb-image'; 
+import { getImageUrl } from '../../utils/tmdb-image';
 @Component({
   imports: [RouterLink, DecimalPipe],
   selector: 'app-content-suggestion',
   styleUrl: './content-suggestion.css',
   templateUrl: './content-suggestion.html',
 })
-export class ContentSuggestion  {
+export class ContentSuggestion {
 
   serviceStep = inject(ServiceStep);
-  choiceCategory= this.serviceStep.choiceCategory  ;
+  choiceCategory = this.serviceStep.choiceCategory;
   choiceActivityInternale = this.serviceStep.choiceActivityInternal;
-  suggestion = this.serviceStep.suggestion ;
+  suggestion = this.serviceStep.suggestion;
   loading = this.serviceStep.loading;
   messageError = this.serviceStep.messageError;
   routerLinkOtherSuggestion = '/suggestedMovieOrTVShow'
 
 
-// Affiche verticale : on ne passe que poster_path,
-// sinon le mapper choisit l'image paysage (backdrop_path)
-posterUrl = computed(() => {
-  const result = this.suggestion();
-  if (result === null) {
-    return '';
-  }
-  return getImageUrl({ poster_path: result.poster_path, backdrop_path: null });
-});
+  // Affiche verticale : on ne passe que poster_path,
+  // sinon le mapper choisit l'image paysage (backdrop_path)
+  posterUrl = computed(() => {
+    const result = this.suggestion();
+    if (result === null) {
+      return '';
+    }
+    return getImageUrl({ poster_path: result.poster_path, backdrop_path: null });
+  });
 
-choiceActivityInternaletranslate = computed(()=> {
-  if (this.choiceActivityInternale() === 'movie'){
-   return 'film';
-  }
-  else if(this.choiceActivityInternale() === 'tv'){
-    return 'serie';
-  }
-  else {
-    return 'film';
-  }
-})
+  choiceActivityInternaletranslate = computed(() => {
+    if (this.choiceActivityInternale() === 'movie') {
+      return 'film';
+    }
+    else if (this.choiceActivityInternale() === 'tv') {
+      return 'serie';
+    }
+    else {
+      return 'film';
+    }
+  })
 
- constructor(){
-   
-  this.serviceStep.suggestionActivityInternal()
-  
+  constructor() {
+
+    this.serviceStep.suggestionActivityInternal()
+
   }
 
-  otherSuggestionActivityInternal(){
-     this.serviceStep.suggestionActivityInternal();
+  otherSuggestionActivityInternal() {
+    this.serviceStep.suggestionActivityInternal();
   }
 
 
