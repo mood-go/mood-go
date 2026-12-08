@@ -1,3 +1,5 @@
+import { ImageKind } from '../utils/tmdb-image';
+
 export type MediaDetails = {
   id: string;
   mediaType: 'movie' | 'tv' | 'book';
@@ -16,5 +18,6 @@ export type MediaDetails = {
   casting: string[] | null;
   rating: number | null; // rating out of 10
   imageUrl: string | null;
+  imageKind: ImageKind;
   genres: string[];
 };
