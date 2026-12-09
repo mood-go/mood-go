@@ -1,27 +1,68 @@
+// event-store.service.ts
 import { computed, inject, Service, signal } from '@angular/core';
-import { EventService } from './event.service';
+import { EventFilters, EventService } from './event.service';
+import { Event } from '../models/event.model';
+import { Status } from '../models/status.model';
 
 @Service()
 export class EventStoreService {
-eventsService =inject(EventService);
- readonly pageSize = 8;
-private readonly pageState = signal(0); // la page affichée, comptée à partir de 0
-private readonly totalState = signal(0); // le nombre de produits chez DummyJSON
-readonly page = this.pageState.asReadonly();
-readonly pageCount = computed(() => Math.ceil(this.totalState() / this.pageSize));
+  private readonly eventService = inject(EventService);
+  readonly pageSize = 6;
 
-async goTo(page: number): Promise<void> {
-  if (page === this.pageState() && this.eventsService.events().length > 0) return; // cette page est déjà en mémoire
-  this.eventsService.eventStatus.set('loading');
-  try {
-    const response = await this.eventsService.getPage(page * this.pageSize, this.pageSize);
-    this.eventsService.events.set(response.objects);
-    this.totalState.set(response.meta.total);
-    this.pageState.set(page);
-  } catch {
-    this.eventsService.eventStatus.set('error');
-  } finally {
-    this.eventsService.eventStatus.set('success');
+  // --- Données ---
+  readonly events = signal<Event[]>([]);
+  readonly status = signal<Status>('loading');
+  readonly total = signal(0);
+
+  // --- Filtres ---
+  readonly search = signal('');
+  readonly type = signal('');
+  readonly theme = signal('');
+  readonly date = signal('');
+  readonly page = signal(0); // à partir de 0
+
+  readonly pageCount = computed(() => Math.ceil(this.total() / this.pageSize));
+
+  private readonly filters = computed<EventFilters>(() => ({
+    search: this.search(),
+    type: this.type(),
+    theme: this.theme(),
+    date: this.date(),
+  }));
+
+  private requestId = 0;
+  private searchTimer?: ReturnType<typeof setTimeout>;
+
+  async goTo(page: number): Promise<void> {
+    const id = ++this.requestId; // identifie cette requête
+    this.status.set('loading');
+    try {
+      const res = await this.eventService.getPage(page + 1, this.pageSize, this.filters());
+      if (id !== this.requestId) return; // une requête plus récente est partie : on ignore
+      this.events.set(res.objects);
+      this.total.set(res.meta.total);
+      this.page.set(page);
+      this.status.set('success');
+    } catch (e) {
+      console.error(e);
+      if (id === this.requestId) this.status.set('error');
+    }
   }
-}
+
+  // Texte : on attend 400 ms après la dernière frappe (quota de 1000 requêtes/heure)
+  setSearch(v: string) {
+    this.search.set(v);
+    clearTimeout(this.searchTimer);
+    this.searchTimer = setTimeout(() => this.goTo(0), 400);
+  }
+
+  // Les autres filtres sont des choix ponctuels : on recharge tout de suite
+  setType(v: string)  { this.type.set(v);  this.goTo(0); }
+  setTheme(v: string) { this.theme.set(v); this.goTo(0); }
+  setDate(v: string)  { this.date.set(v);  this.goTo(0); }
+
+  reset() {
+    this.search.set(''); this.type.set(''); this.theme.set(''); this.date.set('');
+    this.goTo(0);
+  }
 }

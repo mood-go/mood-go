@@ -1,46 +1,47 @@
-import { HttpClient } from '@angular/common/http';
-import { inject, Service, signal } from '@angular/core';
-import { firstValueFrom } from 'rxjs/internal/firstValueFrom';
-import { Status } from '../models/status.model';
-import { EventResponse, Event } from '../models/event.model';
+// event.service.ts
+import { HttpClient, HttpParams } from '@angular/common/http';
+import { inject, Service } from '@angular/core';
+import { firstValueFrom } from 'rxjs';
+import { EventResponse } from '../models/event.model';
 import { environment } from '../../environments/environment';
 
+export interface EventFilters {
+  search: string;
+  type: string;   // ex. 'Exhibition'
+  theme: string;  // ex. 'Christmas'
+  date: string;   // 'YYYY-MM-DD'
+}
 
 @Service()
 export class EventService {
   private readonly http = inject(HttpClient);
 
-  readonly events = signal<Event[]>([]);
-  readonly eventStatus = signal<Status>('loading');
+  getPage(page: number, pageSize: number, f: EventFilters): Promise<EventResponse> {
+    let params = new HttpParams()
+      .set('geo_distance', '47.3941,0.6848,20km')
+      .set('fields', 'hasTheme,type,label,takesPlaceAt')
+      .set('lang', 'fr')
+      .set('page_size', pageSize)
+      .set('page', page);
 
-  async getAllByevents(): Promise<void> {
-    this.eventStatus.set('loading');
-    try {
-      const headers = { 'X-API-Key': environment.dataTourismToken }; //utilisation de la clée pour récuper l'API
-      const response = await firstValueFrom(
-        this.http.get<EventResponse>(
-          `${environment.dataTourismUrl}?geo_distance=47.3941%2C0.6848%2C20km&fields=type,label%2CtakesPlaceAt&lang=fr&page_size=8&page=1`, //Url + filtres de l'API pour récupérer les événements de Tours
-          {
-            headers,
-          },
-        ),
-      );
-      this.events.set(response.objects);
-      this.eventStatus.set('success');
-      console.log(response);
-    } catch (e) {
-      console.error(e);
-      this.eventStatus.set('error');
+    // 1) Recherche texte : paramètre dédié
+    if (f.search.trim()) params = params.set('search', f.search.trim());
+
+    // 2) Autres filtres : on construit l'expression `filters`
+    const clauses: string[] = [];
+    if (f.type) clauses.push(`type=${f.type}`);
+    if (f.theme) clauses.push(`hasTheme=${f.theme}`);
+    if (f.date) {
+      clauses.push(`takesPlaceAt.startDate[lte]=${f.date}`);
+      clauses.push(`takesPlaceAt.endDate[gte]=${f.date}`);
     }
-  }
-  getPage(skip: number, limit:number): Promise<EventResponse> {
+    if (clauses.length) params = params.set('filters', clauses.join(' AND '));
+
     return firstValueFrom(
-      this.http.get<EventResponse>(
-        `${environment.dataTourismUrl}?geo_distance=47.3941%2C0.6848%2C20km&fields=label%2CtakesPlaceAt&lang=fr&page_size=${limit}&page=${skip / limit + 1}`,
-        {
-          headers: { 'X-API-Key': environment.dataTourismToken },
-        }
-      )
+      this.http.get<EventResponse>(environment.dataTourismUrl, {
+        headers: { 'X-API-Key': environment.dataTourismToken },
+        params,
+      }),
     );
   }
 }

@@ -1,41 +1,33 @@
-import { Component, computed, effect, inject, signal } from '@angular/core';
-import { EventService } from '../../services/event.service';
-import { Event } from '../../models/event.model';
+// event-list.ts
+import { Component, inject } from '@angular/core';
 import { EventCard } from '../../event-card/event-card';
 import { EventStoreService } from '../../services/event-store.service';
+import { NgTemplateOutlet } from '@angular/common';
 
 @Component({
-  imports: [EventCard],
+  imports: [EventCard, NgTemplateOutlet],
   selector: 'app-event-list',
   styleUrl: './event-list.css',
   templateUrl: './event-list.html',
 })
 export class EventList {
+  readonly store = inject(EventStoreService);
 
-   private readonly eventService = inject(EventService);
-   private readonly eventStore = inject(EventStoreService);
+  // value = ce qu'on envoie à l'API, label = ce qu'on affiche
+  readonly types = [
+    { value: 'Exhibition', label: 'Expositions' },
+    { value: 'ShowEvent', label: 'Spectacles' },
+    { value: 'Conference', label: 'Conférences' },
+    { value: 'Concert', label: 'Concerts' },
+    { value: 'Festival', label: 'Festivals' },
+  ];
 
-  events = this.eventService.events();
+  constructor() {
+    this.store.goTo(0);
+  }
 
-  loading = this.eventService.eventStatus;
-  error = this.eventService.eventStatus;
-
-
- constructor() {
-    this.eventService.getAllByevents();
-          
-
-    effect(() => {
-  console.log(this.eventService.getAllByevents());
-
-      
-    });
-  };
-  readonly pageSize = 6;
-private readonly pageState = signal(0); // la page affichée, comptée à partir de 0
-private readonly totalState = signal(0); // le nombre de produits chez DummyJSON
-readonly page = this.pageState.asReadonly();
-readonly pageCount = computed(() => Math.ceil(this.totalState() / this.pageSize));
-
-
+  // Clic sur la bulle déjà active : on retire le filtre
+  toggleType(value: string) {
+    this.store.setType(this.store.type() === value ? '' : value);
+  }
 }

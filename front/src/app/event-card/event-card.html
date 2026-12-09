@@ -1,24 +1,25 @@
-<section class="event-card">
+<article class="event-card">
   <div class="event-card__media">
-    @if (events()?.offers) {
-      <img [src]="events()?.offers" [alt]="events()?.label['@fr']" />
-    } @else {
-      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-           stroke-width="2" aria-hidden="true">
-        <path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/>
-        <circle cx="12" cy="10" r="2.5"/>
-      </svg>
-    }
+    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         stroke-width="2" aria-hidden="true">
+      <path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/>
+      <circle cx="12" cy="10" r="2.5"/>
+    </svg>
   </div>
 
   <div class="event-card__body">
-    <span class="badge">{{ events()?.type }}</span>
-    <h2 class="event-card__title">{{ events()?.label['@fr'] }}</h2>
+    <span class="badge">{{ typeLabel() }}</span>
+    <h2 class="event-card__title">{{ events()?.label?.['@fr'] }}</h2>
 
-    @for (d of events()?.takesPlaceAt; track $index) {
-      <p class="event-card__meta">
-        {{ d.startDate}} – {{ d.endDate}}
-      </p>
-    }
+    <p class="event-card__meta">
+      @if (period(); as p) {
+        {{ p.startDate | date: 'dd/MM/yy' }}
+        @if (p.endDate && p.endDate !== p.startDate) {
+          – {{ p.endDate | date: 'dd/MM/yy' }}
+        }
+        @if (extraDates() > 0) { (+{{ extraDates() }}) }
+      }
+      @if (city()) { · {{ city() }} }
+    </p>
   </div>
-</section>
+</article>

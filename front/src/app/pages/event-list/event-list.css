@@ -1,49 +1,145 @@
-/* Grille de cartes */
-.events {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr); /* 1 colonne sur mobile */
-  gap: 16px;
-  margin-top: 20px;
-  min-height: 50vh;
-}
-
-/* Passage à 2 colonnes à partir de 768px */
-@media (min-width: 768px) {
-  .events {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-  }
-}
-
-/* Angular : l'élément hôte <app-event-card> */
-.events > * {
-  display: block;
-  min-width: 0;
-}
-
-.pagination {
-  display: flex;
-  flex-wrap: wrap; /* Évite que les boutons débordent sur petit écran */
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  margin: 16px 0; /* Remplace 8px pour éviter le débordement avec width: 100% */
-  padding: 0 8px;
-  width: 100%;
-  box-sizing: border-box;
-}
+/* ===== Conteneur de la page ===== */
 :host {
   display: block;
   width: 100%;
-  max-width: 100%;
+  max-width: 1200px;      /* évite que le contenu s'étire sur les très grands écrans */
+  margin-inline: auto;
+  padding: 0 16px;
   min-width: 0;
   box-sizing: border-box;
-  overflow: hidden; /* Coupe proprement tout débordement résiduel */
 }
 
-/* Applique le bon calcul de largeur (padding inclus) à toute la carte */
 :host *,
 :host *::before,
 :host *::after {
   box-sizing: border-box;
+}
+
+/* ===== Recherche + date ===== */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.filters input {
+  min-width: 0;
+  padding: 10px 16px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+}
+
+.filters input[type="search"] {
+  flex: 1 1 260px;        /* prend la place restante */
+}
+
+.filters input[type="date"] {
+  flex: 0 1 200px;        /* largeur fixe, ne s'étire pas */
+  color-scheme: dark;     /* icône du calendrier lisible sur fond sombre */
+}
+
+/* ===== Bulles ===== */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border: 2px solid var(--border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.chip:hover { border-color: #8FA2FF; }
+.chip:focus-visible { outline: 2px solid #8FA2FF; outline-offset: 2px; }
+
+.chip--active {
+  background: #8FA2FF;
+  border-color: #8FA2FF;
+  color: #0B1020;
+  font-weight: 600;
+}
+
+.chip--reset {
+  border-style: dashed;
+  color: var(--text-muted);
+}
+
+.results-count {
+  margin: 12px 0 0;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+/* ===== Grille de cartes ===== */
+.events {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);   /* 1 colonne sur mobile */
+  align-content: start;
+  gap: 16px;
+  margin-top: 20px;
+  min-height: 50vh;
+  
+}
+
+@media (min-width: 768px) {
+  .events {
+    grid-template-columns: repeat(2, minmax(0, 1fr));   /* 2 colonnes */
+    gap: 20px;
+  }
+}
+
+/* l'élément hôte <app-event-card> */
+.events > * {
+  display: block;
+  min-width: 0;
+   --tone: #FFD25E;
+}
+
+/* ===== Pagination ===== */
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 24px 0;
+}
+
+.page-btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--border);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.page-btn:hover:not(:disabled) { border-color: #8FA2FF; }
+.page-btn:focus-visible { outline: 2px solid #8FA2FF; outline-offset: 2px; }
+.page-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.page-info {
+  min-width: 56px;
+  text-align: center;
+  color: var(--text-muted);
 }
