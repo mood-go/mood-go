@@ -1,4 +1,4 @@
-import { Component, computed, input } from '@angular/core';
+import { Component, input } from '@angular/core';
 
 @Component({
   imports: [],
@@ -9,6 +9,5 @@ import { Component, computed, input } from '@angular/core';
 export class Button {
   text = input.required<string>();
   type = input<'primary' | 'ghost'>('primary');
-  icon = input<string>();
   iconPosition = input<'left' | 'right'>('right');
 }

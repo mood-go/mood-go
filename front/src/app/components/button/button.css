@@ -1,41 +1,70 @@
-.btn--primary {
+/* ---------- Base commune à toutes les variantes ---------- */
+.btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  min-width: min(100%, 14rem);
-  min-height: 3rem; /* Cible tactile ≥ 44px */
-  padding: 0.75rem 2rem;
-  border: 2px solid transparent; /* Réserve la place de la bordure du survol */
+  min-height: 3rem; /* Cible tactile ≥ 44px (WCAG 2.5.5 / RGAA 13.x) */
+  border: 2px solid transparent; /* Réserve la place de la bordure : pas de saut au survol */
   border-radius: 999px;
-  background: var(--primary);
-  color: var(--on-primary);
-  font-family: var(--font-body);
   font-size: var(--fs-button);
   font-weight: 700;
-  line-height: 1;
+  line-height: 1.2; /* > 1 : le texte reste lisible s'il passe sur 2 lignes (zoom 200 %) */
+  text-align: center;
   transition:
     background-color 0.2s ease,
     border-color 0.2s ease,
     color 0.2s ease;
+  /* Le focus clavier est géré globalement par :focus-visible dans styles.css */
 }
 
-/* Survol : fond sombre, bordure et texte clairs */
-.btn--primary:hover {
-  background: var(--surface);
+/* Icône à gauche : on inverse l'ordre visuel (l'icône est décorative, l'ordre de lecture reste bon) */
+.btn--icon-left {
+  flex-direction: row-reverse;
+}
+
+/* ---------- Variante primaire : fond plein ---------- */
+.btn--primary {
+  min-width: min(100%, 14rem);
+  padding: 0.75rem 2rem;
+  background: var(--primary);
+  color: var(--on-primary);
+  font-family: var(--font-body);
+}
+
+/* ---------- Variante ghost : contour seul ---------- */
+.btn--ghost {
+  padding: 0.75rem 1.5rem;
   border-color: var(--text);
+  background: transparent;
   color: var(--text);
+  font-family: var(--font-display);
 }
 
-/* La flèche garde sa taille même si le bouton manque de place */
-.btn--primary-arrow {
-  flex-shrink: 0;
+/* ---------- Survol ----------
+   Seulement sur les appareils qui ont un vrai survol (souris) :
+   évite l'effet « survol collé » après un tap sur mobile */
+@media (hover: hover) {
+  /* Primaire : fond sombre, bordure et texte clairs */
+  .btn--primary:hover {
+    background: var(--surface);
+    border-color: var(--text);
+    color: var(--text);
+  }
+
+  /* Ghost : bouton plein couleur primaire, texte et icône foncés (maquette) */
+  .btn--ghost:hover {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--on-primary);
+  }
 }
 
-/* Mode contraste élevé Windows : garder un contour visible au bouton */
+/* ---------- Mode contraste élevé Windows ----------
+   Les fonds disparaissent : on garde un contour visible pour toutes les variantes */
 @media (forced-colors: active) {
-  .btn--primary {
-    border: 2px solid ButtonText;
+  .btn {
+    border-color: ButtonText;
   }
 }
 
