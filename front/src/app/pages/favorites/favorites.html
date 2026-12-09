@@ -5,6 +5,9 @@
   <div class="favorites-toolbar">
     <ul class="favorites-filters" aria-label="Filtrer les favoris par type">
       <li>
+        <button type="button" class="filter-chip" aria-pressed="true">Tout</button>
+      </li>
+      <li>
         <button type="button" class="filter-chip" aria-pressed="false">Sorties</button>
       </li>
       <li>
@@ -21,9 +24,9 @@
 
   <!-- Liste des favoris : les carrés seront remplacés par le composant card -->
   <ul class="favorites-list">
-    <li class="card-placeholder"></li>
-    <li class="card-placeholder"></li>
-    <li class="card-placeholder"></li>
+    @for (media of visibleFilteredMedia; track media.id) {
+    <app-intern-card [media]="media" />
+    }
   </ul>
 
   <nav class="pagination" aria-label="Pagination des favoris">
