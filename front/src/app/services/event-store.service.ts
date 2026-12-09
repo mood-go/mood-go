@@ -4,7 +4,7 @@ import { EventService } from './event.service.service';
 @Service()
 export class EventStoreService {
 eventsService =inject(EventService);
- readonly pageSize = 6;
+ readonly pageSize = 8;
 private readonly pageState = signal(0); // la page affichée, comptée à partir de 0
 private readonly totalState = signal(0); // le nombre de produits chez DummyJSON
 readonly page = this.pageState.asReadonly();

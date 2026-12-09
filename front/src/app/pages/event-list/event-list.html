@@ -1,4 +1,4 @@
-<article class="events">
+<section class="events">
     @if (eventService.eventStatus() === 'loading'){
         <p>Chargement...</p>
     }@else if (eventService.eventStatus() === 'error'){
@@ -7,7 +7,7 @@
         @for (events of eventService.events(); track events.uuid){
             <app-event-card [events]="events"></app-event-card>
         }}
-</article>
+</section>
 <nav class="pagination" aria-label="Pages du catalogue">
   <button (click)="eventStore.goTo(eventStore.page() - 1)" [disabled]="eventStore.page() === 0">Précédent</button>
   <span>Page {{ eventStore.page() + 1 }} sur {{ eventStore.pageCount() }}</span>

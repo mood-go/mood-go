@@ -19,7 +19,7 @@ export class EventService {
       const headers = { 'X-API-Key': environment.dataTourismToken }; //utilisation de la clée pour récuper l'API
       const response = await firstValueFrom(
         this.http.get<EventResponse>(
-          `${environment.dataTourismUrl}?geo_distance=47.3941%2C0.6848%2C20km&fields=label%2CtakesPlaceAt&lang=fr&page_size=6&page=1`, //Url + filtres de l'API pour récupérer les événements de Tours
+          `${environment.dataTourismUrl}?geo_distance=47.3941%2C0.6848%2C20km&fields=type,label%2CtakesPlaceAt&lang=fr&page_size=8&page=1`, //Url + filtres de l'API pour récupérer les événements de Tours
           {
             headers,
           },
