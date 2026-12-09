@@ -1,0 +1,47 @@
+.btn--primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-width: min(100%, 14rem);
+  min-height: 3rem; /* Cible tactile ≥ 44px */
+  padding: 0.75rem 2rem;
+  border: 2px solid transparent; /* Réserve la place de la bordure du survol */
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--on-primary);
+  font-family: var(--font-body);
+  font-size: var(--fs-button);
+  font-weight: 700;
+  line-height: 1;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+/* Survol : fond sombre, bordure et texte clairs */
+.btn--primary:hover {
+  background: var(--surface);
+  border-color: var(--text);
+  color: var(--text);
+}
+
+/* La flèche garde sa taille même si le bouton manque de place */
+.btn--primary-arrow {
+  flex-shrink: 0;
+}
+
+/* Mode contraste élevé Windows : garder un contour visible au bouton */
+@media (forced-colors: active) {
+  .btn--primary {
+    border: 2px solid ButtonText;
+  }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 600px) {
+  .btn--primary {
+    width: 100%;
+  }
+}
