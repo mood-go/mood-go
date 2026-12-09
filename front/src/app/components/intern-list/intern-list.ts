@@ -1,4 +1,4 @@
-import { Component, inject, input, computed } from '@angular/core';
+import { Component, inject, input, computed, signal } from '@angular/core';
 import { TvShowService } from '../../services/tv-show.service';
 import { Filter } from '../../models/filter.model';
 import { MovieService } from '../../services/movie.service';

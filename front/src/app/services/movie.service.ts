@@ -8,6 +8,7 @@ import { MediaDetails } from '../models/media.model';
 import { toMovieCards, toMovieMediaDetails } from '../mappers/movie.mapper';
 import { Filter, filterDefault } from '../models/filter.model';
 import { GenreService } from './genre.service';
+import { MAX_TMDB_PAGES } from '../utils/pagination.utils';
 
 @Service()
 export class MovieService {
@@ -17,6 +18,7 @@ export class MovieService {
   readonly trending = signal<Movie[]>([]);
   readonly trendingStatus = signal<Status>('loading');
   readonly filteringStatus = signal<Status>('loading');
+  readonly totalPages = signal<number>(1);
 
   async getAllByTrending(): Promise<void> {
     this.trendingStatus.set('loading');
@@ -64,7 +66,7 @@ export class MovieService {
       }
       const genres = this.genreService.genres();
       this.filtered.set(response.results.map((movie) => toMovieCards(movie, genres)));
-
+      this.totalPages.set(Math.min(response.total_pages, MAX_TMDB_PAGES));
       this.filteringStatus.set('success');
     } catch (e) {
       console.error(e);
@@ -89,21 +91,27 @@ export class MovieService {
         }),
       );
   }
-  async getBySearch(search: string): Promise<void> {
+  async getBySearch(search: string, page: number): Promise<void> {
     this.filteringStatus.set('loading');
     await this.genreService.getAllGenres('movie');
 
     try {
       const headers = { Authorization: `Bearer ${environment.tmdbApiTokenAccess}` };
+      const params = { query: search, page: page, language: 'fr-FR' };
+
       const response = await firstValueFrom(
-        this.http.get<MovieResponse>(
-          `${environment.tmdbApiUrl}/search/tv?query=${search}&language=fr-FR`,
-          {
-            headers,
-          },
-        ),
+        this.http.get<unknown>(`${environment.tmdbApiUrl}/search/movie`, {
+          params,
+          headers,
+        }),
       );
-      this.filtered.set(response.results.map((movie) => toMovieCards(movie, [])));
+      if (!isMovieResponse(response)) {
+        throw new Error('Réponse invalide pour la liste des films');
+      }
+      const genres = this.genreService.genres();
+      this.filtered.set(response.results.map((movie) => toMovieCards(movie, genres)));
+      this.totalPages.set(Math.min(response.total_pages, MAX_TMDB_PAGES));
+
       this.filteringStatus.set('success');
     } catch (e) {
       console.error(e);

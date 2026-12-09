@@ -1,4 +1,4 @@
-import { Component, inject, computed, model, signal } from '@angular/core';
+import { effect, Component, inject, computed, model, signal } from '@angular/core';
 import { Activity, Filter, filterDefault } from '../../models/filter.model';
 import { GenreService } from '../../services/genre.service';
 import { TvShowService } from '../../services/tv-show.service';
@@ -23,7 +23,9 @@ export class FilterList {
   filter = model<Filter>(filterDefault);
 
   constructor() {
-    this.applyFilter();
+    effect(() => {
+      this.applyFilter();
+    });
   }
 
   protected selectChoice(choice: Activity) {
@@ -32,22 +34,21 @@ export class FilterList {
       activity: choice,
       typeGenre: [],
       sortBy: filterDefault.sortBy,
+      pageNumber: 1,
     }));
     this.search.set('');
-
-    this.applyFilter();
   }
 
   protected toggleGenre(id: number, checked: boolean) {
     if (checked) {
-      this.filter.update((el) => ({ ...el, typeGenre: [...el.typeGenre, id] }));
+      this.filter.update((el) => ({ ...el, typeGenre: [...el.typeGenre, id], pageNumber: 1 }));
     } else {
       this.filter.update((el) => ({
         ...el,
         typeGenre: el.typeGenre.filter((genreId) => genreId !== id),
+        pageNumber: 1,
       }));
     }
-    this.applyFilter();
   }
 
   visibleGenre = computed(() => {
@@ -70,8 +71,12 @@ export class FilterList {
     if (!chosen) {
       return;
     }
-    this.filter.update((el) => ({ ...el, sortBy: chosen.value }));
-    this.applyFilter();
+    this.filter.update((el) => ({ ...el, sortBy: chosen.value, pageNumber: 1 }));
+  }
+
+  onSubmit(value: string): void {
+    this.search.set(value);
+    this.filter.update((el) => ({ ...el, pageNumber: 1 }));
   }
 
   private applyFilter() {
@@ -79,19 +84,14 @@ export class FilterList {
       case 'tv':
         this.search() === ''
           ? this.tvShowService.getWithFilter(this.filter())
-          : this.tvShowService.getBySearch(this.search());
+          : this.tvShowService.getBySearch(this.search(), this.filter().pageNumber);
         break;
       case 'movie':
         this.search() === ''
           ? this.movieService.getWithFilter(this.filter())
-          : this.movieService.getBySearch(this.search());
+          : this.movieService.getBySearch(this.search(), this.filter().pageNumber);
 
         break;
     }
-  }
-
-  onSubmit(value: string): void {
-    this.search.set(value);
-    this.applyFilter();
   }
 }

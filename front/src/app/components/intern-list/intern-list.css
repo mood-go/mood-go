@@ -5,6 +5,17 @@
   gap: 20px;
 }
 
+/* La pagination occupe toute la largeur de la grille pour être centrée */
+app-pagination {
+  grid-column: 1 / -1;
+}
+
+/* Le message « liste vide » occupe toute la largeur et son texte est centré */
+h2 {
+  grid-column: 1 / -1;
+  text-align: center;
+}
+
 /* Écran moyen : 3 cartes par ligne */
 @media (max-width: 1150px) {
   :host {

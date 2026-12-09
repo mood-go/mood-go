@@ -8,6 +8,7 @@ import { isTvShowDetails, isTvShowResponse, TvShow, TvShowResponse } from '../mo
 import { MediaDetails } from '../models/media.model';
 import { toTvShowCards, toTvShowMediaDetails } from '../mappers/tvShow.mapper';
 import { GenreService } from './genre.service';
+import { MAX_TMDB_PAGES } from '../utils/pagination.utils';
 
 @Service()
 export class TvShowService {
@@ -17,6 +18,7 @@ export class TvShowService {
   readonly filtered = signal<MediaDetails[]>([]);
   private readonly genreService = inject(GenreService);
   readonly filteringStatus = signal<Status>('loading');
+  readonly totalPages = signal<number>(1);
 
   async getAllByTrending(): Promise<void> {
     this.trendingStatus.set('loading');
@@ -61,7 +63,7 @@ export class TvShowService {
       }
       const genres = this.genreService.genres();
       this.filtered.set(response.results.map((tvShow) => toTvShowCards(tvShow, genres)));
-
+      this.totalPages.set(Math.min(response.total_pages, MAX_TMDB_PAGES));
       this.filteringStatus.set('success');
     } catch (e) {
       console.error(e);
@@ -88,21 +90,22 @@ export class TvShowService {
       );
   }
 
-  async getBySearch(search: string): Promise<void> {
+  async getBySearch(search: string, page: number): Promise<void> {
     this.filteringStatus.set('loading');
     await this.genreService.getAllGenres('tv');
 
     try {
       const headers = { Authorization: `Bearer ${environment.tmdbApiTokenAccess}` };
+      const params = { query: search, page: page, language: 'fr-FR' };
       const response = await firstValueFrom(
-        this.http.get<TvShowResponse>(
-          `${environment.tmdbApiUrl}/search/tv?query=${search}&language=fr-FR`,
-          {
-            headers,
-          },
-        ),
+        this.http.get<unknown>(`${environment.tmdbApiUrl}/search/tv`, { params, headers }),
       );
-      this.filtered.set(response.results.map((tvShow) => toTvShowCards(tvShow, [])));
+      if (!isTvShowResponse(response)) {
+        throw new Error('Réponse invalide pour la liste des séries');
+      }
+      const genres = this.genreService.genres();
+      this.filtered.set(response.results.map((tvShow) => toTvShowCards(tvShow, genres)));
+      this.totalPages.set(Math.min(response.total_pages, MAX_TMDB_PAGES));
       this.filteringStatus.set('success');
     } catch (e) {
       console.error(e);
