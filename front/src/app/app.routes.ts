@@ -1,3 +1,4 @@
+
 import { Routes } from '@angular/router';
 import { NotFound } from './pages/not-found/not-found';
 import { Home } from './pages/home/home';
@@ -17,6 +18,7 @@ import { Login } from './pages/login/login';
 import { OriginCountries } from './components/origin-countries/origin-countries';
 
 
+import { Favorites } from './pages/favorites/favorites';
 
 export const routes: Routes = [
   { path: '', component: Home },
@@ -28,6 +30,7 @@ export const routes: Routes = [
       mediaDetails: mediaDetailsResolver,
     },
   },
+  { path: 'favoris', component: Favorites },
   { path: 'evenement/introuvable', component: EventNotFound },
  
 
