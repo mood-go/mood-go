@@ -8,6 +8,7 @@
   border-radius: 22px;
   background: var(--card);
   transition: transform 0.2s, border-color 0.2s;
+  background: #16203F;   /* fond du côté texte */
 }
 
 .event-card:hover {
@@ -22,6 +23,8 @@
   /* fond = la couleur de la carte, très atténuée, mélangée au fond de la carte */
   background: color-mix(in srgb, var(--tone, #8FA2FF) 18%, var(--card));
   color: var(--tone, #8FA2FF);
+  background: #1F2D5C;   /* carré derrière le pictogramme */
+  color: #8FA2FF;        /* couleur de la punaise */
 }
 
 .event-card__body {
