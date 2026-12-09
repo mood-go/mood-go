@@ -1,1 +1,21 @@
-<p>outdoor-details works!</p>
+<article class="details">
+    <p class="details__date">
+    <time [dateTime]="schedule.startDate">{{ schedule.startDate | date: 'dd/MM/yy' }}</time>–<time [dateTime]="schedule.endDate">{{ schedule.endDate | date: 'dd/MM/yy' }}</time>
+    {{ schedule.openingDetails }} :
+    {{ schedule.startTime | date: 'HH:mm' }} - {{ schedule.endTime | date: 'HH:mm' }}
+  </p>
+
+  <h1 id="outdoor-title">{{ event.label }}</h1>
+
+  <p class="details__address">{{ address.streetAddress }}, {{ address.addressLocality }}</p>
+
+  <section class="details__card" aria-label="Description">
+    <p>{{ description }}</p>
+  </section>
+
+  <div class="details__actions">
+    <button type="button">Ajouter au calendrier</button>
+    <button type="button">Partager</button>
+    <button type="button" aria-pressed="false" [attr.aria-label]="'Ajouter ' + event.label + ' aux favoris'">♡</button>
+  </div>
+</article>
