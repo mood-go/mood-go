@@ -2,6 +2,7 @@
 
 [README](../README.md)
 [API Documentation](./API.md)
+[List of components](./COMPONENTS.md)
 
 ## Use the environment files
 
@@ -12,11 +13,16 @@
 ---
 
 ## Example of `environments` file
+
 ```ts
 export const environment = {
   production: false,
+<<<<<<< HEAD
   tmdbApiTokenAccess:
     'ey...',
+=======
+  tmdbApiTokenAccess: 'ey...',
+>>>>>>> development
   tmdbApiUrl: 'https://api.themoviedb.org/3/',
 };
 ```

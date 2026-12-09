@@ -1,16 +1,16 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { MovieTvShowList } from './movie-tv-show-list';
+import { Accessibility } from './accessibility';
 
-describe('MovieTvShowList', () => {
-  let component: MovieTvShowList;
-  let fixture: ComponentFixture<MovieTvShowList>;
+describe('Accessibility', () => {
+  let component: Accessibility;
+  let fixture: ComponentFixture<Accessibility>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [MovieTvShowList],
+      imports: [Accessibility],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(MovieTvShowList);
+    fixture = TestBed.createComponent(Accessibility);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

@@ -1,0 +1,121 @@
+<article
+  class="details"
+  [class.details--no-watch]="!mediaDetails().providerUrl"
+  aria-labelledby="details-title"
+>
+  <div class="details__image">
+    <img
+      [src]="mediaDetails().imageUrl"
+      [alt]="'Affiche de ' + mediaDetails().title"
+      width="1280"
+      height="720"
+    />
+  </div>
+
+  <header class="details__head">
+    <div class="details__title-row">
+      <h1 id="details-title" class="details__title">{{ mediaDetails().title }}</h1>
+
+      <div class="details__actions">
+        <button
+          type="button"
+          class="details__fav"
+          aria-pressed="false"
+          [ariaLabel]="'Ajouter ' + mediaDetails().title + ' aux favoris'"
+          [title]="'Ajouter ' + mediaDetails().title + ' aux favoris'"
+        >
+          <svg width="15" height="15" viewBox="0 0 15 15" fill="none" stroke="currentColor" aria-hidden="true">
+            <path
+              d="M7.33317 13.7084C7.33317 13.7084 0.916504 9.67502 0.916504 4.54168C0.924928 3.80048 1.15781 3.07923 1.58443 2.47305C2.01105 1.86687 2.61138 1.40422 3.30625 1.14613C4.00112 0.888033 4.7579 0.846606 5.4768 1.02731C6.19569 1.20801 6.84293 1.60236 7.33317 2.15835C7.82341 1.60236 8.47065 1.20801 9.18955 1.02731C9.90844 0.846606 10.6652 0.888033 11.3601 1.14613C12.055 1.40422 12.6553 1.86687 13.0819 2.47305C13.5085 3.07923 13.7414 3.80048 13.7498 4.54168C13.7498 9.67502 7.33317 13.7084 7.33317 13.7084Z"
+              stroke-width="1.83333"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </button>
+
+        <p class="details__rating">
+          <svg width="17" height="17" viewBox="0 0 17 17" aria-hidden="true">
+            <path
+              d="M8.33336 1L10.5834 5.66667L15.6667 6.41667L12 10L12.8334 15.0833L8.33336 12.6667L3.83336 15.0833L4.6667 10L1.00003 6.41667L6.08336 5.66667L8.33336 1Z"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          Note : {{ mediaDetails().rating?.toFixed(1) || '-' }} / 10
+        </p>
+      </div>
+    </div>
+
+    <p class="details__meta">
+      @if (mediaDetails().author; as author) {
+        <span class="details__director">{{ author.name.join(', ') }}</span>
+      }
+      @if (mediaDetails().releaseDate; as releaseDate) {
+        @if (mediaDetails().author) {
+          <span aria-hidden="true">·</span>
+        }
+        <time [dateTime]="releaseDate">{{ releaseDate }}</time>
+      }
+      @if (mediaDetails().duration; as duration) {
+        @if (mediaDetails().author || mediaDetails().releaseDate) {
+          <span aria-hidden="true">·</span>
+        }
+        <span>{{ duration.duration }} {{ duration.type }}</span>
+      }
+    </p>
+  </header>
+
+  <section class="details__card details__summary" aria-labelledby="summary-title">
+    <h2 id="summary-title" class="details__card-title">Résumé</h2>
+    <p>
+      {{ mediaDetails().description }}
+    </p>
+  </section>
+
+  <section class="details__card details__casting" aria-labelledby="casting-title">
+    <h2 id="casting-title" class="details__card-title">Casting</h2>
+    <ul class="details__cast-list">
+      @for (cast of mediaDetails().casting; track `${$index}-${cast}`) {
+        <li>{{ cast }}</li>
+      }
+    </ul>
+  </section>
+
+  @if (mediaDetails().providerUrl) {
+    <div class="details__watch">
+      <a
+        [href]="mediaDetails().providerUrl"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="details__btn details__btn--primary"
+      >
+        <img src="./assets/images/icon/support.svg" alt="" />
+        Où regarder
+      </a>
+    </div>
+  }
+
+  <div class="details__idea">
+    <button type="button" class="details__btn details__btn--outline">
+      <svg
+        width="20"
+        height="20"
+        viewBox="0 0 20 20"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.08333"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path
+          d="M2.5 10C2.49844 11.7175 3.08642 13.3836 4.16569 14.7197C5.24496 16.0558 6.75011 16.9809 8.42957 17.3406C10.109 17.7002 11.8611 17.4725 13.3928 16.6955C14.9246 15.9186 16.1432 14.6394 16.8451 13.0718C17.547 11.5043 17.6896 9.74326 17.2491 8.08317C16.8086 6.42309 15.8116 4.9645 14.4248 3.95119C13.038 2.93788 11.3455 2.43125 9.63004 2.51597C7.91458 2.6007 6.28018 3.27164 5 4.41667L2.5 6.66667"
+        />
+        <path d="M2.5 2.5V6.66667H6.66667" />
+      </svg>
+      Autre idée
+    </button>
+  </div>
+</article>

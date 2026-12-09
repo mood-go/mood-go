@@ -1,0 +1,39 @@
+import { ActivatedRouteSnapshot, RedirectCommand, ResolveFn, Router } from '@angular/router';
+import { MediaDetails } from '../models/media.model';
+import { inject } from '@angular/core';
+import { MovieService } from '../services/movie.service';
+import { TvShowService } from '../services/tv-show.service';
+import { catchError, of } from 'rxjs';
+import { MEDIA_TYPE_SLUG } from '../utils/media-type.utils';
+
+export const mediaDetailsResolver: ResolveFn<MediaDetails> = (route: ActivatedRouteSnapshot) => {
+  const router = inject(Router);
+  const notFound = new RedirectCommand(router.parseUrl('/evenement/introuvable'));
+  const movieService = inject(MovieService);
+  const tvShowService = inject(TvShowService);
+  const id = route.paramMap.get('id');
+  const type = route.paramMap.get('type');
+  if (!id || !type) {
+    console.error('Un type ou un id est obligatoire.');
+    return notFound;
+  }
+
+  switch (type) {
+    case MEDIA_TYPE_SLUG.movie:
+      return movieService.getById(id).pipe(
+        catchError((error) => {
+          console.error(error);
+          return of(notFound);
+        }),
+      );
+    case MEDIA_TYPE_SLUG.tv:
+      return tvShowService.getById(id).pipe(
+        catchError((error) => {
+          console.error(error);
+          return of(notFound);
+        }),
+      );
+    default:
+      return notFound;
+  }
+};

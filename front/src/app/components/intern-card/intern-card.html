@@ -1,0 +1,61 @@
+<article class="card">
+  <div class="card-media">
+    @if (media().imageUrl; as imageUrl) {
+      <img
+        class="card-placeholder"
+        fill
+        sizes="(max-width: 768px) 100vw, 50vw"
+        [src]="imageUrl"
+        alt=""
+      />
+    }
+  </div>
+
+  <div class="card-body">
+    <div class="card-content">
+      <ul class="card-badges">
+        @for (name of media().genres; track name) {
+          <li class="card-badge">{{ name }}</li>
+        }
+      </ul>
+      <h3 class="card-title">
+        <a class="card-link" [routerLink]="['/evenement/details', routeType(), media().id]">{{
+          media().title
+        }}</a>
+      </h3>
+      <p class="card-desc">{{ media().description }}</p>
+    </div>
+
+    <button
+      class="card-favorite"
+      type="button"
+      aria-pressed="false"
+      aria-label="Ajouter '{{ media().title }}' aux favoris"
+    >
+      <svg
+        class="card-favorite-icon"
+        viewBox="0 0 15 15"
+        width="20"
+        height="20"
+        fill="none"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path
+          d="M7.33317 13.7084C7.33317 13.7084 0.916504 9.67502 0.916504 4.54168C0.924928 3.80048 1.15781 3.07923 1.58443 2.47305C2.01105 1.86687 2.61138 1.40422 3.30625 1.14613C4.00112 0.888033 4.7579 0.846606 5.4768 1.02731C6.19569 1.20801 6.84293 1.60236 7.33317 2.15835C7.82341 1.60236 8.47065 1.20801 9.18955 1.02731C9.90844 0.846606 10.6652 0.888033 11.3601 1.14613C12.055 1.40422 12.6553 1.86687 13.0819 2.47305C13.5085 3.07923 13.7414 3.80048 13.7498 4.54168C13.7498 9.67502 7.33317 13.7084 7.33317 13.7084Z"
+          stroke="currentColor"
+          stroke-width="1.83333"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+      <img
+        class="card-favorite-icon-active"
+        src="assets/images/icon/favorite-yellow.svg"
+        alt=""
+        width="20"
+        height="20"
+      />
+    </button>
+  </div>
+</article>

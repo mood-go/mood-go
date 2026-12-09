@@ -24,6 +24,31 @@
   font-weight: 800;
   letter-spacing: -1px;
 }
+
+/* Couleurs du logo liées au thème (light-dark dans styles.css) */
+.logo-icon {
+  flex-shrink: 0;
+}
+
+.logo-bg {
+  fill: var(--brand-icon-bg);
+}
+
+.logo-stroke {
+  fill: none;
+  stroke-width: 3.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.logo-letters {
+  stroke: var(--brand-icon-stroke);
+}
+
+.logo-arrow {
+  stroke: var(--brand-arrow);
+}
+
 .header-end,
 .actions {
   display: flex;
@@ -68,6 +93,9 @@
 
 .icon-theme {
   --icon: url('/assets/images/icon/light-them.svg');
+}
+.icon-theme.light {
+  --icon: url('/assets/images/icon/dark-them.svg');
 }
 
 .icon-profile {
