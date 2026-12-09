@@ -15,7 +15,7 @@ legend {
   font-weight: 700;
 }
 
-label {
+fieldset label {
   position: relative;
   display: flex;
   align-items: center;
@@ -30,7 +30,7 @@ label {
   line-height: 1.5;
   cursor: pointer;
 }
-input {
+fieldset input {
   position: absolute;
   margin: 0;
   appearance: none;
@@ -128,4 +128,75 @@ input:focus-visible {
 
 #sort-choice:has(#sort-select:hover)::after {
   border-color: var(--on-primary);
+}
+
+/* ---------- Barre de recherche ---------- */
+
+/* Label masqué à l'écran mais lu par les lecteurs d'écran (RGAA 11.1) */
+.search__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.search__field {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 400px;
+  padding: 12px 20px;
+  border: 3px solid var(--border);
+  border-radius: 999px;
+  color: var(--text);
+}
+
+.search__field:hover,
+.search__field:focus-within {
+  border-color: var(--focus);
+}
+
+.search__icon {
+  flex-shrink: 0;
+}
+
+.search__input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: var(--fs-input);
+}
+
+.search__input::placeholder {
+  color: var(--text);
+  text-align: center;
+}
+
+/* Le placeholder disparaît pendant la saisie, comme sur la maquette */
+.search__input:focus::placeholder {
+  color: transparent;
+}
+
+/* Masque la croix native du navigateur : on a notre propre bouton */
+.search__input::-webkit-search-cancel-button {
+  appearance: none;
+}
+
+.search__clear {
+  display: flex;
+  padding: 4px;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.search__clear:focus-visible {
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: var(--focus-offset);
 }
