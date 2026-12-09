@@ -3,11 +3,12 @@ import { Status } from '../models/status.model';
 import { firstValueFrom, map, Observable } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../environments/environment';
-import { isMovieDetails, isMovieResponse, Movie, MovieResponse } from '../models/movie.model';
+import { isMovieDetails, isMovieResponse, Movie, MovieDetails, MovieDetailsSchema, MovieResponse, MovieResponseSchema } from '../models/movie.model';
 import { MediaDetails } from '../models/media.model';
 import { toMovieCards, toMovieMediaDetails } from '../mappers/movie.mapper';
 import { Filter, filterDefault } from '../models/filter.model';
 import { GenreService } from './genre.service';
+import { safeParse } from 'zod';
 
 @Service()
 export class MovieService {
@@ -53,17 +54,17 @@ export class MovieService {
         params['with_genres'] = filter.typeGenre.join(',');
       }
       const response = await firstValueFrom(
-        this.http.get<unknown>(`${environment.tmdbApiUrl}/discover/movie`, {
+        this.http.get<MovieResponse[]>(`${environment.tmdbApiUrl}/discover/movie`, {
           headers,
           params,
         }),
       );
-
-      if (!isMovieResponse(response)) {
+      const result = MovieResponseSchema.safeParse(response)
+      if (result.error) {
         throw new Error('Réponse invalide pour la liste des films');
       }
       const genres = this.genreService.genres();
-      this.filtered.set(response.results.map((movie) => toMovieCards(movie, genres)));
+      this.filtered.set(result.data.results.map((movie) => toMovieCards(movie, genres)));
 
       this.filteringStatus.set('success');
     } catch (e) {

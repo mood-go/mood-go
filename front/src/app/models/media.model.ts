@@ -1,20 +1,27 @@
-export type MediaDetails = {
-  id: string;
-  mediaType: 'movie' | 'tv' | 'book';
-  title: string;
-  author: {
-    name: string[];
-    type: 'Réalisateur·rice' | 'Créateur·rice' | 'Auteur·e';
-  } | null;
-  releaseDate: string | null;
-  duration: {
-    duration: number;
-    type: 'min' | 'page(s)' | 'saison(s)';
-  } | null;
-  description: string | null;
-  providerUrl: string | null;
-  casting: string[] | null;
-  rating: number | null; // rating out of 10
-  imageUrl: string | null;
-  genres: string[];
-};
+import * as z from 'zod';
+
+export const MediaDetailsSchema = z.object({
+  id: z.string(),
+  mediaType: z.enum(['movie', 'tv', 'book']),
+  title: z.string(),
+  author: z
+    .object({
+      name: z.array(z.string()),
+      type: z.enum(['Réalisateur·rice', 'Créateur·rice', 'Auteur·e']),
+    })
+    .nullable(),
+  releaseDate: z.string().nullable(),
+  duration: z
+    .object({
+      duration: z.number(),
+      type: z.enum(['min', 'page(s)', 'saison(s)']),
+    })
+    .nullable(),
+  description: z.string().nullable(),
+  providerUrl: z.string().nullable(),
+  casting: z.array(z.string()).nullable(),
+  rating: z.number().nullable(), // note sur 10
+  imageUrl: z.string().nullable(),
+  genres: z.array(z.string()),
+});
+export type MediaDetails = z.infer<typeof MediaDetailsSchema>;

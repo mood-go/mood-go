@@ -1,60 +1,67 @@
-export type Event = {
-    isLocatedAt: {
-        geo: {
-            latitude: number,
-            longitude: number,
-        }
-        adress: {
-            streetAddress: string[],
-            postalCode: string,
-            addressLocality: string,
-        }
-    },
-    hasDescription: {
-        description: {
-            '@fr': string,
-        },
-        shortDescription: {
-            '@fr': string,
-        },
-    },
-    type: string[],
-    hasContact: [
-        legalName: string,
-        email: string[],
-        telephone: string[],
-        homepage: string[],
-    ],
-    uuid: string,
-    hasMainRepresentation: [
-        hasAnnotation: [
-            credit: string[],
-            rightsEndDate: string,
-        ],
-        hasRelatedRessource: [
-            locator: string[],
-        ],
-    ],
-    takesPlaceAt: {
-        endTime: string,
-        startDate: string,
-    },
-    offers: [{
-        pricesSpecification: [{
-            minPrice: number,
-            priceCurrency: string,
-            maxPrice: number,
-            identifier: string,
-        },],},],
+import * as z from "zod";
 
-}
+export const EventSchema = z.object({
+    isLocatedAt: z.object({
+        geo: z.object({
+            latitude: z.number(),
+            longitude: z.number(),
+        }),
+        adress: z.object({
+            streetAddress: z.array(z.string()),
+            postalCode: z.string(),
+            addressLocality: z.string(),
+        }),
+    }),
+    hasDescription: z.object({
+        description: z.object({
+            '@fr': z.string(),
+        }),
+        shortDescription: z.object({
+            '@fr': z.string(),
+        }),
+    }),
+    type: z.array(z.string()),
+    hasContact: z.array(z.object({
+        legalName: z.string(),
+        email: z.array(z.string()),
+        telephone: z.array(z.string()),
+        homepage: z.array(z.string()),
+    })),
+    uuid: z.string(),
+    hasMainRepresentation: z.array(z.object({
+        hasAnnotation: z.array(z.object({
+            credit: z.array(z.string()),
+            rightsEndDate: z.string(),
+        })),
+        hasRelatedRessource: z.array(z.object({
+            locator: z.array(z.string()),
+        })),
+    })),
+    takesPlaceAt: z.object({
+        endTime: z.string(),
+        startDate: z.string(),
+    }),
+    offers: z.array(z.object({
+        pricesSpecification: z.array(z.object({
+            minPrice: z.number(),
+            priceCurrency: z.string(),
+            maxPrice: z.number(),
+            identifier: z.string(),
+        })),
+    })),
+});
 
 
-export type EventResponse = {
-    objects: Event[],
-    meta: {
-    total: number,
-    page: number,
-    page_size: number,
-    total_pages: number,
-},}
+export type Event = z.infer<typeof EventSchema>;
+
+export const EventResponseSchema = z.object({
+    objects: z.array(EventSchema),
+    meta: z.object({
+        total: z.number(),
+        page: z.number(),
+        page_size: z.number(),
+        total_pages: z.number(),
+    }),
+});
+
+export type EventResponse = z.infer<typeof EventResponseSchema>;
