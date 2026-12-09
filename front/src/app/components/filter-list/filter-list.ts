@@ -5,9 +5,11 @@ import { TvShowService } from '../../services/tv-show.service';
 import { MovieService } from '../../services/movie.service';
 import { MEDIA_TYPE_SLUG } from '../../utils/media-type.utils';
 import { KeyValuePipe } from '@angular/common';
+import { Button } from '../button/button';
+import { RouterLink } from '@angular/router';
 
 @Component({
-  imports: [KeyValuePipe],
+  imports: [KeyValuePipe, Button, RouterLink],
   selector: 'app-filter-list',
   styleUrl: './filter-list.css',
   templateUrl: './filter-list.html',

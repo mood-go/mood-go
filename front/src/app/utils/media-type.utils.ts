@@ -11,7 +11,7 @@ export const MEDIA_TYPE_SLUG: Record<Activity, APIs> = {
   tv: {
     init: 'tv',
     slug: 'serie',
-    displayName: 'Série',
+    displayName: 'Séries',
     genreToKeep: [
       { label: 'Action & Adventure', id: 10759 },
       { label: 'Animation', id: 16 },
@@ -41,7 +41,7 @@ export const MEDIA_TYPE_SLUG: Record<Activity, APIs> = {
   movie: {
     init: 'movie',
     slug: 'film',
-    displayName: 'Film',
+    displayName: 'Films',
     genreToKeep: [
       { label: 'Action', id: 28 },
       { label: 'Aventure', id: 12 },
@@ -76,5 +76,11 @@ export const MEDIA_TYPE_SLUG: Record<Activity, APIs> = {
       { label: 'Plus anciens', value: 'primary_release_date.asc' },
     ],
   },
-  book: { init: 'book', slug: 'livre', displayName: 'Livre', genreToKeep: null, sortOptions: null },
+  book: {
+    init: 'book',
+    slug: 'livre',
+    displayName: 'Livres',
+    genreToKeep: null,
+    sortOptions: null,
+  },
 };

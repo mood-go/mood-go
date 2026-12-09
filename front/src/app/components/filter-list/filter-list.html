@@ -1,74 +1,103 @@
-<fieldset id="activity-choice">
-  <legend id="legende-choice">Choisissez vos filtres</legend>
-
-  @for (mediaType of mediaTypes | keyvalue: null; track mediaType.key) {
-    <label
-      ><input
-        [checked]="filter().activity === mediaType.value.init"
-        type="radio"
-        name="mediaType"
-        id="{{ mediaType.value.init }}"
-        (change)="selectChoice(mediaType.value.init)"
-      />{{ mediaType.value.displayName }}</label
+<h1>Explorer</h1>
+<div class="filter-top">
+  <app-button text="Changer de mood" type="ghost" iconPosition="left" routerLink="/">
+    <svg
+      icon
+      width="20"
+      height="20"
+      viewBox="0 0 20 20"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2.08333"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
     >
-  }
-</fieldset>
+      <path
+        d="M2.5 10C2.49844 11.7175 3.08642 13.3836 4.16569 14.7197C5.24496 16.0558 6.75011 16.9809 8.42957 17.3406C10.109 17.7002 11.8611 17.4725 13.3928 16.6955C14.9246 15.9186 16.1432 14.6394 16.8451 13.0718C17.547 11.5043 17.6896 9.74326 17.2491 8.08317C16.8086 6.42309 15.8116 4.9645 14.4248 3.95119C13.038 2.93788 11.3455 2.43125 9.63004 2.51597C7.91458 2.6007 6.28018 3.27164 5 4.41667L2.5 6.66667"
+      ></path>
+      <path d="M2.5 2.5V6.66667H6.66667"></path>
+    </svg>
+  </app-button>
 
-<fieldset id="genre-choice">
-  <legend>Choisissez un ou plusieurs genres</legend>
-  @for (genre of visibleGenre(); track genre.id) {
-    <label
-      ><input
-        #box
-        [checked]="filter().typeGenre.includes(genre.id)"
-        type="checkbox"
-        name="genre"
-        (change)="toggleGenre(genre.id, box.checked)"
-      />{{ genre.name }}</label
-    >
-  } @empty {
-    <p>Erreur de récupération des genres !</p>
-  }
-</fieldset>
+  <fieldset id="activity-choice">
+    <legend id="legende-choice">Choisissez votre poison:</legend>
 
-@if (visibleSort(); as sortOptions) {
-  <div id="sort-choice">
-    <label for="sort-select">Trier par</label>
-    <select id="sort-select" #sortSelect (change)="selectSort(sortSelect.selectedIndex)">
-      @for (sort of sortOptions; track sort.value) {
-        <option [value]="sort.value" [selected]="filter().sortBy === sort.value">
-          {{ sort.label }}
-        </option>
-      }
-    </select>
-  </div>
-}
-
-<div class="search-bar">
-  <div class="search">
-    <label class="search__label" for="search-1">Recherche</label>
-    <div class="search__field">
-      <button
-        (click)="onSubmit(searchInput.value)"
-        class="search__submit"
-        type="button"
-        aria-label="Lancer la recherche"
+    @for (mediaType of mediaTypes | keyvalue: null; track mediaType.key) {
+      <label
+        ><input
+          [checked]="filter().activity === mediaType.value.init"
+          type="radio"
+          name="mediaType"
+          id="{{ mediaType.value.init }}"
+          (change)="selectChoice(mediaType.value.init)"
+        />{{ mediaType.value.displayName }}</label
       >
-        <svg class="search__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
-          <circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="2.5" />
-          <path d="M15 15l6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
-        </svg>
-      </button>
-      <input
-        #searchInput
-        class="search__input"
-        id="search-1"
-        type="search"
-        autocomplete="off"
-        placeholder="Recherche"
-        [value]="search()"
-        (keydown.enter)="onSubmit(searchInput.value)"
-      />
+    }
+  </fieldset>
+</div>
+
+<!-- Bloc tri + recherche sur la même ligne -->
+<div class="sort-search">
+  @if (visibleSort(); as sortOptions) {
+    <div id="sort-choice">
+      <label for="sort-select">Trier par:</label>
+      <select id="sort-select" #sortSelect (change)="selectSort(sortSelect.selectedIndex)">
+        @for (sort of sortOptions; track sort.value) {
+          <option [value]="sort.value" [selected]="filter().sortBy === sort.value">
+            {{ sort.label }}
+          </option>
+        }
+      </select>
+    </div>
+  }
+
+  <div class="search-bar">
+    <div class="search">
+      <label class="search__label" for="search-1">Recherche</label>
+      <div class="search__field">
+        <button
+          (click)="onSubmit(searchInput.value)"
+          class="search__submit"
+          type="button"
+          aria-label="Lancer la recherche"
+        >
+          <svg class="search__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+            <circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="2.5" />
+            <path d="M15 15l6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+          </svg>
+        </button>
+        <input
+          #searchInput
+          class="search__input"
+          id="search-1"
+          type="search"
+          autocomplete="off"
+          placeholder="Recherche"
+          [value]="search()"
+          (keydown.enter)="onSubmit(searchInput.value)"
+        />
+      </div>
     </div>
   </div>
 </div>
+
+<fieldset id="genre-choice">
+  <legend>Choisissez un ou plusieurs genres:</legend>
+  <!-- Conteneur des genres : défile horizontalement en mobile -->
+  <div class="genre-list">
+    @for (genre of visibleGenre(); track genre.id) {
+      <label
+        ><input
+          #box
+          [checked]="filter().typeGenre.includes(genre.id)"
+          type="checkbox"
+          name="genre"
+          (change)="toggleGenre(genre.id, box.checked)"
+        />{{ genre.name }}</label
+      >
+    } @empty {
+      <p>Erreur de récupération des genres !</p>
+    }
+  </div>
+</fieldset>
