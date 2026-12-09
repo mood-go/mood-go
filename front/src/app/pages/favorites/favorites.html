@@ -1,0 +1,109 @@
+<section class="favorites" aria-labelledby="favorites-title">
+  <h1 id="favorites-title" class="favorites-title">Mes favoris</h1>
+
+  <!-- Barre d'outils : filtres à gauche, compteur à droite -->
+  <div class="favorites-toolbar">
+    <ul class="favorites-filters" aria-label="Filtrer les favoris par type">
+      <li>
+        <button type="button" class="filter-chip" aria-pressed="false">Sorties</button>
+      </li>
+      <li>
+        <button type="button" class="filter-chip" aria-pressed="true">Film/séries</button>
+      </li>
+      <li>
+        <button type="button" class="filter-chip" aria-pressed="false">Livres</button>
+      </li>
+    </ul>
+
+    <!-- aria-live : le compteur sera annoncé quand il changera -->
+    <p class="favorites-count" aria-live="polite">3 favoris</p>
+  </div>
+
+  <!-- Liste des favoris : les carrés seront remplacés par le composant card -->
+  <ul class="favorites-list">
+    @for (media of visibleFilteredMedia; track media.id) {
+    <app-intern-card [media]="media" />
+    }
+  </ul>
+
+  <nav class="pagination" aria-label="Pagination des favoris">
+    <button type="button" class="pagination-button" aria-label="Première page">
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 16 16"
+        fill="none"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path
+          d="M8 4 4 8l4 4M12 4 8 8l4 4"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </button>
+    <button type="button" class="pagination-button" aria-label="Page précédente">
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 16 16"
+        fill="none"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path
+          d="M10 4 6 8l4 4"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </button>
+
+    <p class="pagination-status" aria-live="polite">
+      <span class="visually-hidden">Page </span>1<span aria-hidden="true">/</span
+      ><span class="visually-hidden"> sur </span>100
+    </p>
+
+    <button type="button" class="pagination-button" aria-label="Page suivante">
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 16 16"
+        fill="none"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path
+          d="m6 4 4 4-4 4"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </button>
+    <button type="button" class="pagination-button" aria-label="Dernière page">
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 16 16"
+        fill="none"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path
+          d="m4 4 4 4-4 4M8 4l4 4-4 4"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </button>
+  </nav>
+</section>
