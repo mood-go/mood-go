@@ -1,19 +1,49 @@
 /* Grille de cartes */
 .events {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px 20px;
+  grid-template-columns: minmax(0, 1fr); /* 1 colonne sur mobile */
+  gap: 16px;
   margin-top: 20px;
   min-height: 50vh;
 }
+
+/* Passage à 2 colonnes à partir de 768px */
+@media (min-width: 768px) {
+  .events {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+
+/* Angular : l'élément hôte <app-event-card> */
+.events > * {
+  display: block;
+  min-width: 0;
+}
+
 .pagination {
   display: flex;
+  flex-wrap: wrap; /* Évite que les boutons débordent sur petit écran */
   align-items: center;
   justify-content: center;
   gap: 12px;
-  margin: 16px 8px;
+  margin: 16px 0; /* Remplace 8px pour éviter le débordement avec width: 100% */
+  padding: 0 8px;
   width: 100%;
+  box-sizing: border-box;
+}
+:host {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  overflow: hidden; /* Coupe proprement tout débordement résiduel */
 }
 
-/* Angular : le composant <app-event-card> (élément hôte) est l'enfant direct de la grille */
-.events > * { display: block; min-width: 0; }
+/* Applique le bon calcul de largeur (padding inclus) à toute la carte */
+:host *,
+:host *::before,
+:host *::after {
+  box-sizing: border-box;
+}
