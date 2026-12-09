@@ -10,6 +10,7 @@ import { mediaDetailsResolver } from './resolvers/media-details-resolver';
 import { InternActivity } from './pages/intern-activity/intern-activity';
 import { EventNotFound } from './pages/event-not-found/event-not-found';
 import { Login } from './pages/login/login';
+import { Favorites } from './pages/favorites/favorites';
 
 export const routes: Routes = [
   { path: '', component: Home },
@@ -21,6 +22,7 @@ export const routes: Routes = [
       mediaDetails: mediaDetailsResolver,
     },
   },
+  { path: 'favoris', component: Favorites },
   { path: 'evenement/introuvable', component: EventNotFound },
   { path: 'film-series', component: InternActivity },
   { path: 'mentions-legales', component: LegalNotice },
