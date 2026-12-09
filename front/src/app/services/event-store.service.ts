@@ -1,5 +1,5 @@
 import { computed, inject, Service, signal } from '@angular/core';
-import { EventService } from './event.service.service';
+import { EventService } from './event.service';
 
 @Service()
 export class EventStoreService {

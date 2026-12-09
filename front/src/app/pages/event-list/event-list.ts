@@ -1,5 +1,5 @@
 import { Component, computed, effect, inject, signal } from '@angular/core';
-import { EventService } from '../../services/event.service.service';
+import { EventService } from '../../services/event.service';
 import { Event } from '../../models/event.model';
 import { EventCard } from '../../event-card/event-card';
 import { EventStoreService } from '../../services/event-store.service';

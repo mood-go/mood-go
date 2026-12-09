@@ -1,6 +1,6 @@
 import { Component, inject, input } from '@angular/core';
 import { Event } from '../models/event.model';
-import { EventService } from '../services/event.service.service';
+import { EventService } from '../services/event.service';
 @Component({
   imports: [],
   selector: 'app-event-card',
