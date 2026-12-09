@@ -87,4 +87,26 @@ export class TvShowService {
         }),
       );
   }
+
+  async getBySearch(search: string): Promise<void> {
+    this.filteringStatus.set('loading');
+    await this.genreService.getAllGenres('tv');
+
+    try {
+      const headers = { Authorization: `Bearer ${environment.tmdbApiTokenAccess}` };
+      const response = await firstValueFrom(
+        this.http.get<TvShowResponse>(
+          `${environment.tmdbApiUrl}/search/tv?query=${search}&language=fr-FR`,
+          {
+            headers,
+          },
+        ),
+      );
+      this.filtered.set(response.results.map((tvShow) => toTvShowCards(tvShow, [])));
+      this.filteringStatus.set('success');
+    } catch (e) {
+      console.error(e);
+      this.filteringStatus.set('error');
+    }
+  }
 }

@@ -186,17 +186,3 @@ input:focus-visible {
 .search__input::-webkit-search-cancel-button {
   appearance: none;
 }
-
-.search__clear {
-  display: flex;
-  padding: 4px;
-  border: none;
-  background: transparent;
-  color: var(--text);
-  cursor: pointer;
-}
-
-.search__clear:focus-visible {
-  outline: var(--focus-width) solid var(--focus);
-  outline-offset: var(--focus-offset);
-}

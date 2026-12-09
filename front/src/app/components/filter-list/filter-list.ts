@@ -1,4 +1,4 @@
-import { Component, inject, computed, model } from '@angular/core';
+import { Component, inject, computed, model, signal } from '@angular/core';
 import { Activity, Filter, filterDefault } from '../../models/filter.model';
 import { GenreService } from '../../services/genre.service';
 import { TvShowService } from '../../services/tv-show.service';
@@ -16,8 +16,9 @@ export class FilterList {
   private genreService = inject(GenreService);
   private tvShowService = inject(TvShowService);
   private movieService = inject(MovieService);
-  filter = model<Filter>(filterDefault);
   protected mediaTypes = MEDIA_TYPE_SLUG;
+  search = signal<string>('');
+  filter = model<Filter>(filterDefault);
 
   constructor() {
     this.applyFilter();
@@ -30,6 +31,7 @@ export class FilterList {
       typeGenre: [],
       sortBy: filterDefault.sortBy,
     }));
+    this.search.set('');
 
     this.applyFilter();
   }
@@ -69,14 +71,25 @@ export class FilterList {
     this.filter.update((el) => ({ ...el, sortBy: chosen.value }));
     this.applyFilter();
   }
+
   private applyFilter() {
     switch (this.filter().activity) {
       case 'tv':
-        this.tvShowService.getWithFilter(this.filter());
+        this.search() === ''
+          ? this.tvShowService.getWithFilter(this.filter())
+          : this.tvShowService.getBySearch(this.search());
         break;
       case 'movie':
-        this.movieService.getWithFilter(this.filter());
+        this.search() === ''
+          ? this.movieService.getWithFilter(this.filter())
+          : this.movieService.getBySearch(this.search());
+
         break;
     }
+  }
+
+  onSubmit(value: string): void {
+    this.search.set(value);
+    this.applyFilter();
   }
 }
