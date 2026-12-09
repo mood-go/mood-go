@@ -11,6 +11,6 @@ import { RouterLink } from '@angular/router';
 export class SelectLink {
   nameLink = input.required<string>();
   methodLink = input.required<() => void>();
-  routerLink = input.required<string>();
+  nameRouterLink = input.required<string>();
 
 }

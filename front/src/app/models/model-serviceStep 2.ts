@@ -1,1 +1,0 @@
- export type activityInternal = 'book' | 'tv' | 'movie' | '';

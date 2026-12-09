@@ -40,4 +40,16 @@
       </button>
     }
   }
+
+  @if(step() === '2 sur 4'){
+      <a class="nav-button nav-button-primary" [routerLink]="routerLinkCategories">
+        {{linkNext()}}<span class="icon icon-next" aria-hidden="true"></span>
+      </a>
+  }
+
+    @if(step() === '4 sur 4'){
+      <a class="nav-button nav-button-primary" [routerLink]="routerLinkSuggestion">
+        {{linkNext()}}<span class="icon icon-next" aria-hidden="true"></span>
+      </a>
+  }
 </nav>

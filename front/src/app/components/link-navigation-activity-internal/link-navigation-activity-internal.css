@@ -32,11 +32,16 @@
   font-size: var(--fs-button);
   font-weight: 700;
   text-decoration: none;
-  transition: border-color 0.2s;
+  transition:
+    border-color 0.2s,
+    color 0.2s;
 }
 
-.nav-button:hover {
-  border-color: var(--link);
+/* Survol et focus clavier : le texte passe en blanc (maquette), l'icône suit */
+.nav-button:hover,
+.nav-button:focus-visible {
+  border-color: var(--text);
+  color: var(--text);
 }
 
 /* Lien sans href (Retour à l'étape 1) : affiché comme inactif */
@@ -47,6 +52,7 @@
 
 .nav-button:not([href]):hover {
   border-color: var(--border);
+  color: var(--link);
 }
 
 /* Bouton principal (Suivant) */
@@ -58,9 +64,12 @@
   font-weight: 800;
 }
 
-.nav-button-primary:hover {
+/* Le texte reste sombre sur le fond clair (contraste) */
+.nav-button-primary:hover,
+.nav-button-primary:focus-visible {
   border-color: var(--link);
   background: var(--link);
+  color: var(--on-primary);
 }
 
 /* Suivant désactivé (aucune catégorie choisie) */
@@ -72,6 +81,7 @@ button.nav-button {
 .nav-button:disabled:hover {
   border-color: var(--primary);
   background: var(--primary);
+  color: var(--on-primary);
   opacity: 0.5;
   cursor: not-allowed;
 }

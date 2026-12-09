@@ -17,10 +17,10 @@
 
   <div class="choices">
     @for(activity of activityInternal; track $index){
-      <app-select-link [nameLink]="activity.nameActivityInternal" [methodLink]="activity.method" [routerLink]="activity.routerLink"></app-select-link>
+      <app-select-link [nameLink]="activity.nameActivityInternal" [methodLink]="activity.method" [nameRouterLink]="activity.routerLink"></app-select-link>
     } @empty {
-      <p class="empty">Désolé</p>
-    }
+  <p class="empty">Pas encore de sélection disponible pour ce choix. Reviens en arrière pour essayer une autre activité.</p>
+}
   </div>
 
   <app-link-navigation-activity-internal></app-link-navigation-activity-internal>

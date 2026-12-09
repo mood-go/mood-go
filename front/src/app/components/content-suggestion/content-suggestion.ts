@@ -13,13 +13,13 @@ import { getImageUrl } from '../../utils/tmdb-image';
 })
 export class ContentSuggestion {
 
-  serviceStep = inject(ServiceStep);
-  choiceCategory = this.serviceStep.choiceCategory;
-  choiceActivityInternale = this.serviceStep.choiceActivityInternal;
-  suggestion = this.serviceStep.suggestion;
-  loading = this.serviceStep.loading;
-  messageError = this.serviceStep.messageError;
-  routerLinkOtherSuggestion = '/suggestedMovieOrTVShow'
+  private serviceStep = inject(ServiceStep);
+  private choiceCategory = this.serviceStep.choiceCategory;
+  private choiceActivityInternale = this.serviceStep.choiceActivityInternal;
+  protected suggestion = this.serviceStep.suggestion;
+  protected loading = this.serviceStep.loading;
+  protected messageError = this.serviceStep.messageError;
+  protected routerLinkOtherSuggestion = '/suggestedMovieOrTVShow'
 
 
   // Affiche verticale : on ne passe que poster_path,

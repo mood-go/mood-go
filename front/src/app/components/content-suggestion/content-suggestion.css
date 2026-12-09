@@ -54,8 +54,16 @@
   display: flex;
   gap: 6px;
   color: var(--text-accent);
-  font-size: 1.5rem;
-  line-height: 1;
+}
+
+/* Contour de l'étoile : suit la couleur du texte */
+.star path {
+  stroke: currentColor;
+}
+
+/* Étoile pleine : remplie avec la même couleur */
+.star.is-filled path {
+  fill: currentColor;
 }
 
 .year {

@@ -12,9 +12,9 @@ import { LinkNavigationActivityInternal } from '../link-navigation-activity-inte
 })
 export class ActivityInternal {
 
-  serviceStep = inject(ServiceStep);
-  step = this.serviceStep.step;
-  choiceActivityInternal = this.serviceStep.choiceActivityInternal;
+  private serviceStep = inject(ServiceStep);
+  protected step = this.serviceStep.step;
+  private choiceActivityInternal = this.serviceStep.choiceActivityInternal;
 
 
   constructor() {

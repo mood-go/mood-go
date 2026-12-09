@@ -11,13 +11,13 @@
   </div>
 
   <header class="step-header">
-    <h1 id="step-title" class="step-title">Plutôt quel genre de sélection ?</h1>
+    <h1 id="step-title" class="step-title">Plutôt tendance ou plutôt pépite ?</h1>
     <p class="step-subtitle">Un seul choix possible</p>
   </header>
 
   <div class="choices">
     @for(type of types(); track $index){
-      <app-select-link [nameLink]="type.nameType" [methodLink]="type.methodType" [routerLink]="type.routerLink"></app-select-link>
+      <app-select-link [nameLink]="type.nameType" [methodLink]="methodFor(type.valueChoiceType)" [nameRouterLink]="type.routerLink"></app-select-link>
     }
   </div>
 

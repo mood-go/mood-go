@@ -9,7 +9,7 @@ import { ServiceStep } from '../../services/service-step';
   templateUrl: './link-navigation-activity-internal.html',
 })
 export class LinkNavigationActivityInternal {
-  serviceStep = inject(ServiceStep);
+ private serviceStep = inject(ServiceStep);
   step = this.serviceStep.step;
   choiceCategory = this.serviceStep.choiceCategory;
   linkBack = signal<string>('Retour');
@@ -20,4 +20,5 @@ export class LinkNavigationActivityInternal {
   routerLinkOriginCountries = "/originCountries"
   routerLinkActivityInternal = "/activityInternal"
   routerLinkActivity = "/activity"
+  routerLinkSuggestion = "/suggestedMovieOrTVShow"
 }

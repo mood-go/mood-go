@@ -53,9 +53,9 @@ export function isWatchProvider(value: unknown): value is WatchProviders {
 }
 
 
-export type type = {
+export type Type = {
   nameType : string ;
-  methodType: () =>void;
+   valueChoiceType: string
   routerLink: string ;
 }
 
@@ -69,7 +69,7 @@ export type ActivityInt = {
 export type Category = {
    nameCategory : string;
    idCategory: number;
-   methodCategory: ()=>void;
+  
 }
 
 export type Country = {

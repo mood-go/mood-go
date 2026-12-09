@@ -11,21 +11,23 @@
   </div>
 
   <header class="step-header">
-    <h1 id="step-title" class="step-title">En mode Cocooning !</h1>
+    <h1 id="step-title" class="step-title">Dis-nous ce qui te fait vibrer</h1>
     <!-- aria-live : le lecteur d'écran annonce le compteur et le message de limite -->
     <p class="step-subtitle" aria-live="polite">
-      {{messageNumberCategory()}} · {{choiceCategory().length}} sélectionné(s)
+      {{messageNumberCategory()}}
     </p>
   </header>
 
   <div class="choices">
     @for(category of categories(); track $index){
+     @if(category.id !== 37 && category.id !== 35  && category.id !== 80 && category.id !== 18 && category.id !== 14 && category.id !== 27 && category.id !== 10402 && category.id !== 9648 && category.id !== 878 && category.id !== 53){ 
       <app-select-button
-        [name]="category.nameCategory"
-        [method]="category.methodCategory"
-        [selected]="choiceCategory().includes(category.idCategory)"
+        [name]="category.name"
+        [method]="methodFor(category.id)"
+        [selected]="choiceCategory().includes(category.id)"
       ></app-select-button>
     }
+  }
   </div>
 
   <app-link-navigation-activity-internal></app-link-navigation-activity-internal>

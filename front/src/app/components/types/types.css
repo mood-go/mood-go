@@ -78,6 +78,14 @@
   text-align: center;
 }
 
+/* Grand écran (3 colonnes) : la carte seule sur sa ligne
+   (4e, 7e…) est placée dans la colonne du milieu */
+@media (min-width: 901px) {
+  .choices > :last-child:nth-child(3n + 1) {
+    grid-column: 2;
+  }
+}
+
 /* Tablette : 2 colonnes */
 @media (max-width: 900px) {
   .choices {

@@ -7,8 +7,7 @@ describe('ServiceStep', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({});
     service = TestBed.inject(ServiceStep);
-  });
-
+  })
   it('should be created', () => {
     expect(service).toBeTruthy();
   });
