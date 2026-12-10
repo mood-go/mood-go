@@ -4,7 +4,7 @@ import { firstValueFrom, map, Observable } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../environments/environment';
 import { Filter, filterDefault } from '../models/filter.model';
-import { isTvShowDetails, isTvShowResponse, TvShow, TvShowResponse } from '../models/tvShow.model';
+import { TvShow, TvShowDetailsSchema, TvShowResponseSchema } from '../models/tvShow.model';
 import { MediaDetails } from '../models/media.model';
 import { toTvShowCards, toTvShowMediaDetails } from '../mappers/tvShow.mapper';
 import { GenreService } from './genre.service';
@@ -23,11 +23,15 @@ export class TvShowService {
     try {
       const headers = { Authorization: `Bearer ${environment.tmdbApiTokenAccess}` };
       const response = await firstValueFrom(
-        this.http.get<TvShowResponse>(`${environment.tmdbApiUrl}/trending/tv/day?language=fr-FR`, {
+        this.http.get<unknown>(`${environment.tmdbApiUrl}/trending/tv/day?language=fr-FR`, {
           headers,
         }),
       );
-      this.trending.set(response.results);
+      const result = TvShowResponseSchema.safeParse(response);
+      if (!result.success) {
+        throw new Error('Réponse invalide pour les séries populaires');
+      }
+      this.trending.set(result.data.results);
       this.trendingStatus.set('success');
     } catch (e) {
       console.error(e);
@@ -56,11 +60,12 @@ export class TvShowService {
         }),
       );
 
-      if (!isTvShowResponse(response)) {
+      const result = TvShowResponseSchema.safeParse(response);
+      if (!result.success) {
         throw new Error('Réponse invalide pour la liste des séries');
       }
       const genres = this.genreService.genres();
-      this.filtered.set(response.results.map((tvShow) => toTvShowCards(tvShow, genres)));
+      this.filtered.set(result.data.results.map((tvShow) => toTvShowCards(tvShow, genres)));
 
       this.filteringStatus.set('success');
     } catch (e) {
@@ -80,10 +85,11 @@ export class TvShowService {
       )
       .pipe(
         map((response) => {
-          if (!isTvShowDetails(response)) {
+          const result = TvShowDetailsSchema.safeParse(response);
+          if (!result.success) {
             throw new Error(`Réponse invalide pour la série ${id}`);
           }
-          return toTvShowMediaDetails(response);
+          return toTvShowMediaDetails(result.data);
         }),
       );
   }
