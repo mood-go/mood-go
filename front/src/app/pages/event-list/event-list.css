@@ -30,7 +30,7 @@
   border: 1px solid var(--border);
   border-radius: 999px;
   background: var(--card);
-  color: var(--surface);
+  color: var(--text-secondary);
   font: inherit;
 }
 
@@ -59,7 +59,7 @@
   border: 2px solid var(--border);
   border-radius: 999px;
   background: transparent;
-  color: var(--text);
+  color: var(--text-secondary);
   font: inherit;
   font-size: 1rem;
   cursor: pointer;
@@ -78,13 +78,13 @@
 
 .chip--reset {
   border-style: dashed;
-  color: var(--text-muted);
+  color: var(--text);
 }
 
 .results-count {
   margin: 12px 0 0;
   font-size: 0.875rem;
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 
 /* ===== Grille de cartes ===== */
@@ -142,5 +142,5 @@
 .page-info {
   min-width: 56px;
   text-align: center;
-  color: var(--text-muted);
+  color: var(--text);
 }
