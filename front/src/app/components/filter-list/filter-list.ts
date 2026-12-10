@@ -95,7 +95,7 @@ export class FilterList {
     }
   }
   loading = computed(() => {
-    if (this.genreService.genreStatus() === 'loading' && this.genreService.genres().length === 0) {
+    if (this.genreService.genreStatus() === 'loading') {
       return true;
     }
     return false;
