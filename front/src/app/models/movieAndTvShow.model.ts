@@ -1,53 +1,44 @@
-export type Genre = {
-  id: number;
-  name: string;
-};
+import * as z from 'zod';
 
-export type Company = {
-  id: number;
-  logo_path: string | null;
-  name: string;
-  origin_country: string;
-};
+export const GenreSchema = z.object({
+  id: z.number(),
+  name: z.string(),
+});
+export type Genre = z.infer<typeof GenreSchema>;
 
-export type ProductionCountry = {
-  iso_3166_1: string;
-  name: string;
-};
+export const CompanySchema = z.object({
+  id: z.number(),
+  logo_path: z.string().nullable(),
+  name: z.string(),
+  origin_country: z.string(),
+});
+export type Company = z.infer<typeof CompanySchema>;
 
-export type SpokenLanguage = {
-  english_name: string;
-  iso_639_1: string;
-  name: string;
-};
+export const ProductionCountrySchema = z.object({
+  iso_3166_1: z.string(),
+  name: z.string(),
+});
+export type ProductionCountry = z.infer<typeof ProductionCountrySchema>;
 
-export type CastMember = {
-  name: string;
-};
+export const SpokenLanguageSchema = z.object({
+  english_name: z.string(),
+  iso_639_1: z.string(),
+  name: z.string(),
+});
+export type SpokenLanguage = z.infer<typeof SpokenLanguageSchema>;
 
-export type WatchProviders = {
-  results: {
-    FR?: {
-      link: string;
-    };
-  };
-};
+export const CastMemberSchema = z.object({
+  name: z.string(),
+});
+export type CastMember = z.infer<typeof CastMemberSchema>;
 
-export function isCastMember(value: unknown): value is CastMember {
-  return (
-    typeof value === 'object' &&
-    value !== null &&
-    'name' in value &&
-    typeof value.name === 'string'
-  );
-}
-
-export function isWatchProvider(value: unknown): value is WatchProviders {
-  return (
-    typeof value === 'object' &&
-    value !== null &&
-    'results' in value &&
-    typeof value.results === 'object' &&
-    value.results !== null
-  );
-}
+export const WatchProvidersSchema = z.object({
+  results: z.object({
+    FR: z
+      .object({
+        link: z.string(),
+      })
+      .optional(),
+  }),
+});
+export type WatchProviders = z.infer<typeof WatchProvidersSchema>;
