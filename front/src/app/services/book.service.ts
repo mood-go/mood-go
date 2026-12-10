@@ -11,7 +11,7 @@ export class BookService {
   readonly books = signal<Book[]>([]);
   readonly bookStatus = signal<Status>('loading');
 
-  async getAllBook(): Promise<void> {
+  async getFicitionalBook(): Promise<void> {
     this.bookStatus.set('loading');
     try {
       const headers = { 'X-Goog-Api-Key': environment.googleBooksApiKey };
