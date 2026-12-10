@@ -1,3 +1,9 @@
+<button (click)="open()">open</button>
+@if (isOpen()) {
+  (<app-modal [isOpen]="isOpen">
+    <h1>Hello</h1> </app-modal
+  >)
+}
 <main class="main home">
   <section class="hero" aria-labelledby="hero-title">
     <!-- Logo en SVG inline : ses couleurs viennent des classes de home.css (tokens du thème) -->

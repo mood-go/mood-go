@@ -1,0 +1,33 @@
+/* ---------- Fond assombri ----------
+   Couvre tout l'écran, au-dessus de la page, et centre la modale */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+/* ---------- Boîte de la modale ---------- */
+.modal {
+  width: min(100%, 34rem);
+  max-height: calc(100vh - 2rem); /* Ne dépasse jamais de l'écran */
+  overflow-y: auto; /* Contenu trop long : on défile dans la modale */
+  padding: 1.75rem;
+  border: 1px solid var(--border);
+  border-radius: 1.5rem;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 1.5rem 3rem var(--shadow-menu);
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 600px) {
+  .modal {
+    padding: 1.25rem;
+    border-radius: 1rem;
+  }
+}
