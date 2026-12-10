@@ -6,9 +6,9 @@
   color: inherit;
   border: 1px solid var(--border);
   border-radius: 22px;
-  background: var(--card);
+  background: var(--surface);
   transition: transform 0.2s, border-color 0.2s;
-  background: #16203F;   /* fond du côté texte */
+  background: var(--surface);   /* fond du côté texte */
 }
 
 .event-card:hover {
@@ -23,7 +23,7 @@
   /* fond = la couleur de la carte, très atténuée, mélangée au fond de la carte */
   background: color-mix(in srgb, var(--tone, #8FA2FF) 18%, var(--card));
   color: var(--tone, #8FA2FF);
-  background: #1F2D5C;   /* carré derrière le pictogramme */
+  background: var(--surface);   /* carré derrière le pictogramme */
   color: #8FA2FF;        /* couleur de la punaise */
 }
 
@@ -58,7 +58,7 @@
   font-size: clamp(1.1rem, 2.5vw, 1.375rem);
   font-weight: 700;
   line-height: 1.25;
-  color: var(--text);
+  color: var(--text-secondary);
   overflow-wrap: anywhere;
 }
 
