@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { NotFound } from './pages/not-found/not-found';
 import { Home } from './pages/home/home';
+import { EventList } from './pages/event-list/event-list';
 import { GeneralTermsOfUse } from './pages/general-terms-of-use/general-terms-of-use';
 import { LegalNotice } from './pages/legal-notice/legal-notice';
 import { Confidentiality } from './pages/confidentiality/confidentiality';
@@ -14,7 +15,9 @@ import { Favorites } from './pages/favorites/favorites';
 
 export const routes: Routes = [
   { path: '', component: Home },
+  { path: 'events', component: EventList },
   { path: 'activites-interieur', component: InternActivity },
+  {path: 'activites-exterieures', component: EventList},
   {
     path: 'evenement/details/:type/:id',
     component: PageDetails,
@@ -32,4 +35,5 @@ export const routes: Routes = [
   { path: 'accessibilite', component: Accessibility },
   { path: 'page-introuvable', component: NotFound },
   { path: '**', component: NotFound },
+  
 ];
