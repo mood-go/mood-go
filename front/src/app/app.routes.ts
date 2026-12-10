@@ -19,6 +19,7 @@ export const routes: Routes = [
   { path: 'events', component: EventList },
   { path: 'activites-interieur', component: InternActivity },
   {path: 'activites-exterieures', component: EventList},
+  { path: 'activites-exterieures/:id', component: OutdoorDetails },
   {
     path: 'evenement/details/:type/:id',
     component: PageDetails,
@@ -29,8 +30,6 @@ export const routes: Routes = [
   { path: 'favoris', component: Favorites },
   { path: 'evenement/introuvable', component: EventNotFound },
   { path: 'film-series', component: InternActivity },
-  // TODO : à modifier avec le bon path '.../:type/:id'
-  { path: 'exterieur/details/todo-modifs', component: OutdoorDetails },
   { path: 'mentions-legales', component: LegalNotice },
   { path: 'connexion', component: Login },
   { path: 'cgu', component: GeneralTermsOfUse },

@@ -1,5 +1,6 @@
 import { Component, computed, input } from '@angular/core';
 import { DatePipe} from '@angular/common';
+import { RouterLink } from '@angular/router';
 import { Event } from '../models/event.model';
 
 const TYPE_LABELS: Record<string, string> = {
@@ -14,7 +15,7 @@ const TYPE_LABELS: Record<string, string> = {
 const first = <T,>(v: T | T[] | undefined | null): T | undefined => (Array.isArray(v) ? v[0] : (v ?? undefined));
 
 @Component({
-  imports: [DatePipe],
+  imports: [DatePipe, RouterLink],
   selector: 'app-event-card',
   styleUrl: './event-card.css',
   templateUrl: './event-card.html',

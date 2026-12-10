@@ -9,7 +9,9 @@
 
   <div class="event-card__body">
     <span class="badge">{{ typeLabel() }}</span>
-    <h2 class="event-card__title">{{ events()?.label?.['@fr'] }}</h2>
+    <h2 class="event-card__title">
+      <a [routerLink]="['/activites-exterieures', events()?.uuid]">{{ events()?.label?.['@fr'] }}</a>
+    </h2>
 
     <p class="event-card__meta">
       @if (period(); as p) {

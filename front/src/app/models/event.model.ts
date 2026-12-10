@@ -1,15 +1,15 @@
 export type Event = {
-    isLocatedAt: {
-        geo: {
+    isLocatedAt?: {
+        geo?: {
             latitude: number,
             longitude: number,
         }
-        adress: {
-            streetAddress: string[],
-            postalCode: string,
-            addressLocality: string,
-        }
-    },
+        address?: {
+            streetAddress?: string[],
+            postalCode?: string,
+            addressLocality?: string,
+        }[]
+    }[],
     hasDescription: {
         description: {
             '@fr': string,
@@ -28,20 +28,21 @@ export type Event = {
         homepage: string[],
 }],
     uuid: string,
-    hasMainRepresentation: [
-        hasAnnotation: [
-            credit: string[],
-            rightsEndDate: string,
-        ],
-        hasRelatedRessource: [
-            locator: string[],
-        ],
-    ],
+    // Image principale : absente sur certains événements
+    hasMainRepresentation?: {
+        hasAnnotation?: {
+            credits?: string[],
+            rightsEndDate?: string,
+        }[],
+        hasRelatedResource?: {
+            locator?: string[],
+        }[],
+    }[],
     takesPlaceAt: {
-        endTime: string,
-        startDate: string,
-        endDate: string,
-        startTime: string,
+        endTime?: string,   // 'HH:mm'
+        startDate: string,  // 'YYYY-MM-DD'
+        endDate?: string,   // 'YYYY-MM-DD'
+        startTime?: string, // 'HH:mm'
     }[],
     offers: [{
         pricesSpecification: [{
@@ -62,3 +63,12 @@ export type EventResponse = {
     page_size: number,
     total_pages: number,
 },}
+
+// Vérifie le minimum indispensable pour afficher un événement : un uuid et un titre.
+// Les autres champs peuvent manquer : on les lit avec "?." à l'affichage.
+export function isEvent(value: unknown): value is Event {
+    if (typeof value !== 'object' || value === null) return false;
+    if (!('uuid' in value) || typeof value.uuid !== 'string') return false;
+    if (!('label' in value) || typeof value.label !== 'object' || value.label === null) return false;
+    return '@fr' in value.label && typeof value.label['@fr'] === 'string';
+}

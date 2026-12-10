@@ -2,7 +2,7 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
-import { EventResponse } from '../models/event.model';
+import { Event, EventResponse, isEvent } from '../models/event.model';
 import { environment } from '../../environments/environment';
 
 export interface EventFilters {
@@ -43,5 +43,31 @@ export class EventService {
         params,
       }),
     );
+  }
+
+  // Renvoie l'événement correspondant à l'uuid, ou null s'il n'existe pas
+  async getById(uuid: string): Promise<Event | null> {
+    const params = new HttpParams()
+      .set('filters', `uuid=${uuid}`)
+      .set('fields', 'uuid,type,label,hasDescription,takesPlaceAt,isLocatedAt,hasMainRepresentation')
+      .set('lang', 'fr');
+
+    const res = await firstValueFrom(
+      this.http.get<unknown>(environment.dataTourismUrl, {
+        headers: { 'X-API-Key': environment.dataTourismToken },
+        params,
+      }),
+    );
+
+    // TODO: remplacer cette vérification par un schéma Zod
+    // On vérifie que la réponse contient bien un tableau "objects"
+    if (typeof res !== 'object' || res === null || !('objects' in res) || !Array.isArray(res.objects)) {
+      throw new Error("Réponse de l'API inattendue");
+    }
+
+    const event: unknown = res.objects[0];
+    if (event === undefined) return null; // aucun événement avec cet uuid
+    if (!isEvent(event)) throw new Error("Réponse de l'API inattendue");
+    return event;
   }
 }
