@@ -15,7 +15,7 @@
   />
 </div>
 
-<div class="chips" role="group" aria-label="Filtrer par type d'événement">
+<div class="chips" role="group" aria-label="Filtrer par type d'événement"> //tri des offres par type d'événement
   <button type="button" class="chip" [class.chip--active]="!store.type()"
           [attr.aria-pressed]="!store.type()" (click)="store.setType('')">
     @if (!store.type()) { <ng-container *ngTemplateOutlet="check" /> }
@@ -46,7 +46,7 @@
 
 <p aria-live="polite" class="results-count">{{ store.total() }} résultat(s)</p>
 
-@if (store.status() === 'loading') {
+@if (store.status() === 'loading') {    // on affiche un message de chargement si le store est en cours de chargement
   <p>Chargement…</p>
 } @else if (store.status() === 'error') {
   <p>Erreur lors du chargement des événements.</p>
@@ -59,7 +59,7 @@
     }
   </section>
 }
-
+//pagination
 <nav class="pagination" aria-label="Pages du catalogue">
   <button type="button" class="page-btn" aria-label="Première page"
           [disabled]="store.page() === 0" (click)="store.goTo(0)">

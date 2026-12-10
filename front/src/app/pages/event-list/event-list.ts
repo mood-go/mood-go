@@ -5,13 +5,13 @@ import { EventStoreService } from '../../services/event-store.service';
 import { NgTemplateOutlet } from '@angular/common';
 
 @Component({
-  imports: [EventCard, NgTemplateOutlet],
+  imports: [EventCard, NgTemplateOutlet], //NgTemplateOutlet un <ng-template> est un morceau de HTML mis de côté, qui ne s'affiche pas tout seul. NgTemplateOutlet est la directive qui dit : « prends ce morceau et affiche-le à cet endroit ».
   selector: 'app-event-list',
   styleUrl: './event-list.css',
   templateUrl: './event-list.html',
 })
 export class EventList {
-  readonly store = inject(EventStoreService);
+  readonly store = inject(EventStoreService);   // on récupère le store pour pouvoir l'utiliser dans le template
 
   // value = ce qu'on envoie à l'API, label = ce qu'on affiche
   readonly types = [
@@ -22,7 +22,7 @@ export class EventList {
     { value: 'Festival', label: 'Festivals' },
   ];
 
-  constructor() {
+  constructor() {       // on force le store à se réinitialiser à chaque fois qu'on arrive sur la page
     this.store.goTo(0);
   }
 

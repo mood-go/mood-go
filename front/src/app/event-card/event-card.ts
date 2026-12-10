@@ -2,7 +2,7 @@ import { Component, computed, input } from '@angular/core';
 import { DatePipe} from '@angular/common';
 import { Event } from '../models/event.model';
 
-const TYPE_LABELS: Record<string, string> = {
+const TYPE_LABELS: Record<string, string> = { // Dictionnaire de correspondance entre les types d'événements et leurs étiquettes en français
   Exhibition: 'Exposition',
   ShowEvent: 'Spectacle',
   Conference: 'Conférence',
@@ -11,7 +11,7 @@ const TYPE_LABELS: Record<string, string> = {
   TheaterEvent: 'Théâtre',
 };
 
-const first = <T,>(v: T | T[] | undefined | null): T | undefined => (Array.isArray(v) ? v[0] : (v ?? undefined));
+const first = <T,>(v: T | T[] | undefined | null): T | undefined => (Array.isArray(v) ? v[0] : (v ?? undefined)); // Renvoie le premier élément d'un tableau, ou la valeur elle-même si ce n'est pas un tableau, ou undefined si c'est null ou undefined
 
 @Component({
   imports: [DatePipe],
@@ -34,7 +34,8 @@ export class EventCard {
     return periods.find((p) => (p.endDate ?? p.startDate) >= today) ?? periods[0];
   });
 
-  readonly extraDates = computed(() => Math.max((this.events()?.takesPlaceAt?.length ?? 0) - 1, 0));
+  readonly extraDates = computed(() => Math.max((this.events()?.takesPlaceAt?.length ?? 0) - 1, 0)); 
+  // Nombre de périodes supplémentaires (au-delà de la première) pour l'événement
 
   readonly city = computed(() => {
     const address = first(first(this.events()?.isLocatedAt)?.geo);

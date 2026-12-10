@@ -1,4 +1,4 @@
-// event.service.ts
+// angular service qui récupère les événements depuis l'API et les stocke dans des signaux pour que le template puisse les afficher
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
@@ -16,7 +16,7 @@ export interface EventFilters {
 export class EventService {
   private readonly http = inject(HttpClient);
 
-  getPage(page: number, pageSize: number, f: EventFilters): Promise<EventResponse> {
+  getPage(page: number, pageSize: number, f: EventFilters): Promise<EventResponse> {// construit les paramètres de requête
     let params = new HttpParams()
       .set('geo_distance', '47.3941,0.6848,20km')
       .set('fields', 'hasTheme,type,label,takesPlaceAt')

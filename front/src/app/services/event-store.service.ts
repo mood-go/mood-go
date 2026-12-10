@@ -1,4 +1,4 @@
-// event-store.service.ts
+// recupère les événements depuis l'API et les stocke dans des signaux pour que le template puisse les afficher
 import { computed, inject, Service, signal } from '@angular/core';
 import { EventFilters, EventService } from './event.service';
 import { Event } from '../models/event.model';
