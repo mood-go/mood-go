@@ -25,16 +25,6 @@ export class InternList {
     }
   });
 
-  visibleFilteredSearch = computed(() => {
-    switch (this.filter().activity) {
-      case 'tv':
-        return this.tvShowService.filtered();
-      case 'movie':
-        return this.movieService.filtered();
-      case 'book':
-        return [];
-    }
-  });
   loading = computed(() => {
     switch (this.filter().activity) {
       case 'tv':
