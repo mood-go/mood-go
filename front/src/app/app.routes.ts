@@ -20,6 +20,7 @@ import { OriginCountries } from './components/origin-countries/origin-countries'
 
 
 import { Favorites } from './pages/favorites/favorites';
+import { Profile } from './pages/profile/profile';
 
 export const routes: Routes = [
   { path: '', component: Home },
@@ -34,6 +35,7 @@ export const routes: Routes = [
     },
   },
   { path: 'favoris', component: Favorites },
+  { path: 'profil', component: Profile },
   { path: 'evenement/introuvable', component: EventNotFound },
  
 

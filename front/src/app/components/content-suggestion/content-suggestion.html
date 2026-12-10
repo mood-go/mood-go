@@ -44,12 +44,12 @@
       }
 
       <div class="actions">
-        <a class="button button-primary" [routerLink]="['/evenement/details', choiceActivityInternaletranslate(), result.id]">
-          Voir le détail<span class="icon icon-next" aria-hidden="true"></span>
-        </a>
-        <button class="button button-secondary" type="button" (click)="otherSuggestionActivityInternal()">
-          <span class="icon icon-restart" aria-hidden="true"></span>Autre idée
-        </button>
+        <app-button  text = "Voir le détail"  type="primary" iconPosition="left"[routerLink]="['/evenement/details', choiceActivityInternaletranslate(), result.id]">
+         <span icon class="icon icon-next" aria-hidden="true"></span>
+        </app-button>
+        <app-button text="Autre idéé" type="ghost" iconPosition="left" (click)="otherSuggestionActivityInternal()">
+          <span  icon class="icon icon-restart" aria-hidden="true"></span>
+        </app-button>
       </div>
     </div>
   </article>

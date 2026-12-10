@@ -5,8 +5,9 @@ import { TvShow, TvShowResponse } from '../../models/tvShow.model';
 import { RouterLink } from '@angular/router';
 import { DecimalPipe } from '@angular/common';
 import { getImageUrl } from '../../utils/tmdb-image';
+import { Button } from '../button/button';
 @Component({
-  imports: [RouterLink, DecimalPipe],
+  imports: [RouterLink, DecimalPipe, Button],
   selector: 'app-content-suggestion',
   styleUrl: './content-suggestion.css',
   templateUrl: './content-suggestion.html',
