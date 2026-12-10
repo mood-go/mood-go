@@ -8,6 +8,7 @@ import { TvShow, TvShowDetailsSchema, TvShowResponseSchema } from '../models/tvS
 import { MediaDetails } from '../models/media.model';
 import { toTvShowCards, toTvShowMediaDetails } from '../mappers/tvShow.mapper';
 import { GenreService } from './genre.service';
+import { MAX_TMDB_PAGES } from '../utils/pagination.utils';
 
 @Service()
 export class TvShowService {
@@ -17,6 +18,7 @@ export class TvShowService {
   readonly filtered = signal<MediaDetails[]>([]);
   private readonly genreService = inject(GenreService);
   readonly filteringStatus = signal<Status>('loading');
+  readonly totalPages = signal<number>(1);
 
   async getAllByTrending(): Promise<void> {
     this.trendingStatus.set('loading');
@@ -40,7 +42,7 @@ export class TvShowService {
   }
 
   async getWithFilter(filter: Filter = filterDefault): Promise<void> {
-    await this.genreService.getGenres('tv');
+    await this.genreService.getAllGenres('tv');
     this.filteringStatus.set('loading');
     try {
       const headers = { Authorization: `Bearer ${environment.tmdbApiTokenAccess}` };
@@ -66,6 +68,7 @@ export class TvShowService {
       }
       const genres = this.genreService.genres();
       this.filtered.set(result.data.results.map((tvShow) => toTvShowCards(tvShow, genres)));
+      this.totalPages.set(Math.min(result.data.total_pages, MAX_TMDB_PAGES));
 
       this.filteringStatus.set('success');
     } catch (e) {
@@ -92,5 +95,30 @@ export class TvShowService {
           return toTvShowMediaDetails(result.data);
         }),
       );
+  }
+
+  async getBySearch(search: string, page: number): Promise<void> {
+    this.filteringStatus.set('loading');
+    await this.genreService.getAllGenres('tv');
+
+    try {
+      const headers = { Authorization: `Bearer ${environment.tmdbApiTokenAccess}` };
+      const params = { query: search, page: page, language: 'fr-FR' };
+      const response = await firstValueFrom(
+        this.http.get<unknown>(`${environment.tmdbApiUrl}/search/tv`, { params, headers }),
+      );
+      const result = TvShowResponseSchema.safeParse(response);
+      if (!result.success) {
+        throw new Error('Réponse invalide pour la liste des séries');
+      }
+
+      const genres = this.genreService.genres();
+      this.filtered.set(result.data.results.map((tvShow) => toTvShowCards(tvShow, genres)));
+      this.totalPages.set(Math.min(result.data.total_pages, MAX_TMDB_PAGES));
+      this.filteringStatus.set('success');
+    } catch (e) {
+      console.error(e);
+      this.filteringStatus.set('error');
+    }
   }
 }

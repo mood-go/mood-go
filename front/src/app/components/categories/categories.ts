@@ -66,10 +66,10 @@ protected categories = computed(() =>
   loadCategories(): void {
 
     if (this.choiceActivityInternal() === "movie") {
-      this.serviceGenre.getGenres("movie")
+      this.serviceGenre.getAllGenres("movie")
     }
     else if (this.choiceActivityInternal() === "tv") {
-      this.serviceGenre.getGenres("tv")
+      this.serviceGenre.getAllGenres("tv")
     }
   }
 

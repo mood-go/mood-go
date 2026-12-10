@@ -1,0 +1,103 @@
+<nav class="pagination" aria-label="Pagination des éléments">
+  <button
+    type="button"
+    class="pagination-button"
+    aria-label="Première page"
+    [disabled]="currentPage() === 1"
+    (click)="currentPage.set(1)"
+  >
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 16 16"
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path
+        d="M8 4 4 8l4 4M12 4 8 8l4 4"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+  </button>
+  <button
+    type="button"
+    class="pagination-button"
+    aria-label="Page précédente"
+    [disabled]="currentPage() === 1"
+    (click)="currentPage.set(currentPage() - 1)"
+  >
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 16 16"
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path
+        d="M10 4 6 8l4 4"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+  </button>
+
+  <p class="pagination-status" aria-live="polite">
+    <span>Page {{ currentPage() }} / {{ pageCount() }}</span>
+  </p>
+
+  <button
+    type="button"
+    class="pagination-button"
+    aria-label="Page suivante"
+    [disabled]="currentPage() === pageCount()"
+    (click)="currentPage.set(currentPage() + 1)"
+  >
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 16 16"
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path
+        d="m6 4 4 4-4 4"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+  </button>
+  <button
+    type="button"
+    class="pagination-button"
+    aria-label="Dernière page"
+    [disabled]="currentPage() === pageCount()"
+    (click)="currentPage.set(pageCount())"
+  >
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 16 16"
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path
+        d="m4 4 4 4-4 4M8 4l4 4-4 4"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+  </button>
+</nav>

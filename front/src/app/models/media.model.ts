@@ -1,4 +1,5 @@
 import * as z from 'zod';
+import { ImageKindSchema } from '../utils/tmdb-image';
 
 export const MediaDetailsSchema = z.object({
   id: z.string(),
@@ -22,6 +23,8 @@ export const MediaDetailsSchema = z.object({
   casting: z.array(z.string()).nullable(),
   rating: z.number().nullable(), // note sur 10
   imageUrl: z.string().nullable(),
+  imageKind: ImageKindSchema,
+
   genres: z.array(z.string()),
 });
 export type MediaDetails = z.infer<typeof MediaDetailsSchema>;

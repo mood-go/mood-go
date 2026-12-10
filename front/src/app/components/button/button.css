@@ -60,6 +60,21 @@
   }
 }
 
+/* ---------- Focus clavier ----------
+   Même rendu que le survol, mais hors du @media (hover: hover) :
+   le clavier existe aussi sur les appareils sans souris */
+.btn--primary:focus-visible {
+  background: var(--surface);
+  border-color: var(--text);
+  color: var(--text);
+}
+
+.btn--ghost:focus-visible {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+}
+
 /* ---------- Mode contraste élevé Windows ----------
    Les fonds disparaissent : on garde un contour visible pour toutes les variantes */
 @media (forced-colors: active) {

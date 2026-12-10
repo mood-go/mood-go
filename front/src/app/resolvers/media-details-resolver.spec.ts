@@ -1,9 +1,10 @@
 import { TestBed } from '@angular/core/testing';
 import { ResolveFn } from '@angular/router';
 import { mediaDetailsResolver } from './media-details-resolver';
+import { MediaDetails } from '../models/media.model';
 
 describe('mediaDetailsResolver', () => {
-  const executeResolver: ResolveFn<boolean> = (...resolverParameters) =>
+  const executeResolver: ResolveFn<MediaDetails> = (...resolverParameters) =>
     TestBed.runInInjectionContext(() => mediaDetailsResolver(...resolverParameters));
 
   beforeEach(() => {

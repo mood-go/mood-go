@@ -1,4 +1,11 @@
 <section>
   <app-filter-list [(filter)]="filter" />
   <app-intern-list [filter]="filter()" />
+  @if (pageCount() > 1) {
+    <app-pagination
+      [currentPage]="filter().pageNumber"
+      (currentPageChange)="changePage($event)"
+      [pageCount]="pageCount()"
+    />
+  }
 </section>
