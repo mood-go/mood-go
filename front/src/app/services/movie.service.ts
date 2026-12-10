@@ -4,10 +4,8 @@ import { firstValueFrom, map, Observable } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../environments/environment';
 import {
-  isMovieDetails,
   Movie,
   MovieDetailsSchema,
-  MovieResponse,
   MovieResponseSchema,
 } from '../models/movie.model';
 import { MediaDetails } from '../models/media.model';

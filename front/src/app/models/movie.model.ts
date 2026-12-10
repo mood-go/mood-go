@@ -3,8 +3,6 @@ import {
   CastMemberSchema,
   CompanySchema,
   GenreSchema,
-  isCastMember,
-  isWatchProvider,
   ProductionCountrySchema,
   SpokenLanguageSchema,
   WatchProvidersSchema,
@@ -19,11 +17,9 @@ export const MovieSchema = z.object({
   original_title: z.string(),
   overview: z.string(),
   poster_path: z.string().nullable(),
-  media_type: z.literal('movie'),
   genre_ids: z.array(z.number()),
   popularity: z.number(),
   release_date: z.string(),
-  softcore: z.boolean(),
   video: z.boolean(),
   vote_average: z.number(),
   vote_count: z.number(),
@@ -87,7 +83,6 @@ export const MovieDetailsSchema = z.object({
   release_date: z.string(),
   revenue: z.number(),
   runtime: z.number(),
-  softcore: z.boolean(),
   spoken_languages: z.array(SpokenLanguageSchema),
   status: MovieStatusSchema,
   tagline: z.string(),
@@ -99,81 +94,3 @@ export const MovieDetailsSchema = z.object({
   'watch/providers': WatchProvidersSchema,
 });
 export type MovieDetails = z.infer<typeof MovieDetailsSchema>;
-
-function isCrewMember(value: unknown): value is Credits['crew'][number] {
-  return (
-    typeof value === 'object' &&
-    value !== null &&
-    'name' in value &&
-    typeof value.name === 'string' &&
-    'job' in value &&
-    typeof value.job === 'string'
-  );
-}
-
-function isCredits(value: unknown): value is Credits {
-  return (
-    typeof value === 'object' &&
-    value !== null &&
-    'crew' in value &&
-    Array.isArray(value.crew) &&
-    value.crew.every(isCrewMember) &&
-    'cast' in value &&
-    Array.isArray(value.cast) &&
-    value.cast.every(isCastMember)
-  );
-}
-
-export function isMovieDetails(value: unknown): value is MovieDetails {
-  return (
-    typeof value === 'object' &&
-    value !== null &&
-    'id' in value &&
-    typeof value.id === 'number' &&
-    'title' in value &&
-    typeof value.title === 'string' &&
-    'credits' in value &&
-    isCredits(value.credits) &&
-    'watch/providers' in value &&
-    isWatchProvider(value['watch/providers'])
-  );
-}
-
-function isMovie(value: unknown): value is Movie {
-  return (
-    typeof value === 'object' &&
-    value !== null &&
-    'id' in value &&
-    typeof value.id === 'number' &&
-    'title' in value &&
-    typeof value.title === 'string' &&
-    'release_date' in value &&
-    typeof value.release_date === 'string' &&
-    'overview' in value &&
-    typeof value.overview === 'string' &&
-    'vote_average' in value &&
-    typeof value.vote_average === 'number' &&
-    'genre_ids' in value &&
-    Array.isArray(value.genre_ids) &&
-    'poster_path' in value &&
-    (typeof value.poster_path === 'string' || value.poster_path === null) &&
-    'backdrop_path' in value &&
-    (typeof value.backdrop_path === 'string' || value.backdrop_path === null)
-  );
-}
-
-export function isMovieResponse(value: unknown): value is MovieResponse {
-  return (
-    typeof value === 'object' &&
-    value !== null &&
-    'page' in value &&
-    typeof value.page === 'number' &&
-    'results' in value &&
-    Array.isArray(value.results) &&
-    value.results.every(isMovie) &&
-    'total_pages' in value &&
-    typeof value.total_pages === 'number' &&
-    'total_results' in value &&
-    typeof value.total_results === 'number'
-  );
-}

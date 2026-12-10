@@ -42,22 +42,3 @@ export const WatchProvidersSchema = z.object({
   }),
 });
 export type WatchProviders = z.infer<typeof WatchProvidersSchema>;
-
-export function isCastMember(value: unknown): value is CastMember {
-  return (
-    typeof value === 'object' &&
-    value !== null &&
-    'name' in value &&
-    typeof value.name === 'string'
-  );
-}
-
-export function isWatchProvider(value: unknown): value is WatchProviders {
-  return (
-    typeof value === 'object' &&
-    value !== null &&
-    'results' in value &&
-    typeof value.results === 'object' &&
-    value.results !== null
-  );
-}
