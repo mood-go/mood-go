@@ -1,0 +1,69 @@
+.event-card {
+  display: flex;
+  height: 100%;
+  min-height: 148px;
+  overflow: hidden;
+  color: inherit;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: var(--surface);
+  transition: transform 0.2s, border-color 0.2s;
+  background: var(--surface);   /* fond du côté texte */
+}
+
+.event-card:hover {
+  border-color: var(--tone, var(--accent));
+  transform: translateY(-2px);
+}
+
+.event-card__media {
+  flex: 0 0 148px;
+  display: grid;
+  place-items: center;
+  /* fond = la couleur de la carte, très atténuée, mélangée au fond de la carte */
+  background: color-mix(in srgb, var(--tone, #8FA2FF) 18%, var(--card));
+  color: var(--tone, #8FA2FF);
+  background: var(--surface);   /* carré derrière le pictogramme */
+  color: #8FA2FF;        /* couleur de la punaise */
+}
+
+.event-card__body {
+  flex: 1;
+  min-width: 0;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 8px;
+}
+
+.badge {
+  display: inline-block;
+  max-width: 100%;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: var(--tone, var(--yellow));
+  color: #0B1020;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.event-card__title {
+  margin: 0;
+  font-size: clamp(1.1rem, 2.5vw, 1.375rem);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.event-card__meta {
+  margin: 0;
+  font-size: clamp(0.8rem, 2vw, 0.9375rem);
+  color: var(--text-muted);
+}
