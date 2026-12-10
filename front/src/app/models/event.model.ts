@@ -1,25 +1,25 @@
 import * as z from "zod";
 
 export const EventSchema = z.object({
-    isLocatedAt: z.object({
+    isLocatedAt: z.array(z.object({
         geo: z.object({
             latitude: z.number(),
             longitude: z.number(),
-        }),
-        adress: z.object({
-            streetAddress: z.array(z.string()),
-            postalCode: z.string(),
-            addressLocality: z.string(),
-        }),
-    }),
-    hasDescription: z.object({
+        }).optional(),
+        address: z.array(z.object({
+            streetAddress: z.array(z.string()).optional(),
+            postalCode: z.string().optional(),
+            addressLocality: z.string().optional(),
+        })).optional(),
+    })).optional(),
+    hasDescription: z.array(z.object({
         description: z.object({
             '@fr': z.string(),
-        }),
+        }).optional(),
         shortDescription: z.object({
             '@fr': z.string(),
-        }),
-    }),
+        }).optional(),
+    })).optional(),
     label: z.object({
         '@fr': z.string(),
     }),
@@ -28,22 +28,23 @@ export const EventSchema = z.object({
         email: z.array(z.string()),
         telephone: z.array(z.string()),
         homepage: z.array(z.string()),
-    })),
+    })).optional(),
     uuid: z.string(),
+    // Image principale : absente sur certains événements
     hasMainRepresentation: z.array(z.object({
         hasAnnotation: z.array(z.object({
-            credit: z.array(z.string()),
-            rightsEndDate: z.string(),
-        })),
-        hasRelatedRessource: z.array(z.object({
-            locator: z.array(z.string()),
-        })),
-    })),
+            credits: z.array(z.string()).optional(),
+            rightsEndDate: z.string().optional(),
+        })).optional(),
+        hasRelatedResource: z.array(z.object({
+            locator: z.array(z.string()).optional(),
+        })).optional(),
+    })).optional(),
     takesPlaceAt: z.array(z.object({
-        endTime: z.string(),
-        startDate: z.string(),
-        endDate: z.string(),
-        startTime: z.string(),
+        endTime: z.string().optional(),   // 'HH:mm'
+        startDate: z.string(),            // 'YYYY-MM-DD'
+        endDate: z.string().optional(),   // 'YYYY-MM-DD'
+        startTime: z.string().optional(), // 'HH:mm'
     })),
     offers: z.array(z.object({
         pricesSpecification: z.array(z.object({
@@ -52,7 +53,7 @@ export const EventSchema = z.object({
             maxPrice: z.number(),
             identifier: z.string(),
         })),
-    })),
+    })).optional(),
 });
 
 
@@ -70,11 +71,9 @@ export const EventResponseSchema = z.object({
 
 export type EventResponse = z.infer<typeof EventResponseSchema>;
 
-tres champs peuvent manquer : on les lit avec "?." à l'affichage.
+// Vérifie avec le schéma Zod que la valeur a bien la forme d'un Event
+// TODO: quand event.service utilisera EventResponseSchema.safeParse, vérifier si isEvent est encore utile (sinon le supprimer)
 export function isEvent(value: unknown): value is Event {
-    if (typeof value !== 'object' || value === null) return false;
-    if (!('uuid' in value) || typeof value.uuid !== 'string') return false;
-    if (!('label' in value) || typeof value.label !== 'object' || value.label === null) return false;
-    return '@fr' in value.label && typeof value.label['@fr'] === 'string';
+    return EventSchema.safeParse(value).success;
 }
 
