@@ -18,13 +18,15 @@ export type Event = {
             '@fr': string,
         },
     },
+    label:{
+        '@fr': string,
+    },
     type: string[],
-    hasContact: [
-        legalName: string,
+    hasContact: [{
         email: string[],
         telephone: string[],
         homepage: string[],
-    ],
+}],
     uuid: string,
     hasMainRepresentation: [
         hasAnnotation: [
@@ -38,7 +40,9 @@ export type Event = {
     takesPlaceAt: {
         endTime: string,
         startDate: string,
-    },
+        endDate: string,
+        startTime: string,
+    }[],
     offers: [{
         pricesSpecification: [{
             minPrice: number,
