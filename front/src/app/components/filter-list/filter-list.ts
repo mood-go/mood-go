@@ -94,4 +94,10 @@ export class FilterList {
         break;
     }
   }
+  loading = computed(() => {
+    if (this.genreService.genreStatus() === 'loading' && this.genreService.genres().length === 0) {
+      return true;
+    }
+    return false;
+  });
 }

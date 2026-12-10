@@ -86,18 +86,29 @@
   <legend>Choisissez un ou plusieurs genres:</legend>
   <!-- Conteneur des genres : défile horizontalement en mobile -->
   <div class="genre-list">
-    @for (genre of visibleGenre(); track genre.id) {
-      <label
-        ><input
-          #box
-          [checked]="filter().typeGenre.includes(genre.id)"
-          type="checkbox"
-          name="genre"
-          (change)="toggleGenre(genre.id, box.checked)"
-        />{{ genre.name }}</label
-      >
-    } @empty {
-      <p>Erreur de récupération des genres !</p>
+    <p role="status" class="visually-hidden">
+      {{ loading() ? 'Chargement des genres en cours…' : '' }}
+    </p>
+
+    @if (loading()) {
+      <!-- 8 fausses pastilles pendant le premier chargement des genres -->
+      @for (item of [1, 2, 3, 4, 5, 6, 7, 8]; track item) {
+        <span class="genre-skeleton" aria-hidden="true"></span>
+      }
+    } @else {
+      @for (genre of visibleGenre(); track genre.id) {
+        <label
+          ><input
+            #box
+            [checked]="filter().typeGenre.includes(genre.id)"
+            type="checkbox"
+            name="genre"
+            (change)="toggleGenre(genre.id, box.checked)"
+          />{{ genre.name }}</label
+        >
+      } @empty {
+        <p>Erreur de récupération des genres !</p>
+      }
     }
   </div>
 </fieldset>

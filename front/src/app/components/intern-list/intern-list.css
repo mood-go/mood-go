@@ -16,6 +16,76 @@ h2 {
   text-align: center;
 }
 
+/* ---------- Skeleton : fausses cartes pendant le chargement ---------- */
+
+/* Même cadre que .card (intern-card.css) pour que la page ne saute pas */
+.skeleton {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+/* Zone image : même proportion que .card-media */
+.skeleton-media {
+  aspect-ratio: 280 / 156;
+  background: var(--surface-raised);
+}
+
+.skeleton-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px 16px;
+}
+
+/* Une barre grise arrondie = une ligne de texte */
+.skeleton-line {
+  height: 14px;
+  border-radius: 999px;
+  background: var(--surface-raised);
+}
+
+.skeleton-badge {
+  width: 30%;
+  height: 20px;
+}
+
+.skeleton-title {
+  width: 70%;
+  height: 22px;
+}
+
+.skeleton-short {
+  width: 50%;
+}
+
+/* Les blocs gris pulsent doucement */
+.skeleton-media,
+.skeleton-line {
+  animation: skeleton-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes skeleton-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Pas d'animation si l'utilisateur a demandé moins de mouvement (RGAA 13.8) */
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-media,
+  .skeleton-line {
+    animation: none;
+  }
+}
+
 /* Écran moyen : 3 cartes par ligne */
 @media (max-width: 1150px) {
   :host {
