@@ -17,7 +17,12 @@
 ```ts
 export const environment = {
   production: false,
+<<<<<<< HEAD
+  tmdbApiTokenAccess:
+    'ey...',
+=======
   tmdbApiTokenAccess: 'ey...',
+>>>>>>> development
   tmdbApiUrl: 'https://api.themoviedb.org/3/',
 };
 ```
