@@ -23,6 +23,7 @@
   width: 100%;
   aspect-ratio: 280 / 156;
   overflow: hidden;
+  border-bottom: 1px solid var(--border); /* filet entre l'image et le contenu, même couleur que le cadre */
 }
 .card-media img {
   object-fit: cover;

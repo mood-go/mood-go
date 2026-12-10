@@ -439,6 +439,7 @@ a {
   flex-shrink: 0; /* garde sa largeur dans la ligne qui défile en mobile */
   width: 100px;
   height: 44px;
+  border: 2px solid var(--border); /* même contour que les vraies pastilles : visible en thème clair */
   border-radius: 999px;
   background: var(--surface-raised);
   animation: skeleton-pulse 1.5s ease-in-out infinite;
