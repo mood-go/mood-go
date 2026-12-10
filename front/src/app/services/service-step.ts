@@ -6,110 +6,77 @@ import { TvShowResponse, TvShow } from '../models/tvShow.model';
 import { HttpClient } from '@angular/common/http';
 import { activityInternal } from '../models/model-serviceStep';
 
-
-
 @Service()
 export class ServiceStep {
-    private readonly http = inject(HttpClient);
-    choiceActivityInternal = signal<activityInternal>('');
-    choiceType = signal<string>('');
-    choiceCategory = signal<number[]>([]);
-    choiceCountry = signal<string>('');
-    step = signal<string>('');
-    loading = signal<string>('Chargement en cours');
-    messageError = signal<string>('');
-    suggestion = signal<Movie | TvShow | null>(null);
+  private readonly http = inject(HttpClient);
+  choiceActivityInternal = signal<activityInternal>('');
+  choiceType = signal<string>('');
+  choiceCategory = signal<number[]>([]);
+  choiceCountry = signal<string>('');
+  step = signal<string>('');
+  loading = signal<string>('Chargement en cours');
+  messageError = signal<string>('');
+  suggestion = signal<Movie | TvShow | null>(null);
 
+  async suggestionMovie(): Promise<void> {
+    const headers = {
+      Authorization: `Bearer ${environment.tmdbApiTokenAccess}`,
+    };
 
-    async suggestionMovie(): Promise<void> {
+    const params = {
+      sort_by: this.choiceType(),
+      with_genres: this.choiceCategory().join(','),
+      with_origin_country: this.choiceCountry(),
+    };
 
-        const headers = {
-            Authorization: `Bearer ${environment.tmdbApiTokenAccess}`
-        };
+    const response = await firstValueFrom(
+      this.http.get<MovieResponse>(`${environment.tmdbApiUrl}/discover/movie`, { headers, params }),
+    );
 
-        const params = {
-            sort_by: this.choiceType(),
-            with_genres: this.choiceCategory().join(','),
-            with_origin_country: this.choiceCountry(),
-        };
+    const randomIndex = Math.floor(Math.random() * response.results.length);
 
-        const response = await firstValueFrom(
-            this.http.get<MovieResponse>(
-                `${environment.tmdbApiUrl}/discover/movie`,
-                { headers, params }
-            )
-        );
+    const reponsesugestion = response.results[randomIndex] ?? null;
 
+    this.suggestion.set(reponsesugestion);
+  }
 
-        const randomIndex = Math.floor(
-            Math.random() * response.results.length
-        );
+  async suggestionTv(): Promise<void> {
+    const headers = {
+      Authorization: `Bearer ${environment.tmdbApiTokenAccess}`,
+    };
 
+    const params = {
+      with_genres: this.choiceCategory().join(','),
+      sort_by: this.choiceType(),
+    };
 
-        const reponsesugestion = response.results[randomIndex] ?? null;
+    const response = await firstValueFrom(
+      this.http.get<TvShowResponse>(`${environment.tmdbApiUrl}/discover/tv`, {
+        headers,
+        params,
+      }),
+    );
 
+    const randomIndex = Math.floor(Math.random() * response.results.length);
 
-        this.suggestion.set(reponsesugestion)
+    const reponsesugestion = response.results[randomIndex] ?? null;
+
+    this.suggestion.set(reponsesugestion);
+  }
+
+  async suggestionActivityInternal(): Promise<void> {
+    try {
+      if (this.choiceActivityInternal() === 'movie') {
+        await this.suggestionMovie();
+      }
+
+      if (this.choiceActivityInternal() === 'tv') {
+        await this.suggestionTv();
+      }
+    } catch (e) {
+      this.messageError.set('Une erreur est survenue.');
+    } finally {
+      this.loading.set('');
     }
-
-
-
-    async suggestionTv(): Promise<void> {
-
-        const headers = {
-            Authorization: `Bearer ${environment.tmdbApiTokenAccess}`
-        };
-
-        const params = {
-            with_genres: this.choiceCategory().join(','),
-            sort_by: this.choiceType()
-        };
-
-        const response = await firstValueFrom(
-            this.http.get<TvShowResponse>(
-                `${environment.tmdbApiUrl}/discover/tv`,
-                {
-                    headers,
-                    params
-                }
-            )
-        );
-
-
-
-
-        const randomIndex = Math.floor(Math.random() * response.results.length);
-
-        const reponsesugestion = response.results[randomIndex] ?? null;
-
-        this.suggestion.set(reponsesugestion)
-
-
-    }
-
-
-    async suggestionActivityInternal(): Promise<void> {
-
-        try {
-            if (this.choiceActivityInternal() === 'movie') {
-                await this.suggestionMovie();
-            }
-
-            if (this.choiceActivityInternal() === 'tv') {
-                await this.suggestionTv();
-            }
-
-
-        }
-
-        catch (e) {
-            this.messageError.set('Une erreur est survenue.');
-
-        }
-
-        finally {
-            this.loading.set('');
-        }
-    }
+  }
 }
-
