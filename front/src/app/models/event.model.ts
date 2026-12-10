@@ -20,9 +20,11 @@ export const EventSchema = z.object({
             '@fr': z.string(),
         }),
     }),
+    label: z.object({
+        '@fr': z.string(),
+    }),
     type: z.array(z.string()),
     hasContact: z.array(z.object({
-        legalName: z.string(),
         email: z.array(z.string()),
         telephone: z.array(z.string()),
         homepage: z.array(z.string()),
@@ -37,10 +39,12 @@ export const EventSchema = z.object({
             locator: z.array(z.string()),
         })),
     })),
-    takesPlaceAt: z.object({
+    takesPlaceAt: z.array(z.object({
         endTime: z.string(),
         startDate: z.string(),
-    }),
+        endDate: z.string(),
+        startTime: z.string(),
+    })),
     offers: z.array(z.object({
         pricesSpecification: z.array(z.object({
             minPrice: z.number(),

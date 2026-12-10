@@ -1,0 +1,83 @@
+<div class="filters">
+  <input
+    type="search"
+    aria-label="Rechercher un événement"
+    placeholder="Rechercher un événement…"
+    [value]="store.search()"
+    (input)="store.setSearch($any($event.target).value)"
+  />
+
+  <input
+    type="date"
+    aria-label="Filtrer par date"
+    [value]="store.date()"
+    (change)="store.setDate($any($event.target).value)"
+  />
+</div>
+
+<div class="chips" role="group" aria-label="Filtrer par type d'événement">
+  <button type="button" class="chip" [class.chip--active]="!store.type()"
+          [attr.aria-pressed]="!store.type()" (click)="store.setType('')">
+    @if (!store.type()) { <ng-container *ngTemplateOutlet="check" /> }
+    Tout
+  </button>
+
+  @for (t of types; track t.value) {
+    <button type="button" class="chip" [class.chip--active]="store.type() === t.value"
+            [attr.aria-pressed]="store.type() === t.value" (click)="toggleType(t.value)">
+      @if (store.type() === t.value) { <ng-container *ngTemplateOutlet="check" /> }
+      {{ t.label }}
+    </button>
+  }
+</div>
+
+<ng-template #check>
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+       stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M5 12l5 5L19 7"/>
+  </svg>
+</ng-template>
+
+  @if (store.type() || store.date() || store.search()) {
+    <button type="button" class="chip chip--reset" (click)="store.reset()">
+      ✕ Réinitialiser
+    </button>
+  }
+
+<p aria-live="polite" class="results-count">{{ store.total() }} résultat(s)</p>
+
+@if (store.status() === 'loading') {
+  <p>Chargement…</p>
+} @else if (store.status() === 'error') {
+  <p>Erreur lors du chargement des événements.</p>
+} @else {
+  <section class="events">
+    @for (event of store.events(); track event.uuid) {
+      <app-event-card [events]="event" />
+    } @empty {
+      <p>Aucun événement ne correspond à vos filtres.</p>
+    }
+  </section>
+}
+
+<nav class="pagination" aria-label="Pages du catalogue">
+  <button type="button" class="page-btn" aria-label="Première page"
+          [disabled]="store.page() === 0" (click)="store.goTo(0)">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6l-6 6 6 6M11 6l-6 6 6 6"/></svg>
+  </button>
+  <button type="button" class="page-btn" aria-label="Page précédente"
+          [disabled]="store.page() === 0" (click)="store.goTo(store.page() - 1)">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+  </button>
+
+  <span class="page-info">{{ store.page() + 1 }}/{{ store.pageCount() || 1 }}</span>
+
+  <button type="button" class="page-btn" aria-label="Page suivante"
+          [disabled]="store.page() + 1 >= store.pageCount()" (click)="store.goTo(store.page() + 1)">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+  </button>
+  <button type="button" class="page-btn" aria-label="Dernière page"
+          [disabled]="store.page() + 1 >= store.pageCount()" (click)="store.goTo(store.pageCount() - 1)">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l6 6-6 6M13 6l6 6-6 6"/></svg>
+  </button>
+</nav>
