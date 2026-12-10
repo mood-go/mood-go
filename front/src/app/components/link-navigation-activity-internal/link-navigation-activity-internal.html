@@ -1,55 +1,55 @@
 <nav class="step-nav" aria-label="Navigation entre les étapes">
   <div class="secondary-actions">
-    @if(step() === '1 sur 4'){
+    @if( page() === 1){
       <a class="nav-button" disabled>
         <span class="icon icon-back" aria-hidden="true"></span>{{linkBack()}}
       </a>
     }
-    @else if(step() === '2 sur 4'){
-      <a class="nav-button" [routerLink]="routerLinkActivityInternal">
-        <span class="icon icon-back" aria-hidden="true"></span>{{linkBack()}}
-      </a>
+    @else if(page() === 2 ){
+      <app-button [text]="linkBack()" type="ghost" iconPosition="left" [routerLink]="routerLinkActivityInternal">
+      <span icon class="icon icon-back" aria-hidden="true"></span>
+      </app-button>
     }
-    @else if(step() === '3 sur 4'){
-      <a class="nav-button" [routerLink]="routerLinkTypes">
-        <span class="icon icon-back" aria-hidden="true"></span>{{linkBack()}}
-      </a>
+    @else if(page() === 3 ){
+   <app-button [text]="linkBack()" type="ghost" iconPosition="left" [routerLink]="routerLinkTypes">
+   <span  icon class="icon icon-back" aria-hidden="true"></span>
+  </app-button>
     }
-    @else if(step() === '4 sur 4'){
-      <a class="nav-button" [routerLink]="routerLinkCategories">
-        <span class="icon icon-back" aria-hidden="true"></span>{{linkBack()}}
-      </a>
+    @else if(page() === 4 ){
+     <app-button [text]="linkBack()" type="ghost" iconPosition="left" [routerLink]="routerLinkCategories"> 
+    <span icon class="icon icon-back" aria-hidden="true"></span>
+    </app-button>
     }
 
-    <a class="nav-button" [routerLink]="routerLinkActivityInternal">
-      <span class="icon icon-restart" aria-hidden="true"></span>{{linkStartOver()}}
-    </a>
+   <app-button [text]="linkStartOver()" type="ghost" iconPosition="left" [routerLink]="routerLinkActivityInternal">
+  <span icon class="icon icon-restart" aria-hidden="true"></span>
+  </app-button>
   </div>
 
   <!-- Suivant : seulement à l'étape des catégories -->
-  @if(step() === '3 sur 4'){
+  @if(page() === 3  ){
     @if(choiceCategory().length > 0){
-      <a class="nav-button nav-button-primary" [routerLink]="routerLinkOriginCountries">
-        {{linkNext()}}<span class="icon icon-next" aria-hidden="true"></span>
-      </a>
+      <app-button [text]="linkNext()" type="ghost" iconPosition="right" [routerLink]="routerLinkOriginCountries">
+        <span icon class="icon icon-next" aria-hidden="true"></span>
+      </app-button>
     }
     @else {
       <!-- Aucune catégorie choisie : bouton désactivé, pas de navigation possible -->
       <button type="button" class="nav-button nav-button-primary" disabled>
-        {{linkNext()}}<span class="icon icon-next" aria-hidden="true"></span>
+        <span icon class="icon icon-next" aria-hidden="true"></span>
       </button>
     }
   }
 
-  @if(step() === '2 sur 4'){
-      <a class="nav-button nav-button-primary" [routerLink]="routerLinkCategories">
-        {{linkNext()}}<span class="icon icon-next" aria-hidden="true"></span>
-      </a>
+  @if(page() === 2 ){
+      <app-button [text]="linkNext()" type="ghost" iconPosition="right"  [routerLink]="routerLinkCategories">
+        <span icon class="icon icon-next" aria-hidden="true"></span>
+      </app-button>
   }
 
-    @if(step() === '4 sur 4'){
-      <a class="nav-button nav-button-primary" [routerLink]="routerLinkSuggestion">
-        {{linkNext()}}<span class="icon icon-next" aria-hidden="true"></span>
-      </a>
+    @if(page() === 4  ){
+       <app-button [text]="linkNext()" type="ghost" iconPosition="right" [routerLink]="routerLinkSuggestion">
+       <span icon class="icon icon-next" aria-hidden="true"></span>
+       </app-button>
   }
 </nav>

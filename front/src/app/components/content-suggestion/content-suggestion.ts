@@ -1,5 +1,5 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { ServiceStep } from '../../services/service-step';
+import { ServiceStep } from '../../services/service-step.service';
 import { MovieResponse, Movie } from '../../models/movie.model';
 import { TvShow, TvShowResponse } from '../../models/tvShow.model';
 import { RouterLink } from '@angular/router';
@@ -19,7 +19,7 @@ export class ContentSuggestion {
   protected suggestion = this.serviceStep.suggestion;
   protected loading = this.serviceStep.loading;
   protected messageError = this.serviceStep.messageError;
-  protected routerLinkOtherSuggestion = '/suggestedMovieOrTVShow'
+  protected routerLinkOtherSuggestion = '/suggestion-film-ou-tvshow'
 
 
   // Affiche verticale : on ne passe que poster_path,

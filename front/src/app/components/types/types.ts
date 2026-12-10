@@ -1,5 +1,5 @@
 import { Component, inject, signal, input, effect } from '@angular/core';
-import { ServiceStep } from '../../services/service-step';
+import { ServiceStep } from '../../services/service-step.service';
 import { SelectLink } from '../select-link/select-link';
 import { Type } from '../../models/movieAndTvShow.model';
 import { Categories } from '../categories/categories';
@@ -15,12 +15,16 @@ export class Types {
 
   private serviceStep = inject(ServiceStep);
   step = this.serviceStep.step;
+  page = this.serviceStep.page;
+  numberPages = this.serviceStep.numberPages
   private choiceActivityInternal = this.serviceStep.choiceActivityInternal;
   private choiceType = this.serviceStep.choiceType;
   protected types = signal<Type[]>([]);
 
   constructor() {
-    this.step.set('2 sur 4')
+    this.page.set(1);
+    this.step.set(`${this.page() + 1} sur ${this.numberPages().length}`);
+    this.page.set(2);
     this.loadTypes();
 
   }
@@ -38,7 +42,16 @@ export class Types {
   }
   ]
 
-  tvTypes = [];
+  tvTypes = [{ nameType: "Diffusées aujourd'hui", valueChoiceType: "airing_today", routerLink: "/categories" },
+  {
+    nameType: "Film populaires", valueChoiceType: "popular", routerLink: "/categories"
+  },
+  {
+    nameType: "Films les mieux notés", valueChoiceType: "top_rated", routerLink: "/categories"
+  },
+  {
+    nameType: "En cours de diffusion", valueChoiceType: "on_the_air", routerLink: "/categories"
+  }];
 
 
   loadTypes(): void {

@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { ServiceStep } from '../../services/service-step';
+import { ServiceStep } from '../../services/service-step.service';
 import { Country } from '../../models/movieAndTvShow.model';
 import { SelectLink } from '../select-link/select-link';
 import { LinkNavigationActivityInternal } from '../link-navigation-activity-internal/link-navigation-activity-internal';
@@ -16,15 +16,20 @@ export class OriginCountries {
   private service = inject(ServiceStep);
   private choiceCountry = this.service.choiceCountry;
   protected step = this.service.step;
+
+  numberPages = this.service.numberPages;
+  page = this.service.page
   private serviceCountries = inject(CountryService);
   protected countries = this.serviceCountries.countries;
-  protected nameRouterlink = "/suggestedMovieOrTVShow"
+  protected nameRouterlink = "/suggestion-film-ou-tvshow"
 
 
 
   constructor() {
     this.serviceCountries.getCountries();
-    this.step.set('4 sur 4');
+    this.page.set(3);
+    this.step.set(`${this.page() + 1} sur ${this.numberPages().length}`);
+    this.page.set(4);
   }
 
   methodFor(nameChoiceCountry: string): () => void {

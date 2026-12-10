@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { ServiceStep } from './service-step';
+import { ServiceStep } from './service-step.service';
 
 describe('ServiceStep', () => {
   let service: ServiceStep;

@@ -35,7 +35,7 @@ export const routes: Routes = [
  
 
   {
-    path: 'activityInternal', component: ActivityInternal,
+    path: 'activite-interieure', component: ActivityInternal,
   },
   {
     path: 'types', component: Types,
@@ -46,10 +46,10 @@ export const routes: Routes = [
   },
 
    {
-    path: 'originCountries', component: OriginCountries,
+    path: 'pays-origine', component: OriginCountries,
   },
   {
-    path: 'suggestedMovieOrTVShow', component: ContentSuggestion,
+    path: 'suggestion-film-ou-tvshow', component: ContentSuggestion,
   },
   { path: 'film-series', component: InternActivity },
   { path: 'mentions-legales', component: LegalNotice },

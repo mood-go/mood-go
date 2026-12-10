@@ -1,5 +1,5 @@
 import { Component, inject, input, signal } from '@angular/core';
-import { ServiceStep } from '../../services/service-step';
+import { ServiceStep } from '../../services/service-step.service';
 import { SelectButton } from '../select-button/select-button';
 
 import { Category } from '../../models/movieAndTvShow.model';
@@ -16,6 +16,8 @@ export class Categories {
 
   private serviceStep = inject(ServiceStep);
   step = this.serviceStep.step;
+  numberPages = this.serviceStep.numberPages;
+  page = this.serviceStep.page
   messageNumberCategory = signal<string>('3 choix possibles')
   private choiceActivityInternal = this.serviceStep.choiceActivityInternal;
   private choiceCategory = this.serviceStep.choiceCategory;
@@ -23,7 +25,9 @@ export class Categories {
   protected categories = this.serviceGenre.genres;
 
   constructor() {
-    this.step.set('3 sur 4')
+    this.page.set(2);
+    this.step.set(`${this.page() + 1} sur ${this.numberPages().length}`);
+    this.page.set(3);
     this.loadCategories();
   }
 
@@ -59,9 +63,9 @@ export class Categories {
     if (this.choiceActivityInternal() === "movie") {
       this.serviceGenre.getGenres("movie")
     }
-    // else if (this.choiceActivityInternal() === "tv") {
-    // this.serviceGenre.getGenres("tv")
-    // }
+    else if (this.choiceActivityInternal() === "tv") {
+      this.serviceGenre.getGenres("tv")
+    }
   }
 
 }
