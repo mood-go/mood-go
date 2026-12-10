@@ -2,10 +2,9 @@ import { Component, inject, signal } from '@angular/core';
 import { ServiceStep } from '../../services/service-step';
 import { SelectLink } from '../select-link/select-link';
 import { ActivityInt } from '../../models/movieAndTvShow.model'
-import { RouterLink } from '@angular/router';
 import { LinkNavigationActivityInternal } from '../link-navigation-activity-internal/link-navigation-activity-internal';
 @Component({
-  imports: [SelectLink, RouterLink, LinkNavigationActivityInternal],
+  imports: [SelectLink,  LinkNavigationActivityInternal],
   selector: 'app-activity-internal',
   styleUrl: './activity-internal.css',
   templateUrl: './activity-internal.html',

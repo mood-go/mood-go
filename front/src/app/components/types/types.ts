@@ -3,11 +3,10 @@ import { ServiceStep } from '../../services/service-step';
 import { SelectLink } from '../select-link/select-link';
 import { Type } from '../../models/movieAndTvShow.model';
 import { Categories } from '../categories/categories';
-import { RouterLink } from '@angular/router';
 import { LinkNavigationActivityInternal } from '../link-navigation-activity-internal/link-navigation-activity-internal';
 
 @Component({
-  imports: [SelectLink, RouterLink, LinkNavigationActivityInternal],
+  imports: [SelectLink, LinkNavigationActivityInternal],
   selector: 'app-types',
   styleUrl: './types.css',
   templateUrl: './types.html',
@@ -53,10 +52,10 @@ export class Types {
 
 
   methodFor(valuechoiceType: string): () => void {
-    return () => this.toggleType(valuechoiceType);
+    return () => this.valueChoiceType(valuechoiceType);
   }
 
-  toggleType(valuechoiceType: string) {
+  valueChoiceType(valuechoiceType: string) {
     this.choiceType.set(valuechoiceType);
   };
 
