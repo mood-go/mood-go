@@ -1,192 +1,138 @@
+import * as z from 'zod';
 import {
-  CastMember,
-  Company,
-  Genre,
-  isCastMember,
-  isWatchProvider,
-  ProductionCountry,
-  SpokenLanguage,
-  WatchProviders,
+  CastMemberSchema,
+  CompanySchema,
+  GenreSchema,
+  ProductionCountrySchema,
+  SpokenLanguageSchema,
+  WatchProvidersSchema,
 } from './movieAndTvShow.model';
 
-export type TvShow = {
-  softcore: boolean;
-  adult: boolean;
-  backdrop_path: string | null;
-  id: number;
-  name: string;
-  original_language: string;
-  original_name: string;
-  overview: string;
-  poster_path: string | null;
-  media_type: 'tv';
-  genre_ids: number[];
-  popularity: number;
-  first_air_date: string;
-  vote_average: number;
-  vote_count: number;
-  origin_country: string[];
-};
+export const TvShowSchema = z.object({
+  adult: z.boolean(),
+  backdrop_path: z.string().nullable(),
+  id: z.number(),
+  name: z.string(),
+  original_language: z.string(),
+  original_name: z.string(),
+  overview: z.string(),
+  poster_path: z.string().nullable(),
+  genre_ids: z.array(z.number()),
+  popularity: z.number(),
+  first_air_date: z.string(),
+  vote_average: z.number(),
+  vote_count: z.number(),
+  origin_country: z.array(z.string()),
+});
+export type TvShow = z.infer<typeof TvShowSchema>;
 
-export type TvShowResponse = {
-  page: number;
-  results: TvShow[];
-  total_pages: number;
-  total_results: number;
-};
+export const TvShowResponseSchema = z.object({
+  page: z.number(),
+  results: z.array(TvShowSchema),
+  total_pages: z.number(),
+  total_results: z.number(),
+});
+export type TvShowResponse = z.infer<typeof TvShowResponseSchema>;
 
-export type Creator = {
-  id: number;
-  credit_id: string;
-  name: string;
-  original_name: string;
-  gender: number;
-  profile_path: string | null;
-};
+export const CreatorSchema = z.object({
+  id: z.number(),
+  credit_id: z.string(),
+  name: z.string(),
+  original_name: z.string(),
+  gender: z.number(),
+  profile_path: z.string().nullable(),
+});
+export type Creator = z.infer<typeof CreatorSchema>;
 
-export type Episode = {
-  id: number;
-  name: string;
-  overview: string;
-  vote_average: number;
-  vote_count: number;
-  air_date: string | null;
-  episode_number: number;
-  episode_type: string;
-  production_code: string;
-  runtime: number | null;
-  season_number: number;
-  show_id: number;
-  still_path: string | null;
-};
+export const EpisodeSchema = z.object({
+  id: z.number(),
+  name: z.string(),
+  overview: z.string(),
+  vote_average: z.number(),
+  vote_count: z.number(),
+  air_date: z.string().nullable(),
+  episode_number: z.number(),
+  episode_type: z.string(),
+  production_code: z.string(),
+  runtime: z.number().nullable(),
+  season_number: z.number(),
+  show_id: z.number(),
+  still_path: z.string().nullable(),
+});
+export type Episode = z.infer<typeof EpisodeSchema>;
 
-export type Season = {
-  air_date: string | null;
-  episode_count: number;
-  id: number;
-  name: string;
-  overview: string;
-  poster_path: string | null;
-  season_number: number;
-  vote_average: number;
-};
+export const SeasonSchema = z.object({
+  air_date: z.string().nullable(),
+  episode_count: z.number(),
+  id: z.number(),
+  name: z.string(),
+  overview: z.string(),
+  poster_path: z.string().nullable(),
+  season_number: z.number(),
+  vote_average: z.number(),
+});
+export type Season = z.infer<typeof SeasonSchema>;
 
-export type TvShowStatus =
-  'Returning Series' | 'Planned' | 'In Production' | 'Ended' | 'Canceled' | 'Pilot';
+export const TvShowStatusSchema = z.enum([
+  'Returning Series',
+  'Planned',
+  'In Production',
+  'Ended',
+  'Canceled',
+  'Pilot',
+]);
+export type TvShowStatus = z.infer<typeof TvShowStatusSchema>;
 
-export type TvShowType =
-  'Documentary' | 'News' | 'Miniseries' | 'Reality' | 'Scripted' | 'Talk Show' | 'Video';
+export const TvShowTypeSchema = z.enum([
+  'Documentary',
+  'News',
+  'Miniseries',
+  'Reality',
+  'Scripted',
+  'Talk Show',
+  'Video',
+]);
+export type TvShowType = z.infer<typeof TvShowTypeSchema>;
 
-export type TvShowCredits = {
-  cast: CastMember[];
-};
+export const TvShowCreditsSchema = z.object({
+  cast: z.array(CastMemberSchema),
+});
+export type TvShowCredits = z.infer<typeof TvShowCreditsSchema>;
 
-export type TvShowDetails = {
-  adult: boolean;
-  backdrop_path: string | null;
-  created_by: Creator[];
-  episode_run_time: number[];
-  first_air_date: string;
-  genres: Genre[];
-  homepage: string;
-  id: number;
-  in_production: boolean;
-  languages: string[];
-  last_air_date: string | null;
-  last_episode_to_air: Episode | null;
-  name: string;
-  next_episode_to_air: Episode | null;
-  networks: Company[];
-  number_of_episodes: number;
-  number_of_seasons: number;
-  origin_country: string[];
-  original_language: string;
-  original_name: string;
-  overview: string;
-  popularity: number;
-  poster_path: string | null;
-  production_companies: Company[];
-  production_countries: ProductionCountry[];
-  seasons: Season[];
-  softcore: boolean;
-  spoken_languages: SpokenLanguage[];
-  status: TvShowStatus;
-  tagline: string;
-  type: TvShowType;
-  vote_average: number;
-  vote_count: number;
-  credits: TvShowCredits;
-  'watch/providers': WatchProviders;
-};
-
-function isCreator(value: unknown): value is Creator {
-  return (
-    typeof value === 'object' && value !== null && 'name' in value && typeof value.name === 'string'
-  );
-}
-
-function isTvShowCredits(value: unknown): value is TvShowCredits {
-  return (
-    typeof value === 'object' &&
-    value !== null &&
-    'cast' in value &&
-    Array.isArray(value.cast) &&
-    value.cast.every(isCastMember)
-  );
-}
-
-export function isTvShowDetails(value: unknown): value is TvShowDetails {
-  return (
-    typeof value === 'object' &&
-    value !== null &&
-    'id' in value &&
-    typeof value.id === 'number' &&
-    'name' in value &&
-    typeof value.name === 'string' &&
-    'created_by' in value &&
-    Array.isArray(value.created_by) &&
-    value.created_by.every(isCreator) &&
-    'credits' in value &&
-    isTvShowCredits(value.credits) &&
-    'watch/providers' in value &&
-    isWatchProvider(value['watch/providers'])
-  );
-}
-function isTvShow(value: unknown): value is TvShow {
-  return (
-    typeof value === 'object' &&
-    value !== null &&
-    'id' in value &&
-    typeof value.id === 'number' &&
-    'name' in value &&
-    typeof value.name === 'string' &&
-    'first_air_date' in value &&
-    typeof value.first_air_date === 'string' &&
-    'overview' in value &&
-    typeof value.overview === 'string' &&
-    'vote_average' in value &&
-    typeof value.vote_average === 'number' &&
-    'genre_ids' in value &&
-    Array.isArray(value.genre_ids) &&
-    'poster_path' in value &&
-    (typeof value.poster_path === 'string' || value.poster_path === null) &&
-    'backdrop_path' in value &&
-    (typeof value.backdrop_path === 'string' || value.backdrop_path === null)
-  );
-}
-
-export function isTvShowResponse(value: unknown): value is TvShowResponse {
-  return (
-    typeof value === 'object' &&
-    value !== null &&
-    'page' in value &&
-    typeof value.page === 'number' &&
-    'results' in value &&
-    Array.isArray(value.results) &&
-    value.results.every(isTvShow) &&
-    'total_pages' in value &&
-    typeof value.total_pages === 'number' &&
-    'total_results' in value &&
-    typeof value.total_results === 'number'
-  );
-}
+export const TvShowDetailsSchema = z.object({
+  adult: z.boolean(),
+  backdrop_path: z.string().nullable(),
+  created_by: z.array(CreatorSchema),
+  episode_run_time: z.array(z.number()),
+  first_air_date: z.string(),
+  genres: z.array(GenreSchema),
+  homepage: z.string(),
+  id: z.number(),
+  in_production: z.boolean(),
+  languages: z.array(z.string()),
+  last_air_date: z.string().nullable(),
+  last_episode_to_air: EpisodeSchema.nullable(),
+  name: z.string(),
+  next_episode_to_air: EpisodeSchema.nullable(),
+  networks: z.array(CompanySchema),
+  number_of_episodes: z.number(),
+  number_of_seasons: z.number(),
+  origin_country: z.array(z.string()),
+  original_language: z.string(),
+  original_name: z.string(),
+  overview: z.string(),
+  popularity: z.number(),
+  poster_path: z.string().nullable(),
+  production_companies: z.array(CompanySchema),
+  production_countries: z.array(ProductionCountrySchema),
+  seasons: z.array(SeasonSchema),
+  spoken_languages: z.array(SpokenLanguageSchema),
+  status: TvShowStatusSchema,
+  tagline: z.string(),
+  type: TvShowTypeSchema,
+  vote_average: z.number(),
+  vote_count: z.number(),
+  credits: TvShowCreditsSchema,
+  'watch/providers': WatchProvidersSchema,
+});
+export type TvShowDetails = z.infer<typeof TvShowDetailsSchema>;

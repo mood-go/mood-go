@@ -3,7 +3,11 @@ import { Status } from '../models/status.model';
 import { firstValueFrom, map, Observable } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../environments/environment';
-import { isMovieDetails, isMovieResponse, Movie, MovieResponse } from '../models/movie.model';
+import {
+  Movie,
+  MovieDetailsSchema,
+  MovieResponseSchema,
+} from '../models/movie.model';
 import { MediaDetails } from '../models/media.model';
 import { toMovieCards, toMovieMediaDetails } from '../mappers/movie.mapper';
 import { Filter, filterDefault } from '../models/filter.model';
@@ -23,14 +27,18 @@ export class MovieService {
     try {
       const headers = { Authorization: `Bearer ${environment.tmdbApiTokenAccess}` };
       const response = await firstValueFrom(
-        this.http.get<MovieResponse>(
+        this.http.get<unknown>(
           `${environment.tmdbApiUrl}/trending/movie/day?language=fr-FR`,
           {
             headers,
           },
         ),
       );
-      this.trending.set(response.results);
+      const result = MovieResponseSchema.safeParse(response);
+      if (result.error) {
+        throw new Error(`Impossible de récuperer les films populaire`);
+      }
+      this.trending.set(result.data.results);
       this.trendingStatus.set('success');
     } catch (e) {
       console.error(e);
@@ -58,12 +66,12 @@ export class MovieService {
           params,
         }),
       );
-
-      if (!isMovieResponse(response)) {
+      const result = MovieResponseSchema.safeParse(response);
+      if (result.error) {
         throw new Error('Réponse invalide pour la liste des films');
       }
       const genres = this.genreService.genres();
-      this.filtered.set(response.results.map((movie) => toMovieCards(movie, genres)));
+      this.filtered.set(result.data.results.map((movie) => toMovieCards(movie, genres)));
 
       this.filteringStatus.set('success');
     } catch (e) {
@@ -82,10 +90,11 @@ export class MovieService {
       )
       .pipe(
         map((response) => {
-          if (!isMovieDetails(response)) {
+          const result = MovieDetailsSchema.safeParse(response);
+          if (result.error) {
             throw new Error(`Réponse invalide pour le film ${id}`);
           }
-          return toMovieMediaDetails(response);
+          return toMovieMediaDetails(result.data);
         }),
       );
   }
