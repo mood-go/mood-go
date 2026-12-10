@@ -1,0 +1,317 @@
+/* ---------- Page ---------- */
+.profile {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: 62rem;
+  min-height: 70vh;
+  margin-inline: auto;
+  padding-block: 2rem;
+}
+
+.profile-title {
+  font-family: var(--font-body);
+  font-size: var(--fs-h1);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -1px;
+  color: var(--text);
+}
+
+/* Desktop : carte identité à gauche, contenu à droite */
+.profile-layout {
+  display: grid;
+  grid-template-columns: 12rem 1fr;
+  align-items: start;
+  gap: 1rem;
+}
+
+.profile-main {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* ---------- Icônes (SVG existants en masque : prennent la couleur du texte) ---------- */
+.icon {
+  flex-shrink: 0;
+  width: 1rem;
+  height: 1rem;
+  background: currentColor;
+  mask: var(--icon) center / contain no-repeat;
+}
+
+.icon-profile {
+  --icon: url('/assets/images/icon/profil.svg');
+}
+.icon-pen {
+  --icon: url('/assets/images/icon/pen.svg');
+}
+.icon-next {
+  --icon: url('/assets/images/icon/next.svg');
+}
+.icon-exit {
+  --icon: url('/assets/images/icon/exit.svg');
+}
+
+/* ---------- Style commun des cartes ---------- */
+.identity-card,
+.account-card,
+.preferences-link {
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--surface);
+}
+
+/* ---------- Carte identité ---------- */
+.identity-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem 1rem;
+  text-align: center;
+}
+
+.avatar {
+  position: relative;
+}
+
+.avatar-image {
+  display: grid;
+  place-items: center;
+  width: 6rem;
+  height: 6rem;
+  border-radius: 50%;
+  background: var(--surface-raised);
+  border: 1px solid var(--divider);
+  color: var(--text-secondary);
+}
+
+.avatar-image .icon {
+  width: 3rem;
+  height: 3rem;
+}
+
+/* Pastille « modifier la photo » en bas à droite de l'avatar */
+.avatar-edit {
+  position: absolute;
+  right: -0.5rem;
+  bottom: -0.5rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem; /* Cible tactile ≥ 44px */
+  height: 2.75rem;
+  border: 3px solid var(--surface);
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.member-since {
+  color: var(--text-secondary);
+  font-size: var(--fs-badge);
+  line-height: 1.4;
+}
+
+.member-since-date {
+  display: block;
+  color: var(--text);
+  font-weight: 700;
+}
+
+/* ---------- Carte « Mon compte » ---------- */
+.account-card {
+  overflow: hidden;
+}
+
+.account-title {
+  padding: 0.875rem 1rem;
+  border-bottom: 1px solid var(--divider);
+  font-size: var(--fs-h2);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+/* Une ligne : libellé + valeur à gauche, bouton à droite */
+.account-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    'label action'
+    'value action';
+  align-items: center;
+  column-gap: 1rem;
+  padding: 0.75rem 1rem;
+}
+
+.account-row + .account-row {
+  border-top: 1px solid var(--divider);
+}
+
+.account-label {
+  grid-area: label;
+  color: var(--text-secondary);
+  font-size: var(--fs-badge);
+}
+
+.account-value {
+  grid-area: value;
+  font-family: var(--font-body);
+  font-weight: 700;
+  overflow-wrap: anywhere; /* Un email long ne déborde pas */
+}
+
+.account-action {
+  grid-area: action;
+}
+
+.edit-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-width: 2.75rem; /* Cible tactile ≥ 44px */
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  font-size: var(--fs-badge);
+  font-weight: 700;
+}
+
+/* ---------- Lien Préférences ---------- */
+.preferences-link {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 2.75rem;
+  padding: 0.875rem 1rem;
+  color: var(--text);
+}
+
+.preferences-icon {
+  flex-shrink: 0;
+}
+
+.preferences-text {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.preferences-title {
+  font-weight: 700;
+}
+
+.preferences-desc {
+  color: var(--text-secondary);
+  font-size: var(--fs-badge);
+}
+
+/* ---------- Déconnexion (mobile uniquement) ---------- */
+.logout-button {
+  display: none;
+  align-items: center;
+  gap: 1rem;
+  min-height: 2.75rem;
+  padding: 0.875rem 1rem;
+  border: 1px solid transparent; /* Réserve la place de la bordure de survol */
+  border-radius: 1rem;
+  color: var(--text);
+  font-weight: 700;
+  text-align: start;
+}
+
+/* ---------- Survol (appareils avec souris uniquement) ---------- */
+@media (hover: hover) {
+  .edit-button:hover,
+  .avatar-edit:hover {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: var(--on-primary);
+  }
+
+  .preferences-link:hover,
+  .logout-button:hover {
+    border-color: var(--text);
+  }
+
+  .logout-button:hover {
+    background: var(--surface);
+  }
+}
+
+/* ---------- Mode contraste élevé Windows : garder les contours ---------- */
+@media (forced-colors: active) {
+  .edit-button,
+  .avatar-edit,
+  .logout-button {
+    border: 1px solid ButtonText;
+  }
+}
+
+/* Texte lu par les lecteurs d'écran mais invisible à l'écran */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 600px) {
+  .profile-layout {
+    grid-template-columns: 1fr;
+  }
+
+  /* Plus de carte : avatar et date côte à côte */
+  .identity-card {
+    flex-direction: row;
+    justify-content: flex-start;
+    padding: 0;
+    border: 0;
+    background: none;
+    text-align: start;
+  }
+
+  .avatar-edit {
+    border-color: var(--bg);
+  }
+
+  /* Masqués visuellement (maquette mobile) mais toujours lus :
+     le titre « Mon compte » et le texte « Modifier » des boutons */
+  .account-title,
+  .edit-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* Bouton carré, icône seule : le nom accessible reste « Modifier le … » */
+  .edit-button {
+    padding: 0;
+    border-radius: 0.75rem;
+  }
+
+  /* Préférences : pas de description ni de chevron sur la maquette mobile */
+  .preferences-link {
+    margin-top: 3rem;
+    border: 0;
+  }
+
+  .preferences-desc,
+  .preferences-link .icon-next {
+    display: none;
+  }
+
+  .logout-button {
+    display: flex;
+  }
+}
