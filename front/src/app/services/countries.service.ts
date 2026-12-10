@@ -23,8 +23,7 @@ async getCountries(): Promise<void> {
       );
       if (response) {
         this.countries.set(response);
-      } else {
-      }
+      } 
     } catch (e) {
       console.error(e);
     }

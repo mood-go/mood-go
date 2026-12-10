@@ -34,13 +34,14 @@ export class ServiceStep {
     const response = await firstValueFrom(
       this.http.get<MovieResponse>(`${environment.tmdbApiUrl}/discover/movie`, { headers, params }),
     );
-
+if(response){
     const randomIndex = Math.floor(Math.random() * response.results.length);
 
     const reponsesugestion = response.results[randomIndex] ?? null;
 
     this.suggestion.set(reponsesugestion);
   }
+}
 
   async suggestionTv(): Promise<void> {
     const headers = {
@@ -58,13 +59,14 @@ export class ServiceStep {
         params,
       }),
     );
-
+   if(response){
     const randomIndex = Math.floor(Math.random() * response.results.length);
 
     const reponsesugestion = response.results[randomIndex] ?? null;
 
     this.suggestion.set(reponsesugestion);
   }
+}
 
   async suggestionActivityInternal(): Promise<void> {
     try {

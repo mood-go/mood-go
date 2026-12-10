@@ -48,9 +48,6 @@ export class Types {
     if (this.choiceActivityInternal() === 'movie') {
       this.types.set(this.movieTypes)
     }
-   // else if (this.choiceActivityInternal() === 'tv') {
-     // this.types.set(this.tvTypes)
-   // }
   }
 
 

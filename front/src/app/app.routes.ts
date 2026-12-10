@@ -40,7 +40,7 @@ export const routes: Routes = [
  
 
   {
-    path: 'activite-interieure', component: ActivityInternal,
+    path: 'activite-interieure-f-s-b', component: ActivityInternal,
   },
   {
     path: 'types', component: Types,

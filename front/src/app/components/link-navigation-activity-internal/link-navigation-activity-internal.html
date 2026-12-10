@@ -29,7 +29,7 @@
   <!-- Suivant : seulement à l'étape des catégories -->
   @if(page() === 3  ){
     @if(choiceCategory().length > 0){
-      <app-button [text]="linkNext()" type="ghost" iconPosition="right" [routerLink]="routerLinkOriginCountries">
+      <app-button [text]="linkNext()" type="primary" iconPosition="right" [routerLink]="routerLinkOriginCountries">
         <span icon class="icon icon-next" aria-hidden="true"></span>
       </app-button>
     }
@@ -42,13 +42,13 @@
   }
 
   @if(page() === 2 ){
-      <app-button [text]="linkNext()" type="ghost" iconPosition="right"  [routerLink]="routerLinkCategories">
+      <app-button [text]="linkNext()" type="primary" iconPosition="right"  [routerLink]="routerLinkCategories">
         <span icon class="icon icon-next" aria-hidden="true"></span>
       </app-button>
   }
 
     @if(page() === 4  ){
-       <app-button [text]="linkNext()" type="ghost" iconPosition="right" [routerLink]="routerLinkSuggestion">
+       <app-button [text]="linkNext()" type="primary" iconPosition="right" [routerLink]="routerLinkSuggestion">
        <span icon class="icon icon-next" aria-hidden="true"></span>
        </app-button>
   }

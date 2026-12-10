@@ -21,7 +21,6 @@ export class LinkNavigationActivityInternal {
   routerLinkTypes = "/types"
   routerLinkCategories = "/categories"
   routerLinkOriginCountries = "/pays-origine"
-  routerLinkActivityInternal = "/activite-interieure"
-  routerLinkActivity = "/activity"
+  routerLinkActivityInternal = "/activite-interieure-f-s-b"
   routerLinkSuggestion = "/suggestion-film-ou-serie"
 }
