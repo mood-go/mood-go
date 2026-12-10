@@ -52,7 +52,7 @@ export const routes: Routes = [
     path: 'pays-origine', component: OriginCountries,
   },
   {
-    path: 'suggestion-film-ou-tvshow', component: ContentSuggestion,
+    path: 'suggestion-film-ou-serie', component: ContentSuggestion,
   },
   { path: 'film-series', component: InternActivity },
   { path: 'mentions-legales', component: LegalNotice },

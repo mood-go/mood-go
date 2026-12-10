@@ -16,13 +16,8 @@
   </header>
 
   <div class="choices">
-    @for(country of countries(); track $index){
-      @if(country.iso_3166_1 === "US" || country.iso_3166_1 === "FR"|| country.iso_3166_1 === "GB"  
-      || country.iso_3166_1 === "JP"|| country.iso_3166_1 === "ES"|| country.iso_3166_1 === "IN" || country.iso_3166_1 === "IT" || 
-      country.iso_3166_1 === "DE" || country.iso_3166_1 === "TR" || country.iso_3166_1 === "CA" || country.iso_3166_1 === "MX" || country.iso_3166_1 === "BR" )
-      {
-          <app-select-link [nameLink]="country.english_name" [methodLink]="methodFor(country.iso_3166_1)" [nameRouterLink]="nameRouterlink"></app-select-link>
-      }  
+    @for(country of countries(); track country.iso_3166_1){
+      <app-select-link [nameLink]="country.english_name" [methodLink]="methodFor(country.iso_3166_1)" [nameRouterLink]="nameRouterlink"></app-select-link>
     }
   </div>
 

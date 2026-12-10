@@ -42,25 +42,15 @@ export class Types {
   }
   ]
 
-  tvTypes = [{ nameType: "Diffusées aujourd'hui", valueChoiceType: "airing_today", routerLink: "/categories" },
-  {
-    nameType: "Film populaires", valueChoiceType: "popular", routerLink: "/categories"
-  },
-  {
-    nameType: "Films les mieux notés", valueChoiceType: "top_rated", routerLink: "/categories"
-  },
-  {
-    nameType: "En cours de diffusion", valueChoiceType: "on_the_air", routerLink: "/categories"
-  }];
 
 
   loadTypes(): void {
     if (this.choiceActivityInternal() === 'movie') {
       this.types.set(this.movieTypes)
     }
-    else if (this.choiceActivityInternal() === 'tv') {
-      this.types.set(this.tvTypes)
-    }
+   // else if (this.choiceActivityInternal() === 'tv') {
+     // this.types.set(this.tvTypes)
+   // }
   }
 
 

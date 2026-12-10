@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { ServiceStep } from '../../services/service-step.service';
 import { Country } from '../../models/movieAndTvShow.model';
 import { SelectLink } from '../select-link/select-link';
@@ -20,8 +20,16 @@ export class OriginCountries {
   numberPages = this.service.numberPages;
   page = this.service.page
   private serviceCountries = inject(CountryService);
-  protected countries = this.serviceCountries.countries;
-  protected nameRouterlink = "/suggestion-film-ou-tvshow"
+
+  // Codes des pays proposés à l'utilisateur
+  private readonly shownCountryCodes = ['US', 'FR', 'GB', 'JP', 'ES', 'IN', 'IT', 'DE', 'TR', 'CA', 'MX', 'BR'];
+
+  // Liste des pays TMDB réduite aux pays proposés.
+  // Se recalcule quand TMDB a répondu.
+  protected countries = computed(() =>
+    this.serviceCountries.countries().filter(country => this.shownCountryCodes.includes(country.iso_3166_1))
+  );
+  protected nameRouterlink = "/suggestion-film-ou-serie"
 
 
 

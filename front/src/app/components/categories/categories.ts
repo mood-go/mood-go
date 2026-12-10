@@ -1,4 +1,4 @@
-import { Component, inject, input, signal } from '@angular/core';
+import { Component, inject, input, signal , computed } from '@angular/core';
 import { ServiceStep } from '../../services/service-step.service';
 import { SelectButton } from '../select-button/select-button';
 
@@ -22,7 +22,12 @@ export class Categories {
   private choiceActivityInternal = this.serviceStep.choiceActivityInternal;
   private choiceCategory = this.serviceStep.choiceCategory;
   private serviceGenre = inject(GenreService);
-  protected categories = this.serviceGenre.genres;
+  private readonly hiddenGenreIds = [37, 35, 80, 18, 14, 27, 10402, 9648, 878, 53];
+// Liste des genres TMDB sans ceux qu'on ne propose pas
+protected categories = computed(() =>
+  this.serviceGenre.genres().filter(genre => !this.hiddenGenreIds.includes(genre.id))
+);
+ 
 
   constructor() {
     this.page.set(2);

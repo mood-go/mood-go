@@ -19,7 +19,7 @@ export class ContentSuggestion {
   protected suggestion = this.serviceStep.suggestion;
   protected loading = this.serviceStep.loading;
   protected messageError = this.serviceStep.messageError;
-  protected routerLinkOtherSuggestion = '/suggestion-film-ou-tvshow'
+  protected routerLinkOtherSuggestion = '/suggestion-film-ou-serie'
 
 
   // Affiche verticale : on ne passe que poster_path,
