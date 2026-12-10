@@ -1,0 +1,62 @@
+@if (suggestion(); as result) {
+  <!-- Les films ont title / release_date, les séries name / first_air_date -->
+  @let title = 'title' in result ? result.title : result.name;
+  @let date = 'release_date' in result ? result.release_date : result.first_air_date;
+
+  <article class="suggestion" aria-labelledby="suggestion-title">
+    <img class="poster" [src]="posterUrl()" [alt]="'Affiche de ' + title" width="500" height="750" />
+
+    <div class="content">
+      <p class="overline">Ton idée du moment</p>
+      <h1 id="suggestion-title" class="title">{{ title }}</h1>
+
+      <div class="meta">
+        <!-- Note TMDB sur 10 affichée en 5 étoiles : l'étoile n est pleine si la note ≥ 2n - 1 -->
+        <span class="stars" aria-hidden="true">
+          @for (star of [1, 2, 3, 4, 5]; track star) {
+            <!-- Dessin de l'icône stars.svg, en ligne pour pouvoir remplir ou non l'étoile -->
+            <svg
+              class="star"
+              [class.is-filled]="result.vote_average >= star * 2 - 1"
+              width="24"
+              height="24"
+              viewBox="0 0 17 17"
+              fill="none"
+            >
+              <path
+                d="M8.33336 1L10.5834 5.66667L15.6667 6.41667L12 10L12.8334 15.0833L8.33336 12.6667L3.83336 15.0833L4.6667 10L1.00003 6.41667L6.08336 5.66667L8.33336 1Z"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          }
+        </span>
+        <span class="visually-hidden">Note : {{ result.vote_average / 2 | number: '1.0-1' }} sur 5</span>
+
+        @if (date) {
+          <span class="year">[{{ date.slice(0, 4) }}]</span>
+        }
+      </div>
+
+      @if (result.overview) {
+        <p class="overview">{{ result.overview }}</p>
+      }
+
+      <div class="actions">
+        <app-button  text = "Voir le détail"  type="primary" iconPosition="left"[routerLink]="['/evenement/details', choiceActivityInternaletranslate(), result.id]">
+         <span icon class="icon icon-next" aria-hidden="true"></span>
+        </app-button>
+        <app-button text="Autre idéé" type="ghost" iconPosition="left" (click)="otherSuggestionActivityInternal()">
+          <span  icon class="icon icon-restart" aria-hidden="true"></span>
+        </app-button>
+      </div>
+    </div>
+  </article>
+} @else if (messageError()) {
+  <p class="message" role="alert">{{ messageError() }}</p>
+} @else if (loading()) {
+  <p class="message" role="status">{{ loading() }}</p>
+} @else {
+  <p class="message">Aucune idée trouvée pour ces choix.</p>
+}

@@ -32,6 +32,30 @@ export const CastMemberSchema = z.object({
 });
 export type CastMember = z.infer<typeof CastMemberSchema>;
 
+export type Type = {
+  nameType : string ;
+   valueChoiceType: string
+  routerLink: string ;
+}
+
+export type ActivityInt = {
+ nameActivityInternal: string;
+  method: () => void;
+  routerLink: string;
+  
+}
+
+export type Category = {
+   nameCategory : string;
+   idCategory: number;
+  
+}
+
+export type Country = {
+  nameCountry: string ;
+  method : () => void;
+  routerLink : string;
+}  
 export const WatchProvidersSchema = z.object({
   results: z.object({
     FR: z

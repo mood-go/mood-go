@@ -1,0 +1,107 @@
+/* Mise en page d'une étape du parcours « activité intérieure » */
+.step-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 48px 0 64px;
+}
+
+/* --- Indicateur d'étape : texte + barres --- */
+.step-progress {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.step-label {
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: var(--fs-label);
+  font-weight: 700;
+}
+
+.step-bars {
+  display: flex;
+  gap: 8px;
+}
+
+.bar {
+  width: 56px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--divider);
+}
+
+/* Barre d'une étape atteinte */
+.bar.is-done {
+  background: var(--primary);
+}
+
+/* --- Titre et sous-titre --- */
+.step-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.step-title {
+  font-family: var(--font-display);
+  font-size: var(--fs-logo);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -1px;
+}
+
+.step-subtitle {
+  color: var(--text-secondary);
+  font-size: var(--fs-intro);
+}
+
+/* --- Grille des choix ---
+   3 colonnes : les lignes se créent toutes seules
+   selon le nombre d'éléments (3 activités, 4 types, 15 catégories…) */
+.choices {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  width: 100%;
+}
+
+.empty {
+  grid-column: 1 / -1;
+  text-align: center;
+}
+
+/* Grand écran (3 colonnes) : la carte seule sur sa ligne
+   (4e, 7e…) est placée dans la colonne du milieu */
+@media (min-width: 901px) {
+  .choices > :last-child:nth-child(3n + 1) {
+    grid-column: 2;
+  }
+}
+
+/* Tablette : 2 colonnes */
+@media (max-width: 900px) {
+  .choices {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Mobile : 1 colonne */
+@media (max-width: 600px) {
+  .step-page {
+    gap: 28px;
+    padding: 32px 0 48px;
+  }
+
+  .choices {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}

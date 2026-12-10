@@ -1,0 +1,124 @@
+/* Barre de navigation en bas des étapes */
+:host {
+  display: block;
+  width: 100%;
+}
+
+.step-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.secondary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+/* Bouton avec contour (Retour, Recommencer) */
+.nav-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 12px 24px;
+  border: 2px solid var(--border);
+  border-radius: 999px;
+  color: var(--link);
+  font-family: var(--font-display);
+  font-size: var(--fs-button);
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    border-color 0.2s,
+    color 0.2s;
+}
+
+/* Survol et focus clavier : le texte passe en blanc (maquette), l'icône suit */
+.nav-button:hover,
+.nav-button:focus-visible {
+  border-color: var(--text);
+  color: var(--text);
+}
+
+/* Lien sans href (Retour à l'étape 1) : affiché comme inactif */
+.nav-button:not([href]) {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.nav-button:not([href]):hover {
+  border-color: var(--border);
+  color: var(--link);
+}
+
+/* Bouton principal (Suivant) */
+.nav-button-primary {
+  padding: 12px 32px;
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--on-primary);
+  font-weight: 800;
+}
+
+/* Le texte reste sombre sur le fond clair (contraste) */
+.nav-button-primary:hover,
+.nav-button-primary:focus-visible {
+  border-color: var(--link);
+  background: var(--link);
+  color: var(--on-primary);
+}
+
+/* Suivant désactivé (aucune catégorie choisie) */
+button.nav-button {
+  cursor: pointer;
+}
+
+.nav-button:disabled,
+.nav-button:disabled:hover {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--on-primary);
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Icônes : le SVG sert de masque, la couleur suit le texte */
+.icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  background: currentColor;
+  mask: var(--icon) center / contain no-repeat;
+}
+
+.icon-back {
+  --icon: url('/assets/images/icon/arrow-left.svg');
+}
+
+.icon-restart {
+  --icon: url('/assets/images/icon/reload.svg');
+}
+
+.icon-next {
+  --icon: url('/assets/images/icon/arrow-right.svg');
+}
+
+/* Mobile : boutons en pleine largeur, le principal en premier */
+@media (max-width: 600px) {
+  .step-nav {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .secondary-actions {
+    flex-direction: column;
+  }
+
+  .nav-button {
+    justify-content: center;
+  }
+}

@@ -1,0 +1,25 @@
+<section class="step-page" aria-labelledby="step-title">
+  <div class="step-progress">
+    <p class="step-label">Étape {{step()}}</p>
+    <!-- Barres décoratives : le texte « Étape 4 sur 4 » donne déjà l'info -->
+    <div class="step-bars" aria-hidden="true">
+      <span class="bar is-done"></span>
+      <span class="bar is-done"></span>
+      <span class="bar is-done"></span>
+      <span class="bar is-done"></span>
+    </div>
+  </div>
+
+  <header class="step-header">
+    <h1 id="step-title" class="step-title">Envie d'évasion ? Choisis ta destination</h1>
+    <p class="step-subtitle">Un seul choix possible</p>
+  </header>
+
+  <div class="choices">
+    @for(country of countries(); track country.iso_3166_1){
+      <app-select-link [nameLink]="country.english_name" [methodLink]="methodFor(country.iso_3166_1)" [nameRouterLink]="nameRouterlink"></app-select-link>
+    }
+  </div>
+
+  <app-link-navigation-activity-internal></app-link-navigation-activity-internal>
+</section>

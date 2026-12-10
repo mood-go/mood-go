@@ -10,6 +10,7 @@ import { Filter, filterDefault } from '../models/filter.model';
 import { GenreService } from './genre.service';
 import { MAX_TMDB_PAGES } from '../utils/pagination.utils';
 
+
 @Service()
 export class MovieService {
   private readonly http = inject(HttpClient);
@@ -19,6 +20,8 @@ export class MovieService {
   readonly trendingStatus = signal<Status>('loading');
   readonly filteringStatus = signal<Status>('loading');
   readonly totalPages = signal<number>(1);
+
+  
 
   async getAllByTrending(): Promise<void> {
     this.trendingStatus.set('loading');

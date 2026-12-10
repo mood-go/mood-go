@@ -1,0 +1,27 @@
+<section class="step-page" aria-labelledby="step-title">
+  <div class="step-progress">
+    <p class="step-label">Étape {{step()}}</p>
+    <!-- Barres décoratives : le texte « Étape 1 sur 4 » donne déjà l'info -->
+    <div class="step-bars" aria-hidden="true">
+      <span class="bar is-done"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </div>
+  </div>
+
+  <header class="step-header">
+    <h1 id="step-title" class="step-title">Qu'est-ce qui te tente ?</h1>
+    <p class="step-subtitle">Un seul choix possible</p>
+  </header>
+
+  <div class="choices">
+    @for(activity of activityInternal; track $index){
+      <app-select-link [nameLink]="activity.nameActivityInternal" [methodLink]="activity.method" [nameRouterLink]="activity.routerLink"></app-select-link>
+    } @empty {
+  <p class="empty">Pas encore de sélection disponible pour ce choix. Reviens en arrière pour essayer une autre activité.</p>
+}
+  </div>
+
+  <app-link-navigation-activity-internal></app-link-navigation-activity-internal>
+</section>

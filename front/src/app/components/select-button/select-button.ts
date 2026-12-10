@@ -1,0 +1,15 @@
+import { Component, input } from '@angular/core';
+
+@Component({
+  imports: [],
+  selector: 'app-select-button',
+  styleUrl: './select-button.css',
+  templateUrl: './select-button.html',
+})
+export class SelectButton {
+
+  name = input.required<string>();
+  method = input.required<() => void>();
+  selected = input<boolean>(false);
+
+}
