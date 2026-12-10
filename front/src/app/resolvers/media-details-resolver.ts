@@ -19,14 +19,14 @@ export const mediaDetailsResolver: ResolveFn<MediaDetails> = (route: ActivatedRo
   }
 
   switch (type) {
-    case MEDIA_TYPE_SLUG.movie:
+    case MEDIA_TYPE_SLUG.movie.slug:
       return movieService.getById(id).pipe(
         catchError((error) => {
           console.error(error);
           return of(notFound);
         }),
       );
-    case MEDIA_TYPE_SLUG.tv:
+    case MEDIA_TYPE_SLUG.tv.slug:
       return tvShowService.getById(id).pipe(
         catchError((error) => {
           console.error(error);

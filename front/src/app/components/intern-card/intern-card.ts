@@ -11,5 +11,5 @@ import { MEDIA_TYPE_SLUG } from '../../utils/media-type.utils';
 })
 export class InternCard {
   media = input.required<MediaDetails>();
-  readonly routeType = computed(() => MEDIA_TYPE_SLUG[this.media().mediaType]);
+  readonly routeType = computed(() => MEDIA_TYPE_SLUG[this.media().mediaType].slug);
 }

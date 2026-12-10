@@ -1,5 +1,23 @@
-@for (media of visibleFilteredMedia(); track media.id) {
-  <app-intern-card [media]="media" />
-} @empty {
-  <h2>Votre sélection est trop précise, rien ne correspond !</h2>
+<!-- Toujours présent : le lecteur d'écran annonce le texte quand il change -->
+<p role="status" class="visually-hidden">{{ loading() ? 'Chargement des résultats…' : '' }}</p>
+
+@if (loading()) {
+  <!-- 8 fausses cartes : deux lignes de 4 sur grand écran -->
+  @for (item of [1, 2, 3, 4, 5, 6, 7, 8]; track item) {
+    <div class="skeleton" aria-hidden="true">
+      <div class="skeleton-media"></div>
+      <div class="skeleton-body">
+        <div class="skeleton-line skeleton-badge"></div>
+        <div class="skeleton-line skeleton-title"></div>
+        <div class="skeleton-line"></div>
+        <div class="skeleton-line skeleton-short"></div>
+      </div>
+    </div>
+  }
+} @else {
+  @for (media of visibleFilteredMedia(); track media.id) {
+    <app-intern-card [media]="media" />
+  } @empty {
+    <h2>Votre sélection est trop précise, rien ne correspond !</h2>
+  }
 }

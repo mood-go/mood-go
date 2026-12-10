@@ -1,7 +1,7 @@
 import { MediaDetails } from '../models/media.model';
 import { Genre } from '../models/genre.model';
 import { TvShowDetails, TvShow } from '../models/tvShow.model';
-import { getImageUrl } from '../utils/tmdb-image';
+import { getImageKind, getImageUrl } from '../utils/tmdb-image';
 import { getGenreNames } from '../utils/tmdb-genre';
 
 function getAuthor(tvShow: TvShowDetails): MediaDetails['author'] {
@@ -33,6 +33,7 @@ export function toTvShowMediaDetails(tvShow: TvShowDetails): MediaDetails {
     casting: tvShow.credits.cast.map((member) => member.name).slice(0, 3),
     rating: tvShow.vote_average,
     imageUrl: getImageUrl(tvShow),
+    imageKind: getImageKind(tvShow),
     genres: tvShow.genres.map((genre) => genre.name),
   };
 }
@@ -49,6 +50,7 @@ export function toTvShowCards(tvShow: TvShow, genres: Genre[]): MediaDetails {
     casting: null,
     rating: tvShow.vote_average,
     imageUrl: getImageUrl(tvShow),
+    imageKind: getImageKind(tvShow),
     genres: getGenreNames(tvShow.genre_ids, genres),
   };
 }
