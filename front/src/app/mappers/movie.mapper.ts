@@ -46,7 +46,7 @@ export function toMovieCards(movie: Movie, genres: Genre[]): MediaDetails {
     mediaType: 'movie',
     title: movie.title,
     author: null,
-    releaseDate: movie.release_date,
+    releaseDate: movie.release_date ?? null,
     duration: null,
     description: movie.overview,
     providerUrl: null,
