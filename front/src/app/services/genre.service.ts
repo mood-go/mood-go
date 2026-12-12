@@ -13,8 +13,10 @@ export class GenreService {
   readonly genres = signal<Genre[]>([]);
   readonly genreStatus = signal<Status>('loading');
   private readonly cache = new Map<Activity, Promise<Genre[]>>();
+  private lastActivity: Activity | null = null;
 
   async getAllGenres(activity: Activity): Promise<void> {
+    this.lastActivity = activity;
     let request = this.cache.get(activity);
 
     if (request === undefined) {
@@ -23,11 +25,21 @@ export class GenreService {
       this.cache.set(activity, request);
     }
     try {
-      this.genres.set(await request);
+      const genres = await request;
+
+      if (this.lastActivity !== activity) {
+        return;
+      }
+      this.genres.set(genres);
+
       this.genreStatus.set('success');
     } catch (e) {
       this.cache.delete(activity);
+
       console.error(e);
+      if (this.lastActivity !== activity) {
+        return;
+      }
       this.genreStatus.set('error');
     }
   }
