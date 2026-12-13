@@ -3,7 +3,7 @@ import { Status } from '../models/status.model';
 import { firstValueFrom, map, Observable } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../environments/environment';
-import { Activity, Filter, filterDefault } from '../models/filter.model';
+import { Filter, filterDefault } from '../models/filter.model';
 import {
   TvShow,
   TvShowDetailsSchema,
@@ -69,44 +69,7 @@ export class TvShowService {
         }),
       );
   }
-  async getWithFilter(filter: Filter = filterDefault): Promise<void> {
-    await this.genreService.getAllGenres('tv');
-    this.filteringStatus.set('loading');
-    try {
-      const headers = { Authorization: `Bearer ${environment.tmdbApiTokenAccess}` };
-      const params: Record<string, string | number | boolean> = {
-        sort_by: filter.sortBy,
-        page: filter.pageNumber,
-        language: 'fr-FR',
-        include_adult: false,
-      };
-      if (filter.typeGenre.length > 0) {
-        params['with_genres'] = filter.typeGenre.join(',');
-      }
-      const response = await firstValueFrom(
-        this.http.get<unknown>(`${environment.tmdbApiUrl}/discover/tv`, {
-          headers,
-          params,
-        }),
-      );
-
-      const result = TvShowResponseSchema.safeParse(response);
-
-      if (!result.success) {
-        console.error(result.error.issues);
-        throw new Error('Réponse invalide pour la liste des séries');
-      }
-      const genres = this.genreService.genres();
-      this.filtered.set(result.data.results.map((tvShow) => toTvShowCards(tvShow, genres)));
-      this.totalPages.set(Math.min(result.data.total_pages, MAX_TMDB_PAGES));
-
-      this.filteringStatus.set('success');
-    } catch (e) {
-      console.error(e);
-      this.filteringStatus.set('error');
-    }
-  }
-
+  // cumul de la recherche à l'écrit et des filtres impossible dans TMDB
   async getBySearch(search: string, page: number): Promise<void> {
     const key = `search|${search}|${page}`;
     this.lastKey = key;
@@ -152,7 +115,66 @@ export class TvShowService {
       console.error(result.error.issues);
       throw new Error('Réponse invalide pour la liste des séries');
     }
+    return result.data;
+  }
 
+  async getWithFilter(filter: Filter = filterDefault): Promise<void> {
+    const genreIds = [...filter.typeGenre].sort((a, b) => a - b).join(',');
+    const key = `filter|${filter.sortBy}|${filter.pageNumber}|${genreIds}`;
+    this.lastKey = key;
+    await this.genreService.getAllGenres('tv');
+
+    let request = this.cache.get(key);
+    if (request === undefined) {
+      this.filteringStatus.set('loading');
+      request = this.fetchWithFilter(filter);
+      this.cache.set(key, request);
+    }
+
+    try {
+      const response = await request;
+      if (this.lastKey !== key) {
+        return;
+      }
+      const genres = this.genreService.genres();
+      this.filtered.set(response.results.map((tvShow) => toTvShowCards(tvShow, genres)));
+      this.totalPages.set(Math.min(response.total_pages, MAX_TMDB_PAGES));
+
+      this.filteringStatus.set('success');
+    } catch (e) {
+      this.cache.delete(key);
+      console.error(e);
+      if (this.lastKey !== key) {
+        return;
+      }
+      this.filteringStatus.set('error');
+    }
+  }
+
+  private async fetchWithFilter(filter: Filter = filterDefault): Promise<TvShowResponse> {
+    const headers = { Authorization: `Bearer ${environment.tmdbApiTokenAccess}` };
+    const params: Record<string, string | number | boolean> = {
+      sort_by: filter.sortBy,
+      page: filter.pageNumber,
+      language: 'fr-FR',
+      include_adult: false,
+    };
+    if (filter.typeGenre.length > 0) {
+      params['with_genres'] = filter.typeGenre.join(',');
+    }
+    const response = await firstValueFrom(
+      this.http.get<unknown>(`${environment.tmdbApiUrl}/discover/tv`, {
+        headers,
+        params,
+      }),
+    );
+
+    const result = TvShowResponseSchema.safeParse(response);
+
+    if (!result.success) {
+      console.error(result.error.issues);
+      throw new Error('Réponse invalide pour la liste des séries');
+    }
     return result.data;
   }
 }
