@@ -1,0 +1,31 @@
+<article class="group-card">
+  <div class="group-card-top">
+    <span [className]="'group-avatar group-avatar--' + group().avatarColor" aria-hidden="true"
+      >S</span
+    >
+    <p class="group-members">
+      <svg
+        width="14"
+        height="14"
+        viewBox="0 0 16 16"
+        fill="none"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <circle cx="8" cy="5" r="3" stroke="currentColor" stroke-width="1.5" />
+        <path
+          d="M2.5 14c0-3 2.5-4.5 5.5-4.5s5.5 1.5 5.5 4.5"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+        />
+      </svg>
+      {{ group().membersCount }} membres
+    </p>
+  </div>
+  <h2 class="group-name">{{ group().name }}</h2>
+  <p class="group-date">
+    Créé le
+    <time [dateTime]="group().createdAt">{{ group().createdAt | date: 'longDate' }}</time>
+  </p>
+</article>

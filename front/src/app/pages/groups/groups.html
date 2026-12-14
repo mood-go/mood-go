@@ -1,151 +1,32 @@
 <section class="groups" aria-labelledby="groups-title">
-  <!-- En-tête : titre + compteur à gauche, bouton de création à droite -->
   <header class="groups-header">
     <div>
       <h1 id="groups-title" class="groups-title">Mes groupes</h1>
-      <p class="groups-count">6 groupes</p>
+      <p class="groups-count">{{ groupLength() || 0 }} groupes</p>
     </div>
 
-    <button type="button" class="create-button">
-      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">
+    <app-button text="Création d'un groupe" iconPosition="left">
+      <svg
+        icon
+        width="16"
+        height="16"
+        viewBox="0 0 16 16"
+        fill="none"
+        aria-hidden="true"
+        focusable="false"
+      >
         <path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
       </svg>
-      Création d'un groupe
-    </button>
+    </app-button>
   </header>
 
-  <!-- Liste des groupes : contenu statique, à remplacer plus tard par les vraies données -->
   <ul class="groups-list">
-    <li>
-      <article class="group-card">
-        <div class="group-card-top">
-          <span class="group-avatar group-avatar--yellow" aria-hidden="true">S</span>
-          <p class="group-members">
-            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">
-              <circle cx="8" cy="5" r="3" stroke="currentColor" stroke-width="1.5" />
-              <path d="M2.5 14c0-3 2.5-4.5 5.5-4.5s5.5 1.5 5.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
-            </svg>
-            10 membres
-          </p>
-        </div>
-        <h2 class="group-name">Sortie du 11 novembre</h2>
-        <p class="group-date">Créé le <time datetime="2026-11-06">6 novembre</time></p>
-      </article>
-    </li>
-
-    <li>
-      <article class="group-card">
-        <div class="group-card-top">
-          <span class="group-avatar group-avatar--blue" aria-hidden="true">B</span>
-          <p class="group-members">
-            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">
-              <circle cx="8" cy="5" r="3" stroke="currentColor" stroke-width="1.5" />
-              <path d="M2.5 14c0-3 2.5-4.5 5.5-4.5s5.5 1.5 5.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
-            </svg>
-            4 membres
-          </p>
-        </div>
-        <h2 class="group-name">Soirée cinéma</h2>
-        <p class="group-date">Créé le <time datetime="2026-10-20">20 octobre</time></p>
-      </article>
-    </li>
-
-    <li>
-      <article class="group-card">
-        <div class="group-card-top">
-          <span class="group-avatar group-avatar--grey" aria-hidden="true">C</span>
-          <p class="group-members">
-            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">
-              <circle cx="8" cy="5" r="3" stroke="currentColor" stroke-width="1.5" />
-              <path d="M2.5 14c0-3 2.5-4.5 5.5-4.5s5.5 1.5 5.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
-            </svg>
-            6 membres
-          </p>
-        </div>
-        <h2 class="group-name">Club lecture</h2>
-        <p class="group-date">Créé le <time datetime="2026-10-02">2 octobre</time></p>
-      </article>
-    </li>
-
-    <li>
-      <article class="group-card">
-        <div class="group-card-top">
-          <span class="group-avatar group-avatar--yellow" aria-hidden="true">D</span>
-          <p class="group-members">
-            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">
-              <circle cx="8" cy="5" r="3" stroke="currentColor" stroke-width="1.5" />
-              <path d="M2.5 14c0-3 2.5-4.5 5.5-4.5s5.5 1.5 5.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
-            </svg>
-            3 membres
-          </p>
-        </div>
-        <h2 class="group-name">Dîner du vendredi</h2>
-        <p class="group-date">Créé le <time datetime="2026-09-15">15 septembre</time></p>
-      </article>
-    </li>
-
-    <li>
-      <article class="group-card">
-        <div class="group-card-top">
-          <span class="group-avatar group-avatar--blue" aria-hidden="true">E</span>
-          <p class="group-members">
-            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">
-              <circle cx="8" cy="5" r="3" stroke="currentColor" stroke-width="1.5" />
-              <path d="M2.5 14c0-3 2.5-4.5 5.5-4.5s5.5 1.5 5.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
-            </svg>
-            8 membres
-          </p>
-        </div>
-        <h2 class="group-name">Escape game</h2>
-        <p class="group-date">Créé le <time datetime="2026-09-01">1er septembre</time></p>
-      </article>
-    </li>
-
-    <li>
-      <article class="group-card">
-        <div class="group-card-top">
-          <span class="group-avatar group-avatar--grey" aria-hidden="true">F</span>
-          <p class="group-members">
-            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">
-              <circle cx="8" cy="5" r="3" stroke="currentColor" stroke-width="1.5" />
-              <path d="M2.5 14c0-3 2.5-4.5 5.5-4.5s5.5 1.5 5.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
-            </svg>
-            5 membres
-          </p>
-        </div>
-        <h2 class="group-name">Festival d'été</h2>
-        <p class="group-date">Créé le <time datetime="2026-08-12">12 août</time></p>
-      </article>
-    </li>
+    @for (group of groups; track group.id) {
+      <li>
+        <app-groupd-card [group]="group" />
+      </li>
+    }
   </ul>
 
-  <!-- Pagination : même structure que la page favoris -->
-  <nav class="pagination" aria-label="Pagination des groupes">
-    <button type="button" class="pagination-button" aria-label="Première page">
-      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">
-        <path d="M8 4 4 8l4 4M12 4 8 8l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-      </svg>
-    </button>
-    <button type="button" class="pagination-button" aria-label="Page précédente">
-      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">
-        <path d="M10 4 6 8l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-      </svg>
-    </button>
-
-    <p class="pagination-status" aria-live="polite">
-      <span class="visually-hidden">Page </span>1<span aria-hidden="true">/</span
-      ><span class="visually-hidden"> sur </span>100
-    </p>
-
-    <button type="button" class="pagination-button" aria-label="Page suivante">
-      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">
-        <path d="m6 4 4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-      </svg>
-    </button>
-    <button type="button" class="pagination-button" aria-label="Dernière page">
-      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">
-        <path d="m4 4 4 4-4 4M8 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-      </svg>
-    </button>
-  </nav>
+  <app-pagination [currentPage]="1" [pageCount]="1"></app-pagination>
 </section>
