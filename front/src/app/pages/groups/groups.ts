@@ -1,4 +1,4 @@
-import { Component, computed } from '@angular/core';
+import { Component, computed, signal } from '@angular/core';
 import { Pagination } from '../../components/pagination/pagination';
 import { Button } from '../../components/button/button';
 import { GroupdCard } from '../../components/groupd-card/groupd-card';
@@ -54,9 +54,26 @@ export class Groups {
       createdAt: '2026-08-12',
       avatarColor: 'grey',
     },
+    {
+      id: 7,
+      name: "Festival d'été",
+      membersCount: 5,
+      createdAt: '2026-08-12',
+      avatarColor: 'grey',
+    },
   ];
 
   groupLength = computed(() => {
     return this.groups.length;
   });
+
+  readonly pageSize = 6;
+  page = signal(1);
+  pageCount = computed(() => Math.max(1, Math.ceil(this.groupLength() / this.pageSize)));
+  pageGroup = computed(() =>
+    this.groups.slice((this.page() - 1) * this.pageSize, this.page() * this.pageSize),
+  );
+  changePage(page: number) {
+    this.page.set(page);
+  }
 }

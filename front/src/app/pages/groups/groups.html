@@ -21,12 +21,12 @@
   </header>
 
   <ul class="groups-list">
-    @for (group of groups; track group.id) {
+    @for (group of pageGroup(); track group.id) {
       <li>
         <app-groupd-card [group]="group" />
       </li>
     }
   </ul>
 
-  <app-pagination [currentPage]="1" [pageCount]="1"></app-pagination>
+  <app-pagination [currentPage]="page()" [pageCount]="pageCount()" (currentPageChange)="changePage($event)"></app-pagination>
 </section>
