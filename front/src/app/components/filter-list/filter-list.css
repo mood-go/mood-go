@@ -1,3 +1,42 @@
+/* ---------- Mise en page des lignes ---------- */
+
+/* La balise <app-filter-list> empile ses 3 lignes avec un espace régulier */
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Activités à gauche, bouton « Changer de mood » à droite, alignés en bas.
+   Le bouton est en premier dans le HTML : row-reverse le renvoie à droite */
+.filter-top {
+  display: flex;
+  flex-direction: row-reverse;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* Mobile : le bouton au-dessus des activités, dans l'ordre du HTML */
+@media (max-width: 600px) {
+  .filter-top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* Tri et recherche côte à côte, alignés en bas (le tri a un label au-dessus) */
+.sort-search {
+  /* Hauteur commune au menu de tri et à la barre de recherche */
+  --sort-search-height: 3.25rem;
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px;
+}
+
 fieldset {
   display: flex;
   flex-wrap: wrap;
@@ -15,7 +54,7 @@ legend {
   font-weight: 700;
 }
 
-label {
+fieldset label {
   position: relative;
   display: flex;
   align-items: center;
@@ -30,7 +69,7 @@ label {
   line-height: 1.5;
   cursor: pointer;
 }
-input {
+fieldset input {
   position: absolute;
   margin: 0;
   appearance: none;
@@ -61,6 +100,155 @@ label:has(input:focus-visible) {
   outline-offset: var(--focus-offset);
 }
 
+#genre-choice label:hover,
+#genre-choice label:has(input:focus-visible) {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
 input:focus-visible {
   outline: none;
+}
+
+/* ---------- Liste des genres ---------- */
+
+/* Desktop : les genres passent à la ligne, comme les autres pastilles */
+.genre-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Mobile : une seule ligne qui défile horizontalement */
+@media (max-width: 600px) {
+  .genre-list {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    /* Marge intérieure : le contour de focus n'est pas coupé par le défilement */
+    padding: 6px;
+    margin: -6px;
+  }
+
+  .genre-list label {
+    flex-shrink: 0; /* la pastille garde sa largeur au lieu de s'écraser */
+    white-space: nowrap; /* « Science-Fiction » reste sur une ligne */
+  }
+}
+
+#sort-choice {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: fit-content;
+}
+
+#sort-choice label {
+  position: static;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  font-size: var(--fs-label);
+  font-weight: 700;
+  cursor: default;
+}
+
+#sort-select {
+  appearance: none;
+  height: var(--sort-search-height); /* même hauteur que la recherche */
+  padding: 0 44px 0 16px;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: var(--fs-input);
+  cursor: pointer;
+}
+
+#sort-select:hover {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+#sort-select:focus-visible {
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: var(--focus-offset);
+}
+
+#sort-choice::after {
+  content: '';
+  position: absolute;
+  right: 18px;
+  bottom: calc(var(--sort-search-height) / 2 - 4px); /* flèche centrée verticalement dans le menu */
+  width: 8px;
+  height: 8px;
+  border: solid var(--text);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+#sort-choice:has(#sort-select:hover)::after {
+  border-color: var(--on-primary);
+}
+
+/* ---------- Barre de recherche ---------- */
+
+/* Label masqué à l'écran mais lu par les lecteurs d'écran (RGAA 11.1) */
+.search__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.search__field {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 400px;
+  height: var(--sort-search-height); /* même hauteur que le tri */
+  padding: 0 20px;
+  border: 3px solid var(--border);
+  border-radius: 999px;
+  color: var(--text);
+}
+
+.search__field:hover,
+.search__field:focus-within {
+  border-color: var(--focus);
+}
+
+.search__icon {
+  flex-shrink: 0;
+}
+
+.search__input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: var(--fs-input);
+}
+
+.search__input::placeholder {
+  color: var(--text);
+  text-align: center;
+}
+
+/* Le placeholder disparaît pendant la saisie, comme sur la maquette */
+.search__input:focus::placeholder {
+  color: transparent;
+}
+
+/* Masque la croix native du navigateur : on a notre propre bouton */
+.search__input::-webkit-search-cancel-button {
+  appearance: none;
 }

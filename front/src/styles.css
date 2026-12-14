@@ -420,3 +420,39 @@ a {
   color: var(--link);
   text-decoration: none;
 }
+
+/* Texte masqué à l'écran mais lu par les lecteurs d'écran */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Skeleton : fausse pastille de genre pendant le chargement ---------- */
+
+/* Même forme qu'une pastille de genre (fieldset label de filter-list.css) */
+.genre-skeleton {
+  display: block; /* un span ignore largeur et hauteur sans ça */
+  flex-shrink: 0; /* garde sa largeur dans la ligne qui défile en mobile */
+  width: 100px;
+  height: 44px;
+  border: 2px solid var(--border); /* même contour que les vraies pastilles : visible en thème clair */
+  border-radius: 999px;
+  background: var(--surface-raised);
+  animation: skeleton-pulse 1.5s ease-in-out infinite;
+}
+
+/* Le bloc pulse doucement.
+   Coupé automatiquement par la règle « mouvements réduits » plus haut */
+@keyframes skeleton-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}

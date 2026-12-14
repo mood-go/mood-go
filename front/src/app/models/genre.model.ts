@@ -1,8 +1,12 @@
-export type Genre = {
-  id: number;
-  name: string;
-};
+import * as z from 'zod';
 
-export type GenreResponse = {
-  genres: Genre[];
-};
+export const GenreSchema = z.object({
+  id: z.number(),
+  name: z.string(),
+});
+export type Genre = z.infer<typeof GenreSchema>;
+
+export const GenreResponseSchema = z.object({
+  genres: z.array(GenreSchema),
+});
+export type GenreResponse = z.infer<typeof GenreResponseSchema>;

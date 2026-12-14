@@ -3,7 +3,7 @@
     @if (media().imageUrl; as imageUrl) {
       <img
         class="card-placeholder"
-        fill
+        [class]="'card-img--' + media().imageKind"
         sizes="(max-width: 768px) 100vw, 50vw"
         [src]="imageUrl"
         alt=""
