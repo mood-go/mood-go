@@ -38,7 +38,7 @@ Parent HTML
     </app-button>
 ```
 
-Import Button into component `.ts` file 
+Import Button into component `.ts` file
 
 ```ts
   imports: [RouterLink, Button],
@@ -47,6 +47,32 @@ Import Button into component `.ts` file
 Possible type : `ghost` `primary`
 default type `primary`
 
-Result : 
+Result :
 
 ![result](image-1.png)
+
+## Modal
+
+### How do you use
+
+Parent html
+
+```html
+<button (click)="open()">open</button> @if (isOpen()) {
+<app-modal [isOpen]="isOpen"> <h1>Hello</h1> </app-modal> }
+```
+
+Parent ts
+
+```ts
+@Component({
+  imports: [RouterLink, Modal],
+  ...
+})
+export class ClassName {
+  isOpen = signal(false);
+  open() {
+    this.isOpen.set(true)
+  }
+}
+```

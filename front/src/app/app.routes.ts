@@ -14,6 +14,7 @@ import { Login } from './pages/login/login';
 import { Favorites } from './pages/favorites/favorites';
 import { Profile } from './pages/profile/profile';
 import { Register } from './pages/register/register';
+import { PersonalCalendar } from './pages/personal-calendar/personal-calendar';
 
 export const routes: Routes = [
   { path: '', component: Home },
@@ -27,6 +28,9 @@ export const routes: Routes = [
       mediaDetails: mediaDetailsResolver,
     },
   },
+  { path: 'favoris', component: Favorites },
+  { path: 'calendrier', component: PersonalCalendar },
+  { path: 'profil', component: Profile },
   { path: 'evenement/introuvable', component: EventNotFound },
   { path: 'mentions-legales', component: LegalNotice },
   { path: 'connexion', component: Login },

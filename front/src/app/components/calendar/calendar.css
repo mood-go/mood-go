@@ -1,0 +1,178 @@
+/* ============================================================
+   Couleurs locales au calendrier
+   ============================================================ */
+:host {
+  /* Jaune illisible sur blanc (1,4:1) : primaire en clair, accent en sombre */
+  --calendar-highlight: light-dark(var(--primary), var(--accent));
+  /* --surface-raised = --surface en clair : survol invisible, on teinte la surface */
+  --calendar-hover: color-mix(in srgb, var(--primary) 10%, var(--surface));
+}
+
+/* ============================================================
+   Barre d'outils : vues, filtres, navigation
+   ============================================================ */
+
+.calendar-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  font-family: var(--font-body);
+}
+
+/* Style commun à tous les boutons de la barre */
+.calendar-toolbar button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.calendar-toolbar button:focus-visible {
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: var(--focus-offset);
+}
+
+/* --- Sélecteur de vue (Mois / Semaine / Jour) --- */
+.view-switch {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 999px; /* pilule, comme le bouton actif à l'intérieur */
+  background-color: var(--surface);
+}
+
+.view-switch button {
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-size: var(--fs-badge);
+  font-weight: 600;
+}
+
+.view-switch button:hover {
+  background-color: var(--calendar-hover);
+}
+
+/* Vue active : fond primaire */
+.view-switch button.active {
+  background-color: var(--primary);
+  color: var(--on-primary);
+}
+
+/* --- Filtres (Tout / Perso / Groupe) --- */
+.filters {
+  display: inline-flex;
+  gap: 8px;
+}
+
+.calendar-toolbar .chip {
+  padding: 5px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: var(--fs-badge);
+  font-weight: 500;
+}
+
+.chip:hover {
+  background-color: var(--calendar-hover);
+}
+
+/* Filtre actif : fond clair, texte foncé */
+.calendar-toolbar .chip.active {
+  border-color: var(--text);
+  background-color: var(--text);
+  color: var(--bg);
+  font-weight: 700;
+}
+
+.chip-icon {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* --- Navigation entre périodes --- */
+.period-nav {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-left: auto; /* pousse le bloc à droite */
+}
+
+.calendar-toolbar .nav-button {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+}
+
+.nav-button:hover {
+  background-color: var(--calendar-hover);
+}
+
+.nav-button svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Titre : largeur mini pour que les flèches ne bougent pas */
+.period-title {
+  min-width: 200px;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  font-weight: 700;
+  text-align: center;
+  text-transform: capitalize;
+}
+
+/* ============================================================
+   Mobile (≤ 600px, même point d'arrêt que styles.css)
+   ============================================================ */
+@media (max-width: 600px) {
+  /* --- Barre d'outils : une ligne par bloc, navigation en premier --- */
+  .calendar-toolbar {
+    gap: 10px;
+  }
+
+  .period-nav {
+    order: -1; /* la période passe au-dessus des boutons */
+    width: 100%;
+    margin-left: 0;
+    justify-content: space-between;
+  }
+
+  .period-title {
+    flex: 1;
+    min-width: 0; /* le titre peut rétrécir au lieu de déborder */
+  }
+
+  /* Sélecteur de vue sur toute la largeur, 3 boutons égaux */
+  .view-switch {
+    width: 100%;
+  }
+
+  .view-switch button {
+    flex: 1;
+  }
+
+  .filters {
+    flex-wrap: wrap;
+  }
+}
