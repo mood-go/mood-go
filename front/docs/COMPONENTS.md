@@ -58,9 +58,8 @@ Result :
 Parent html
 
 ```html
-<button (click)="open()">open</button> @if (isOpen()) { (<app-modal [isOpen]="isOpen">
-  <h1>Hello</h1> </app-modal
->) }
+<button (click)="open()">open</button> @if (isOpen()) {
+<app-modal [isOpen]="isOpen"> <h1>Hello</h1> </app-modal> }
 ```
 
 Parent ts
