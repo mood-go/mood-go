@@ -8,7 +8,7 @@
 
   <div class="choices">
     @for(country of countries(); track country.iso_3166_1){
-      <app-select-link [nameLink]="country.native_name" [methodLink]="methodFor(country.iso_3166_1)" [nameRouterLink]="nameRouterlink"></app-select-link>
+      <app-select-link [nameLink]="country.native_name" [methodLink]="methodFor(country.iso_3166_1)" nameRouterLink="/suggestion-film-ou-serie"></app-select-link>
     }
   </div>
 

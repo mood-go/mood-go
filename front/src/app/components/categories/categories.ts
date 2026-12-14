@@ -38,14 +38,11 @@ protected categories = computed(() =>
     if (this.choiceCategory().includes(id)) {
       this.choiceCategory.update(categories =>
         categories.filter(categoryId => categoryId !== id));
-      // Moins de 3 choix après le retrait : on remet le message de départ
-      if (this.choiceCategory().length < 3) {
-        this.messageNumberCategory.set('3 choix possibles');
-      }
     }
 
     else if (this.choiceCategory().length < 3) {
       this.choiceCategory.update(categories => [...categories, id]);
+         this.messageNumberCategory.set('3 choix possibles');
     }
     else {
       this.messageNumberCategory.set('Vous ne pouvez sélectionner que 3 catégories maximum.');

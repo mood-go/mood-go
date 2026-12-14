@@ -19,17 +19,14 @@ export class OriginCountries {
 
   private serviceCountries = inject(CountryService);
 
-  // Codes des pays proposés à l'utilisateur
+
   private readonly shownCountryCodes = ['US', 'FR', 'GB', 'JP', 'ES', 'IN', 'IT', 'DE', 'TR', 'CA', 'MX', 'BR'];
 
-  // Liste des pays TMDB réduite aux pays proposés.
-  // Se recalcule quand TMDB a répondu.
+  
   protected countries = computed(() =>
     this.serviceCountries.countries().filter(country => this.shownCountryCodes.includes(country.iso_3166_1))
   );
-  protected nameRouterlink = "/suggestion-film-ou-serie"
-
-
+  
 
   constructor() {
     this.serviceCountries.getCountries();

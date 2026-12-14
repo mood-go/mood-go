@@ -1,8 +1,8 @@
 import { computed, inject, Service, signal } from '@angular/core';
 import { environment } from '../../environments/environment';
 import { firstValueFrom } from 'rxjs';
-import { MovieResponse, Movie } from '../models/movie.model';
-import { TvShowResponse, TvShow } from '../models/tvShow.model';
+import { Movie, MovieResponseSchema } from '../models/movie.model';
+import { TvShow, TvShowResponseSchema } from '../models/tvShow.model';
 import { HttpClient } from '@angular/common/http';
 import { activityInternal } from '../models/model-serviceStep';
 
@@ -29,16 +29,21 @@ export class ServiceStep {
     };
 
     const response = await firstValueFrom(
-      this.http.get<MovieResponse>(`${environment.tmdbApiUrl}/discover/movie`, { headers, params }),
+      this.http.get<unknown>(`${environment.tmdbApiUrl}/discover/movie`, { headers, params }),
     );
-if(response){
-    const randomIndex = Math.floor(Math.random() * response.results.length);
 
-    const reponsesugestion = response.results[randomIndex] ?? null;
+    const result = MovieResponseSchema.safeParse(response);
+    if (result.error) {
+      console.error(result.error.issues);
+      throw new Error('Impossible de récupérer les films');
+    }
+
+    const randomIndex = Math.floor(Math.random() * result.data.results.length);
+
+    const reponsesugestion = result.data.results[randomIndex] ?? null;
 
     this.suggestion.set(reponsesugestion);
   }
-}
 
   async suggestionTv(): Promise<void> {
     const headers = {
@@ -51,19 +56,24 @@ if(response){
     };
 
     const response = await firstValueFrom(
-      this.http.get<TvShowResponse>(`${environment.tmdbApiUrl}/discover/tv`, {
+      this.http.get<unknown>(`${environment.tmdbApiUrl}/discover/tv`, {
         headers,
         params,
       }),
     );
-   if(response){
-    const randomIndex = Math.floor(Math.random() * response.results.length);
 
-    const reponsesugestion = response.results[randomIndex] ?? null;
+    const result = TvShowResponseSchema.safeParse(response);
+    if (result.error) {
+      console.error(result.error.issues);
+      throw new Error('Impossible de récupérer les séries');
+    }
+
+    const randomIndex = Math.floor(Math.random() * result.data.results.length);
+
+    const reponsesugestion = result.data.results[randomIndex] ?? null;
 
     this.suggestion.set(reponsesugestion);
   }
-}
 
   async suggestionActivityInternal(): Promise<void> {
     try {

@@ -1,7 +1,5 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { ServiceStep } from '../../services/service-step.service';
-import { MovieResponse, Movie } from '../../models/movie.model';
-import { TvShow, TvShowResponse } from '../../models/tvShow.model';
 import { RouterLink } from '@angular/router';
 import { DecimalPipe } from '@angular/common';
 import { getImageUrl } from '../../utils/tmdb-image';

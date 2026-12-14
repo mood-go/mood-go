@@ -4,6 +4,9 @@ import { SelectLink } from '../select-link/select-link';
 import { ActivityInt } from '../../models/movieAndTvShow.model'
 import { LinkNavigationActivityInternal } from '../link-navigation-activity-internal/link-navigation-activity-internal';
 import { StepProgress } from '../step-progress/step-progress';
+import { activityInternal } from '../../models/model-serviceStep';
+import { string } from 'zod';
+
 @Component({
   imports: [StepProgress, SelectLink, LinkNavigationActivityInternal],
   selector: 'app-activity-internal',
@@ -17,49 +20,39 @@ export class ActivityInternal {
 
 
   constructor() {
-       // Nouveau parcours : on efface les choix du parcours précédent
-  this.serviceStep.choiceType.set('');
-  this.serviceStep.choiceCategory.set([]);
-  this.serviceStep.choiceCountry.set('');
-  this.serviceStep.suggestion.set(null);
-  this.serviceStep.messageError.set('');
-  this.serviceStep.loading.set('Chargement en cours');
+    // Nouveau parcours : on efface les choix du parcours précédent
+    this.serviceStep.choiceType.set('');
+    this.serviceStep.choiceCategory.set([]);
+    this.serviceStep.choiceCountry.set('');
+    this.serviceStep.suggestion.set(null);
+    this.serviceStep.messageError.set('');
+    this.serviceStep.loading.set('Chargement en cours');
   }
   activityInternal: ActivityInt[] = [
     {
       nameActivityInternal: 'Livre',
-      method: this.choiceBook.bind(this),
+      nameChoiceActivityInternal: 'book',
+
       routerLink: '/types'
     },
     {
       nameActivityInternal: 'Film',
-      method: this.choiceMovie.bind(this),
+      nameChoiceActivityInternal: 'movie',
       routerLink: '/types'
     },
     {
       nameActivityInternal: 'Série',
-      method: this.choiceTv.bind(this),
+      nameChoiceActivityInternal: 'tv',
       routerLink: '/types'
     }
   ];
-  choiceBook() {
-    this.choiceActivityInternal.set('book');
+
+  methodChoiceActivityInternal(namechoice: activityInternal ): void {
+    this.choiceActivityInternal.set(namechoice);
   }
 
-
-  choiceMovie() {
-    this.choiceActivityInternal.set('movie');
-  }
-
-
-  choiceTv() {
-    this.choiceActivityInternal.set('tv');
-  }
-
-
-
-
-  
-  
+  methodFor(namechoice: activityInternal): () => void {
+  return () => this.methodChoiceActivityInternal(namechoice);
+}
 
 }
