@@ -12,6 +12,9 @@ describe('SelectButton', () => {
 
     fixture = TestBed.createComponent(SelectButton);
     component = fixture.componentInstance;
+    // Inputs obligatoires du composant
+    fixture.componentRef.setInput('name', 'Action');
+    fixture.componentRef.setInput('method', () => {});
     await fixture.whenStable();
   });
 

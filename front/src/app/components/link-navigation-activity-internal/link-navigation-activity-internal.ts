@@ -1,7 +1,10 @@
-import { Component, signal, input, inject } from '@angular/core';
+import { Component, inject, input, output, computed } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { ServiceStep } from '../../services/service-step.service';
 import { Button } from '../button/button';
+import { Location } from '@angular/common';
+import { Router } from '@angular/router';
+import { ServiceStep } from '../../services/service-step.service';
+
 
 @Component({
   imports: [RouterLink, Button],
@@ -10,17 +13,23 @@ import { Button } from '../button/button';
   templateUrl: './link-navigation-activity-internal.html',
 })
 export class LinkNavigationActivityInternal {
-  private serviceStep = inject(ServiceStep);
-  step = this.serviceStep.step;
-  page = this.serviceStep.page;
-  numberPages = this.serviceStep.numberPages;
-  choiceCategory = this.serviceStep.choiceCategory;
-  linkBack = signal<string>('Retour');
-  linkStartOver = signal<string>('Recommencer');
-  linkNext = signal<string>('Suivant');
-  routerLinkTypes = "/types"
-  routerLinkCategories = "/categories"
-  routerLinkOriginCountries = "/pays-origine"
-  routerLinkActivityInternal = "/activite-interieure-f-s-b"
-  routerLinkSuggestion = "/suggestion-film-ou-serie"
+ private location = inject(Location);
+ private router = inject(Router);
+ private serviceStep = inject (ServiceStep)
+ canGoBack = input(true);
+ nextLink = input<string>();
+ canGoNext = input<boolean>(true);
+ startOverLink = '';
+
+ goBack(): void {
+   this.location.back();
+ }
+
+ 
+protected startOver(): void {
+  this.router.navigate([this.startOverLink], { replaceUrl: true });
+}
+
+ 
+
 }

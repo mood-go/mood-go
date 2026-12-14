@@ -6,8 +6,9 @@ import { Category } from '../../models/movieAndTvShow.model';
 import { LinkNavigationActivityInternal } from '../link-navigation-activity-internal/link-navigation-activity-internal';
 import { GenreService } from '../../services/genre.service';
 
+import { StepProgress } from '../step-progress/step-progress';
 @Component({
-  imports: [SelectButton, LinkNavigationActivityInternal],
+  imports: [StepProgress, SelectButton, LinkNavigationActivityInternal],
   selector: 'app-categories',
   styleUrl: './categories.css',
   templateUrl: './categories.html',
@@ -15,9 +16,6 @@ import { GenreService } from '../../services/genre.service';
 export class Categories {
 
   private serviceStep = inject(ServiceStep);
-  step = this.serviceStep.step;
-  numberPages = this.serviceStep.numberPages;
-  page = this.serviceStep.page
   messageNumberCategory = signal<string>('3 choix possibles')
   private choiceActivityInternal = this.serviceStep.choiceActivityInternal;
   private choiceCategory = this.serviceStep.choiceCategory;
@@ -30,9 +28,6 @@ protected categories = computed(() =>
  
 
   constructor() {
-    this.page.set(2);
-    this.step.set(`${this.page() + 1} sur ${this.numberPages().length}`);
-    this.page.set(3);
     this.loadCategories();
   }
 

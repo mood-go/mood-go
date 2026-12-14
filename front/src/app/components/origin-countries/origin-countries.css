@@ -9,38 +9,6 @@
   padding: 48px 0 64px;
 }
 
-/* --- Indicateur d'étape : texte + barres --- */
-.step-progress {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-}
-
-.step-label {
-  color: var(--text);
-  font-family: var(--font-display);
-  font-size: var(--fs-label);
-  font-weight: 700;
-}
-
-.step-bars {
-  display: flex;
-  gap: 8px;
-}
-
-.bar {
-  width: 56px;
-  height: 5px;
-  border-radius: 999px;
-  background: var(--divider);
-}
-
-/* Barre d'une étape atteinte */
-.bar.is-done {
-  background: var(--primary);
-}
-
 /* --- Titre et sous-titre --- */
 .step-header {
   display: flex;

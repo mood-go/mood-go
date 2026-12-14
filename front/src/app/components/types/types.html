@@ -1,14 +1,5 @@
 <section class="step-page" aria-labelledby="step-title">
-  <div class="step-progress">
-    <p class="step-label">Étape {{step()}}</p>
-    <!-- Barres décoratives : le texte « Étape 2 sur 4 » donne déjà l'info -->
-    <div class="step-bars" aria-hidden="true">
-      <span class="bar is-done"></span>
-      <span class="bar is-done"></span>
-      <span class="bar"></span>
-      <span class="bar"></span>
-    </div>
-  </div>
+  <app-step-progress [current]="2" [total]="4" />
 
   <header class="step-header">
     <h1 id="step-title" class="step-title">Plutôt tendance ou plutôt pépite ?</h1>
@@ -21,5 +12,5 @@
     }
   </div>
 
-  <app-link-navigation-activity-internal></app-link-navigation-activity-internal>
+  <app-link-navigation-activity-internal />
 </section>

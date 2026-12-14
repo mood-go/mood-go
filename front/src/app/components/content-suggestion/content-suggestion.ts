@@ -51,9 +51,12 @@ export class ContentSuggestion {
 
   }
 
+    // Bouton « Autre idée » de la page suggestion : relance une recherche
   otherSuggestionActivityInternal() {
     this.serviceStep.suggestionActivityInternal();
   }
+
+
 
 
 }

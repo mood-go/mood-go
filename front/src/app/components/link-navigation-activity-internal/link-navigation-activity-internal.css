@@ -122,3 +122,7 @@ button.nav-button {
     justify-content: center;
   }
 }
+
+app-button[inert] {
+  opacity: 0.5;
+}

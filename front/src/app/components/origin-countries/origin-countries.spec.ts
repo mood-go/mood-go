@@ -1,4 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { OriginCountries } from './origin-countries';
 
 describe('OriginCountries', () => {
@@ -8,6 +11,7 @@ describe('OriginCountries', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [OriginCountries],
+      providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()],
     }).compileComponents();
 
     fixture = TestBed.createComponent(OriginCountries);

@@ -1,4 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { LinkNavigationActivityInternal } from './link-navigation-activity-internal';
 
 describe('LinkNavigationActivityInternal', () => {
@@ -8,6 +11,7 @@ describe('LinkNavigationActivityInternal', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [LinkNavigationActivityInternal],
+      providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()],
     }).compileComponents();
 
     fixture = TestBed.createComponent(LinkNavigationActivityInternal);

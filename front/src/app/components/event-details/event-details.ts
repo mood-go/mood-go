@@ -1,7 +1,8 @@
-import { Component, input, viewChild } from '@angular/core';
+import { Component, input, viewChild, inject, computed } from '@angular/core';
 import { MediaDetails } from '../../models/media.model';
 import { RouterLink } from '@angular/router';
 import { ContentSuggestion } from '../content-suggestion/content-suggestion';
+import { ServiceStep } from '../../services/service-step.service';
 
 @Component({
   imports: [RouterLink],
@@ -11,9 +12,18 @@ import { ContentSuggestion } from '../content-suggestion/content-suggestion';
 })
 export class EventDetails {
   mediaDetails = input.required<MediaDetails>();
-     readonly otherSuggestionActivityInternal = viewChild.required(ContentSuggestion);
+   private serviceStep = inject(ServiceStep);
 
-  otherSuggestion(): void {
-    this.otherSuggestionActivityInternal().otherSuggestionActivityInternal();
-  }
+
+  protected fromSuggestion = computed(() => {
+    const suggestion = this.serviceStep.suggestion();
+
+    // Pas de suggestion (arrivée depuis une liste ou page rafraîchie)
+    if (suggestion === null) {
+      return false;
+    }
+
+    // L'id TMDB est un nombre, celui de la fiche une chaîne : on les compare en texte
+    return String(suggestion.id) === this.mediaDetails().id;
+  });
 }

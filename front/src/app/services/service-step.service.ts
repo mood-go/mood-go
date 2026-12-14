@@ -13,9 +13,6 @@ export class ServiceStep {
   choiceType = signal<string>('');
   choiceCategory = signal<number[]>([]);
   choiceCountry = signal<string>('');
-  step = signal<string>('');
-  numberPages = computed(() => [1, 2, 3, 4]);
-  page = signal<number>(0)
   loading = signal<string>('Chargement en cours');
   messageError = signal<string>('');
   suggestion = signal<Movie | TvShow | null>(null);

@@ -3,8 +3,9 @@ import { ServiceStep } from '../../services/service-step.service';
 import { SelectLink } from '../select-link/select-link';
 import { ActivityInt } from '../../models/movieAndTvShow.model'
 import { LinkNavigationActivityInternal } from '../link-navigation-activity-internal/link-navigation-activity-internal';
+import { StepProgress } from '../step-progress/step-progress';
 @Component({
-  imports: [SelectLink, LinkNavigationActivityInternal],
+  imports: [StepProgress, SelectLink, LinkNavigationActivityInternal],
   selector: 'app-activity-internal',
   styleUrl: './activity-internal.css',
   templateUrl: './activity-internal.html',
@@ -12,16 +13,17 @@ import { LinkNavigationActivityInternal } from '../link-navigation-activity-inte
 export class ActivityInternal {
 
   private serviceStep = inject(ServiceStep);
-  protected step = this.serviceStep.step;
-  numberPages = this.serviceStep.numberPages;
-  page = this.serviceStep.page
   private choiceActivityInternal = this.serviceStep.choiceActivityInternal;
 
 
   constructor() {
-    this.page.set(0);
-    this.step.set(`${this.page() + 1} sur ${this.numberPages().length}`);
-    this.page.set(1);
+       // Nouveau parcours : on efface les choix du parcours précédent
+  this.serviceStep.choiceType.set('');
+  this.serviceStep.choiceCategory.set([]);
+  this.serviceStep.choiceCountry.set('');
+  this.serviceStep.suggestion.set(null);
+  this.serviceStep.messageError.set('');
+  this.serviceStep.loading.set('Chargement en cours');
   }
   activityInternal: ActivityInt[] = [
     {
@@ -55,5 +57,9 @@ export class ActivityInternal {
   }
 
 
+
+
+  
+  
 
 }

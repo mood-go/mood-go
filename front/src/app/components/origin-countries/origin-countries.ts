@@ -5,8 +5,9 @@ import { SelectLink } from '../select-link/select-link';
 import { LinkNavigationActivityInternal } from '../link-navigation-activity-internal/link-navigation-activity-internal';
 import { CountryService } from '../../services/countries.service';
 
+import { StepProgress } from '../step-progress/step-progress';
 @Component({
-  imports: [SelectLink, LinkNavigationActivityInternal],
+  imports: [StepProgress, SelectLink, LinkNavigationActivityInternal],
   selector: 'app-origin-countries',
   styleUrl: './origin-countries.css',
   templateUrl: './origin-countries.html',
@@ -15,10 +16,7 @@ export class OriginCountries {
 
   private service = inject(ServiceStep);
   private choiceCountry = this.service.choiceCountry;
-  protected step = this.service.step;
 
-  numberPages = this.service.numberPages;
-  page = this.service.page
   private serviceCountries = inject(CountryService);
 
   // Codes des pays proposés à l'utilisateur
@@ -35,9 +33,6 @@ export class OriginCountries {
 
   constructor() {
     this.serviceCountries.getCountries();
-    this.page.set(3);
-    this.step.set(`${this.page() + 1} sur ${this.numberPages().length}`);
-    this.page.set(4);
   }
 
   methodFor(nameChoiceCountry: string): () => void {
