@@ -20,34 +20,10 @@ export class MovieService {
   private readonly http = inject(HttpClient);
   private readonly genreService = inject(GenreService);
   readonly filtered = signal<MediaDetails[]>([]);
-  readonly trending = signal<Movie[]>([]);
-  readonly trendingStatus = signal<Status>('loading');
   readonly filteringStatus = signal<Status>('loading');
   readonly totalPages = signal<number>(1);
   private readonly cache = new Map<string, Promise<MovieResponse>>();
   private lastKey: string | null = null;
-
-  async getAllByTrending(): Promise<void> {
-    this.trendingStatus.set('loading');
-    try {
-      const headers = { Authorization: `Bearer ${environment.tmdbApiTokenAccess}` };
-      const response = await firstValueFrom(
-        this.http.get<unknown>(`${environment.tmdbApiUrl}/trending/movie/day?language=fr-FR`, {
-          headers,
-        }),
-      );
-      const result = MovieResponseSchema.safeParse(response);
-      if (result.error) {
-        console.error(result.error.issues);
-        throw new Error(`Impossible de récuperer les films populaire`);
-      }
-      this.trending.set(result.data.results);
-      this.trendingStatus.set('success');
-    } catch (e) {
-      console.error(e);
-      this.trendingStatus.set('error');
-    }
-  }
 
   getById(id: string): Observable<MediaDetails> {
     const headers = { Authorization: `Bearer ${environment.tmdbApiTokenAccess}` };

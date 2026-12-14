@@ -19,35 +19,11 @@ import { MAX_TMDB_PAGES } from '../utils/pagination.utils';
 export class TvShowService {
   private readonly genreService = inject(GenreService);
   private readonly http = inject(HttpClient);
-  readonly trending = signal<TvShow[]>([]);
   readonly filtered = signal<MediaDetails[]>([]);
   readonly totalPages = signal<number>(1);
   readonly filteringStatus = signal<Status>('loading');
-  readonly trendingStatus = signal<Status>('loading');
   private readonly cache = new Map<string, Promise<TvShowResponse>>();
   private lastKey: string | null = null;
-
-  async getAllByTrending(): Promise<void> {
-    this.trendingStatus.set('loading');
-    try {
-      const headers = { Authorization: `Bearer ${environment.tmdbApiTokenAccess}` };
-      const response = await firstValueFrom(
-        this.http.get<unknown>(`${environment.tmdbApiUrl}/trending/tv/day?language=fr-FR`, {
-          headers,
-        }),
-      );
-      const result = TvShowResponseSchema.safeParse(response);
-      if (!result.success) {
-        console.error(result.error.issues);
-        throw new Error('Réponse invalide pour les séries populaires');
-      }
-      this.trending.set(result.data.results);
-      this.trendingStatus.set('success');
-    } catch (e) {
-      console.error(e);
-      this.trendingStatus.set('error');
-    }
-  }
 
   getById(id: string): Observable<MediaDetails> {
     const headers = { Authorization: `Bearer ${environment.tmdbApiTokenAccess}` };
