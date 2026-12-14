@@ -393,7 +393,9 @@ body {
 main {
   padding: 0 var(--page-margin);
 }
-
+.main {
+  min-height: calc(100vh - 150px);
+}
 h1 {
   font-size: 3.125rem;
   font-weight: 500;

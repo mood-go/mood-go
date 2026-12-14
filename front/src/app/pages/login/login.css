@@ -1,0 +1,238 @@
+/* ---------- Mise en page : image à gauche, formulaire à droite ---------- */
+.login {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  align-items: center;
+  gap: 3.375rem;
+  max-width: 1085px;
+  margin: 0 auto;
+  padding: 3rem 0;
+}
+
+.login__image {
+  width: 100%;
+  border-radius: 1.5rem;
+}
+
+.login__title {
+  font-size: var(--fs-h1);
+  font-weight: 800;
+}
+
+.login__intro {
+  margin: 0.75rem 0 1rem;
+  color: var(--text-secondary);
+}
+
+/* ---------- Champs ---------- */
+.field {
+  margin-bottom: 1.5rem;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: var(--fs-label);
+  font-weight: 700;
+}
+
+.field__input {
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--surface);
+  font-size: var(--fs-input);
+}
+
+/* :user-invalid = champ invalide, mais seulement après une saisie ou un envoi */
+.field__input:user-invalid {
+  border-color: var(--error);
+}
+
+.field__error {
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.375rem;
+  color: var(--error);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+/* Le message apparaît quand le champ du même bloc est invalide */
+.field:has(:user-invalid) .field__error {
+  display: flex;
+}
+
+.field__error::before {
+  content: '';
+  flex-shrink: 0;
+  width: 1rem;
+  height: 1rem;
+  background: currentColor;
+  mask: url('/assets/images/icon/error.svg') center / contain no-repeat;
+}
+
+/* ---------- Œil du mot de passe ---------- */
+.field__password {
+  position: relative;
+}
+
+/* Place pour l'œil : le texte saisi ne passe pas dessous */
+.field__password .field__input {
+  padding-right: 3.5rem;
+}
+
+/* Edge ajoute son propre œil : on le masque pour ne pas en avoir deux */
+.field__password .field__input::-ms-reveal {
+  display: none;
+}
+
+.field__eye {
+  position: absolute;
+  top: 50%;
+  right: 0.25rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.5rem;
+  transform: translateY(-50%);
+}
+
+.field__eye-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  background: currentColor;
+  mask: url('/assets/images/icon/eye-close.svg') center / contain no-repeat;
+}
+
+.openEye {
+  mask-image: url('/assets/images/icon/eye-detail.svg');
+}
+
+/* ---------- Boutons ----------
+   Côte à côte, ou l'un sous l'autre si la place manque */
+.login__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.login__submit {
+  flex: 1 1 12rem;
+  min-height: 3.25rem;
+  padding: 0.75rem 1rem;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--on-primary);
+  font-family: var(--font-body);
+  font-size: var(--fs-button);
+  font-weight: 700;
+}
+
+/* Même survol que le bouton primaire du site */
+.login__submit:hover {
+  border-color: var(--text);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.login__google {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3.25rem;
+  padding: 0.5rem;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: #333333;
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+/* ---------- Inscription ---------- */
+.login__signup {
+  margin-top: 1rem;
+  color: var(--text-secondary);
+  font-size: 1.125rem;
+  text-align: center;
+}
+
+.login__signup a {
+  display: block;
+  width: fit-content;
+  margin: 1rem auto 0;
+  font-size: 1.375rem;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+/* Survol et clavier : couleur plus contrastée et soulignement épaissi */
+.login__signup a:hover,
+.login__signup a:focus-visible {
+  color: var(--text);
+  text-decoration-thickness: 3px;
+}
+
+/* ---------- Mobile : une seule colonne ---------- */
+@media (max-width: 768px) {
+  .login {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+    padding: 0 0 2rem;
+  }
+
+  .login__intro {
+    display: none;
+  }
+
+  .login__title {
+    margin-bottom: 1rem;
+  }
+
+  .login__actions {
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .login__submit,
+  .login__google {
+    flex: none;
+  }
+
+  .login__google {
+    font-size: 0.9375rem;
+  }
+
+  .login__signup {
+    margin-top: 3rem;
+    font-size: 1rem;
+  }
+
+  .login__signup a {
+    display: inline;
+    font-size: inherit;
+  }
+}
+
+/* ---------- Mode contraste élevé Windows : les fonds disparaissent ---------- */
+@media (forced-colors: active) {
+  .login__submit,
+  .login__google {
+    border-color: ButtonText;
+  }
+
+  .field__eye-icon,
+  .field__error::before {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
+}

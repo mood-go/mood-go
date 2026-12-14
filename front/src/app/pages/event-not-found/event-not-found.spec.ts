@@ -32,7 +32,9 @@ describe('EventNotFound', () => {
   });
 
   it('should link to the list and the home page', () => {
-    const links = Array.from(element.querySelectorAll('a')).map((link) => link.getAttribute('href'));
-    expect(links).toEqual(['/film-series', '/']);
+    const links = Array.from(element.querySelectorAll('a')).map((link) =>
+      link.getAttribute('href'),
+    );
+    expect(links).toEqual(['/activites-interieures', '/']);
   });
 });
