@@ -1,1 +1,70 @@
-<p>login works!</p>
+<div class="login">
+  <picture>
+    <source
+      media="(max-width: 768px)"
+      srcset="/assets/images/login/login-mobile.webp"
+      width="355"
+      height="219"
+    />
+    <img
+      class="login__image"
+      src="/assets/images/login/login-desktop.webp"
+      width="620"
+      height="520"
+      alt="Moodgo : Un mood. Une idée. Go."
+    />
+  </picture>
+
+  <section class="login__content" aria-labelledby="login-title">
+    <h1 id="login-title" class="login__title">Connexion</h1>
+    <p class="login__intro">Retrouve tes favoris, tes groupes et ton calendrier.</p>
+
+    <form>
+      <div class="field">
+        <label for="email">Email *</label>
+        <input id="email" class="field__input" type="email" autocomplete="email" required />
+        <p class="field__error">Erreur : un email valide est obligatoire</p>
+      </div>
+
+      <div class="field">
+        <label for="password">Mot de passe *</label>
+        <div class="field__password">
+          <input
+            id="password"
+            class="field__input"
+            [type]="isMdpHidden() ? 'password' : 'text'"
+            autocomplete="current-password"
+            required
+          />
+          <button
+            (click)="togglePassword()"
+            [attr.aria-pressed]="!isMdpHidden()"
+            type="button"
+            class="field__eye"
+            aria-label="Afficher le mot de passe"
+          >
+            <span
+              [class.openEye]="!isMdpHidden()"
+              class="field__eye-icon"
+              aria-hidden="true"
+            ></span>
+          </button>
+        </div>
+        <p class="field__error">Erreur : le mot de passe est obligatoire</p>
+      </div>
+      <div class="login__actions">
+        <button type="submit" class="login__submit">Se connecter</button>
+        <!-- A developper -->
+        <button type="button" class="login__google">
+          <img src="/assets/images/icon/google.svg" width="20" height="20" alt="" />
+          Connexion avec Google
+        </button>
+      </div>
+    </form>
+
+    <p class="login__signup">
+      Pas encore de compte ?
+      <a routerLink="/inscription">S’inscrire</a>
+    </p>
+  </section>
+</div>
