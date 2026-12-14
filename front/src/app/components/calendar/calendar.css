@@ -1,0 +1,137 @@
+/* ============================================================
+   Calendrier — vue mois (maquette)
+   Le DOM est généré par angular-calendar (composants enfants) :
+   ::ng-deep est nécessaire pour l'atteindre depuis ce composant.
+   :host le limite à app-calendar, sans fuite dans le reste de l'appli.
+   ============================================================ */
+
+/* Conteneur : on retire le fond blanc de la librairie */
+:host ::ng-deep .cal-month-view {
+  background-color: transparent;
+  font-family: var(--font-body);
+}
+
+/* --- En-tête des jours (Lun., Mar., ...) --- */
+:host ::ng-deep .cal-month-view .cal-header {
+  gap: 6px;
+  margin-bottom: 4px;
+  text-align: left;
+}
+
+:host ::ng-deep .cal-month-view .cal-header .cal-cell {
+  padding: 8px 10px;
+  color: var(--text-secondary);
+  font-size: var(--fs-badge);
+  font-weight: 600;
+}
+
+/* Pas de fond au survol de l'en-tête */
+:host ::ng-deep .cal-month-view .cal-header .cal-cell:hover {
+  background-color: transparent;
+}
+
+/* --- Grille : on remplace les bordures par des espaces --- */
+:host ::ng-deep .cal-month-view .cal-days {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border: 0;
+}
+
+:host ::ng-deep .cal-month-view .cal-days .cal-cell-row {
+  gap: 6px;
+  border-bottom: 0;
+}
+
+/* Pas de fond gris sur la ligne survolée */
+:host ::ng-deep .cal-month-view .cal-cell-row:hover {
+  background-color: transparent;
+}
+
+/* --- Cases des jours --- */
+:host ::ng-deep .cal-month-view .cal-day-cell {
+  min-height: 140px;
+  padding: 18px 16px;
+  border: 0;
+  border-radius: 10px;
+  background-color: var(--surface);
+  color: var(--text);
+}
+
+/* Les bordures droites de la librairie sont retirées */
+:host ::ng-deep .cal-month-view .cal-day-cell:not(:last-child) {
+  border-right: 0;
+}
+
+/* Survol et jour ouvert : léger éclaircissement */
+:host ::ng-deep .cal-month-view .cal-cell-row .cal-cell:hover,
+:host ::ng-deep .cal-month-view .cal-cell.cal-has-events.cal-open {
+  background-color: var(--surface-raised);
+}
+
+/* Aujourd'hui : même fond que les autres cases, contour accent */
+:host ::ng-deep .cal-month-view .cal-day-cell.cal-today {
+  background-color: var(--surface);
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+/* Jours du mois précédent / suivant : masqués mais la place reste */
+:host ::ng-deep .cal-month-view .cal-day-cell.cal-out-month {
+  visibility: hidden;
+}
+
+/* --- Numéro du jour : en haut à gauche --- */
+:host ::ng-deep .cal-month-view .cal-cell-top {
+  flex: 0 0 auto;
+  min-height: 0;
+}
+
+:host ::ng-deep .cal-month-view .cal-day-number {
+  float: none;
+  display: block;
+  margin: 0 0 10px;
+  opacity: 1;
+  color: var(--text);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+/* La librairie grossit le jour courant et colore le week-end : on annule */
+:host ::ng-deep .cal-month-view .cal-day-cell.cal-today .cal-day-number {
+  font-size: 0.875rem;
+}
+
+:host ::ng-deep .cal-month-view .cal-day-cell.cal-weekend .cal-day-number {
+  color: var(--text);
+}
+
+/* Badge « nombre d'événements » de la librairie : inutile ici */
+:host ::ng-deep .cal-month-view .cal-day-badge {
+  display: none;
+}
+
+/* --- Événements : pastille jaune --- */
+:host ::ng-deep .cal-month-view .cal-events {
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  margin: 0;
+  line-height: 1.4;
+}
+
+:host ::ng-deep .cal-month-view .cal-event {
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background-color: var(--accent);
+  color: var(--on-accent);
+  font-size: var(--fs-badge);
+  font-weight: 700;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}

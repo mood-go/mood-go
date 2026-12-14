@@ -15,7 +15,7 @@
 >
   Next
 </button>
-<h3>{{ viewDate | calendarDate: view + 'ViewTitle' : 'en' }}</h3>
+<h3>{{ viewDate | calendarDate: view + 'ViewTitle' }}</h3>
 <button (click)="setView(CalendarView.Month)" [class.active]="view === CalendarView.Month">
   Month
 </button>

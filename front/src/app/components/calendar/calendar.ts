@@ -30,10 +30,13 @@ import { adapterFactory } from 'angular-calendar/date-adapters/date-fns';
       useFactory: adapterFactory,
     }),
   ],
+  styleUrl: './calendar.css',
   selector: 'app-calendar',
   templateUrl: './calendar.html',
 })
 export class Calendar {
+
+
   readonly CalendarView = CalendarView;
   view: CalendarView = CalendarView.Month;
   activeDayIsOpen = true;
