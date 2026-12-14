@@ -1,7 +1,7 @@
 @if (suggestion(); as result) {
   <!-- Les films ont title / release_date, les séries name / first_air_date -->
   @let title = 'title' in result ? result.title : result.name;
-  @let date = 'release_date' in result ? result.release_date : result.first_air_date;
+  @let date = 'title' in result ? result.release_date : result.first_air_date;
 
   <article class="suggestion" aria-labelledby="suggestion-title">
     <img class="poster" [src]="posterUrl()" [alt]="'Affiche de ' + title" width="500" height="750" />
