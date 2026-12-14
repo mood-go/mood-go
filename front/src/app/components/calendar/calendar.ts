@@ -17,7 +17,6 @@ import { adapterFactory } from 'angular-calendar/date-adapters/date-fns';
 @Component({
   imports: [
     CalendarPreviousViewDirective,
-    CalendarTodayDirective,
     CalendarNextViewDirective,
     CalendarMonthViewComponent,
     CalendarWeekViewComponent,
