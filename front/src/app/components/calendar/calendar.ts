@@ -3,7 +3,6 @@ import {
   DateAdapter,
   provideCalendar,
   CalendarPreviousViewDirective,
-  CalendarTodayDirective,
   CalendarNextViewDirective,
   CalendarMonthViewComponent,
   CalendarWeekViewComponent,
@@ -11,8 +10,10 @@ import {
   CalendarEvent,
   CalendarView,
   CalendarDatePipe,
+  CalendarDateFormatter,
 } from 'angular-calendar';
 import { adapterFactory } from 'angular-calendar/date-adapters/date-fns';
+import { FrenchCalendarDateFormatter } from './calendar-date-formatter';
 
 @Component({
   imports: [
@@ -24,18 +25,19 @@ import { adapterFactory } from 'angular-calendar/date-adapters/date-fns';
     CalendarDatePipe,
   ],
   providers: [
-    provideCalendar({
-      provide: DateAdapter,
-      useFactory: adapterFactory,
-    }),
+    provideCalendar(
+      {
+        provide: DateAdapter,
+        useFactory: adapterFactory,
+      },
+    ),
+    { provide: CalendarDateFormatter , useClass: FrenchCalendarDateFormatter },
   ],
   styleUrl: './calendar.css',
   selector: 'app-calendar',
   templateUrl: './calendar.html',
 })
 export class Calendar {
-
-
   readonly CalendarView = CalendarView;
   view: CalendarView = CalendarView.Month;
   activeDayIsOpen = true;

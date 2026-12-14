@@ -1,5 +1,4 @@
-<div class="calendar-toolbar" style="margin-top: 50px;">
-  <!-- Choix de la vue : Mois / Semaine / Jour -->
+<div class="calendar-toolbar">
   <div class="view-switch" role="group" aria-label="Vue du calendrier">
     <button
       type="button"
@@ -27,7 +26,6 @@
     </button>
   </div>
 
-  <!-- Filtres : HTML statique, la logique de filtre reste à brancher -->
   <div class="filters" role="group" aria-label="Filtrer les événements">
     <button type="button" class="chip" aria-pressed="false">Tout</button>
     <button type="button" class="chip active" aria-pressed="true">
@@ -47,8 +45,6 @@
       Groupe
     </button>
   </div>
-
-  <!-- Navigation : précédent / titre / suivant -->
   <div class="period-nav">
     <button
       type="button"
@@ -63,7 +59,9 @@
         <path d="M15 6l-6 6 6 6" />
       </svg>
     </button>
-    <h3 class="period-title">{{ viewDate | calendarDate: view + 'ViewTitle' }}</h3>
+    <h2 class="period-title" aria-live="polite">
+      {{ viewDate | calendarDate: view + 'ViewTitle' }}
+    </h2>
     <button
       type="button"
       class="nav-button"

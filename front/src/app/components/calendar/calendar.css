@@ -1,4 +1,14 @@
 /* ============================================================
+   Couleurs locales au calendrier
+   ============================================================ */
+:host {
+  /* Jaune illisible sur blanc (1,4:1) : primaire en clair, accent en sombre */
+  --calendar-highlight: light-dark(var(--primary), var(--accent));
+  /* --surface-raised = --surface en clair : survol invisible, on teinte la surface */
+  --calendar-hover: color-mix(in srgb, var(--primary) 10%, var(--surface));
+}
+
+/* ============================================================
    Barre d'outils : vues, filtres, navigation
    ============================================================ */
 
@@ -47,7 +57,7 @@
 }
 
 .view-switch button:hover {
-  background-color: var(--surface-raised);
+  background-color: var(--calendar-hover);
 }
 
 /* Vue active : fond primaire */
@@ -71,7 +81,7 @@
 }
 
 .chip:hover {
-  background-color: var(--surface-raised);
+  background-color: var(--calendar-hover);
 }
 
 /* Filtre actif : fond clair, texte foncé */
@@ -108,7 +118,7 @@
 }
 
 .nav-button:hover {
-  background-color: var(--surface-raised);
+  background-color: var(--calendar-hover);
 }
 
 .nav-button svg {
@@ -133,316 +143,36 @@
 }
 
 /* ============================================================
-   Calendrier — vue mois (maquette)
-   Le DOM est généré par angular-calendar (composants enfants) :
-   ::ng-deep est nécessaire pour l'atteindre depuis ce composant.
-   :host le limite à app-calendar, sans fuite dans le reste de l'appli.
+   Mobile (≤ 600px, même point d'arrêt que styles.css)
    ============================================================ */
+@media (max-width: 600px) {
+  /* --- Barre d'outils : une ligne par bloc, navigation en premier --- */
+  .calendar-toolbar {
+    gap: 10px;
+  }
 
-/* Conteneur : on retire le fond blanc de la librairie */
-:host ::ng-deep .cal-month-view {
-  background-color: transparent;
-  font-family: var(--font-body);
-}
+  .period-nav {
+    order: -1; /* la période passe au-dessus des boutons */
+    width: 100%;
+    margin-left: 0;
+    justify-content: space-between;
+  }
 
-/* --- En-tête des jours (Lun., Mar., ...) --- */
-:host ::ng-deep .cal-month-view .cal-header {
-  gap: 6px;
-  margin-bottom: 4px;
-  text-align: left;
-}
+  .period-title {
+    flex: 1;
+    min-width: 0; /* le titre peut rétrécir au lieu de déborder */
+  }
 
-:host ::ng-deep .cal-month-view .cal-header .cal-cell {
-  padding: 8px 10px;
-  color: var(--text-secondary);
-  font-size: var(--fs-badge);
-  font-weight: 600;
-}
+  /* Sélecteur de vue sur toute la largeur, 3 boutons égaux */
+  .view-switch {
+    width: 100%;
+  }
 
-/* Pas de fond au survol de l'en-tête */
-:host ::ng-deep .cal-month-view .cal-header .cal-cell:hover {
-  background-color: transparent;
-}
+  .view-switch button {
+    flex: 1;
+  }
 
-/* --- Grille : on remplace les bordures par des espaces --- */
-:host ::ng-deep .cal-month-view .cal-days {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  border: 0;
-}
-
-:host ::ng-deep .cal-month-view .cal-days .cal-cell-row {
-  gap: 6px;
-  border-bottom: 0;
-}
-
-/* Pas de fond gris sur la ligne survolée */
-:host ::ng-deep .cal-month-view .cal-cell-row:hover {
-  background-color: transparent;
-}
-
-/* --- Cases des jours --- */
-:host ::ng-deep .cal-month-view .cal-day-cell {
-  min-height: 140px;
-  padding: 18px 16px;
-  border: 0;
-  border-radius: 10px;
-  background-color: var(--surface);
-  color: var(--text);
-}
-
-/* Les bordures droites de la librairie sont retirées */
-:host ::ng-deep .cal-month-view .cal-day-cell:not(:last-child) {
-  border-right: 0;
-}
-
-/* Survol et jour ouvert : léger éclaircissement */
-:host ::ng-deep .cal-month-view .cal-cell-row .cal-cell:hover,
-:host ::ng-deep .cal-month-view .cal-cell.cal-has-events.cal-open {
-  background-color: var(--surface-raised);
-}
-
-/* Aujourd'hui : même fond que les autres cases, contour accent */
-:host ::ng-deep .cal-month-view .cal-day-cell.cal-today {
-  background-color: var(--surface);
-  outline: 2px solid var(--accent);
-  outline-offset: -2px;
-}
-
-/* Jours du mois précédent / suivant : masqués mais la place reste */
-:host ::ng-deep .cal-month-view .cal-day-cell.cal-out-month {
-  visibility: hidden;
-}
-
-/* --- Numéro du jour : en haut à gauche --- */
-:host ::ng-deep .cal-month-view .cal-cell-top {
-  flex: 0 0 auto;
-  min-height: 0;
-}
-
-:host ::ng-deep .cal-month-view .cal-day-number {
-  float: none;
-  display: block;
-  margin: 0 0 10px;
-  opacity: 1;
-  color: var(--text);
-  font-size: 0.875rem;
-  font-weight: 600;
-}
-
-/* La librairie grossit le jour courant et colore le week-end : on annule */
-:host ::ng-deep .cal-month-view .cal-day-cell.cal-today .cal-day-number {
-  font-size: 0.875rem;
-}
-
-:host ::ng-deep .cal-month-view .cal-day-cell.cal-weekend .cal-day-number {
-  color: var(--text);
-}
-
-/* Badge « nombre d'événements » de la librairie : inutile ici */
-:host ::ng-deep .cal-month-view .cal-day-badge {
-  display: none;
-}
-
-/* --- Événements : pastille jaune --- */
-:host ::ng-deep .cal-month-view .cal-events {
-  flex: 0 0 auto;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 4px;
-  margin: 0;
-  line-height: 1.4;
-}
-
-:host ::ng-deep .cal-month-view .cal-event {
-  width: auto;
-  height: auto;
-  margin: 0;
-  padding: 4px 8px;
-  border-radius: 6px;
-  background-color: var(--accent);
-  color: var(--on-accent);
-  font-size: var(--fs-badge);
-  font-weight: 700;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-
-/* ============================================================
-   Calendrier — vues semaine et jour (maquette)
-   La vue jour réutilise le DOM de la vue semaine (.cal-week-view),
-   donc ces règles valent pour les deux.
-   ============================================================ */
-
-/* --- Conteneur : carte arrondie --- */
-:host ::ng-deep .cal-week-view {
-  overflow: hidden;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background-color: var(--surface);
-  color: var(--text);
-  font-family: var(--font-body);
-}
-
-/* --- En-tête des jours (Lun. 9, Mar. 10, ...) --- */
-:host ::ng-deep .cal-week-view .cal-day-headers {
-  padding-left: 70px; /* aligne avec la colonne des heures */
-  border: 0;
-  border-bottom: 1px solid var(--divider);
-}
-
-:host ::ng-deep .cal-week-view .cal-day-headers .cal-header {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 12px 8px;
-  border: 0;
-  border-left: 1px solid var(--divider);
-  background-color: transparent;
-}
-
-/* Le <br> de la librairie empêche le nom et le numéro d'être sur la même ligne */
-:host ::ng-deep .cal-week-view .cal-day-headers .cal-header br {
-  display: none;
-}
-
-/* Nom du jour */
-:host ::ng-deep .cal-week-view .cal-day-headers .cal-header b {
-  color: var(--text-secondary);
-  font-size: var(--fs-badge);
-  font-weight: 500;
-  text-transform: capitalize; /* « lundi » → « Lundi » */
-}
-
-/* Numéro du jour */
-:host ::ng-deep .cal-week-view .cal-day-headers span {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 26px;
-  height: 26px;
-  padding: 0 8px; /* le texte peut être plus long que « 14 » (ex. « déc. 14 ») */
-  border-radius: 999px; /* rond si court, pilule si long : jamais d'ovale */
-  opacity: 1;
-  white-space: nowrap;
-  color: var(--text);
-  font-size: 0.875rem;
-  font-weight: 700;
-}
-
-/* Aujourd'hui : numéro dans une pastille primaire */
-:host ::ng-deep .cal-week-view .cal-header.cal-today {
-  background-color: transparent;
-}
-
-:host ::ng-deep .cal-week-view .cal-header.cal-today span {
-  background-color: var(--primary);
-  color: var(--on-primary);
-}
-
-/* La librairie colore le week-end en rouge : on annule */
-:host ::ng-deep .cal-week-view .cal-header.cal-weekend span {
-  color: var(--text);
-}
-
-/* Survol de l'en-tête et focus clavier */
-:host ::ng-deep .cal-week-view .cal-day-headers .cal-header:hover {
-  background-color: var(--surface-raised);
-}
-
-:host ::ng-deep .cal-week-view .cal-day-headers .cal-header:focus-visible {
-  outline: var(--focus-width) solid var(--focus);
-  outline-offset: calc(var(--focus-width) * -1);
-}
-
-/* --- Zone « toute la journée » --- */
-:host ::ng-deep .cal-week-view .cal-all-day-events {
-  border-color: var(--divider);
-}
-
-/* --- Grille des heures --- */
-:host ::ng-deep .cal-week-view .cal-time-events {
-  border: 0;
-}
-
-:host ::ng-deep .cal-week-view .cal-day-column {
-  border-left-color: var(--divider);
-}
-
-/* Pas de rayures une heure sur deux */
-:host ::ng-deep .cal-week-view .cal-hour-odd {
-  background-color: transparent;
-}
-
-/* Filet plein à chaque heure, rien à la demi-heure */
-:host ::ng-deep .cal-week-view .cal-hour:not(:last-child) .cal-hour-segment,
-:host ::ng-deep .cal-week-view .cal-hour:last-child :not(:last-child) .cal-hour-segment {
-  border-bottom: 0;
-}
-
-:host ::ng-deep .cal-week-view .cal-hour:not(:last-child) {
-  border-bottom: 1px solid var(--divider);
-}
-
-/* Survol d'un créneau */
-:host
-  ::ng-deep
-  .cal-week-view
-  .cal-time-events
-  .cal-day-columns:not(.cal-resize-active)
-  .cal-hour-segment:hover {
-  background-color: var(--surface-raised);
-}
-
-/* Libellés des heures : petits, alignés à droite */
-:host ::ng-deep .cal-week-view .cal-time {
-  padding: 0 12px 0 0;
-  color: var(--text-secondary);
-  font-size: 0.6875rem;
-  font-weight: 600;
-  text-align: right;
-}
-
-/* --- Événements : pastille jaune --- */
-:host ::ng-deep .cal-week-view .cal-time-events .cal-event,
-:host ::ng-deep .cal-week-view .cal-all-day-events .cal-event {
-  padding: 6px 10px;
-  border: 0;
-  border-radius: 6px;
-  background-color: var(--accent);
-  color: var(--on-accent);
-  font-size: var(--fs-badge);
-  font-weight: 700;
-  line-height: 1.4;
-  white-space: normal;
-}
-
-:host ::ng-deep .cal-week-view .cal-event:focus-visible {
-  outline: var(--focus-width) solid var(--focus);
-  outline-offset: 2px;
-}
-
-/* --- Ligne de l'heure actuelle : trait accent avec un point --- */
-:host ::ng-deep .cal-week-view .cal-current-time-marker {
-  height: 2px;
-  background-color: var(--accent);
-}
-
-:host ::ng-deep .cal-week-view .cal-current-time-marker::before {
-  content: '';
-  position: absolute;
-  top: -3px;
-  left: -4px;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background-color: var(--accent);
-}
-
-/* --- Vue jour : un peu d'air autour de la grille --- */
-:host ::ng-deep .cal-day-view .cal-week-view {
-  padding: 12px 12px 12px 0;
+  .filters {
+    flex-wrap: wrap;
+  }
 }

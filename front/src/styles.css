@@ -6,6 +6,8 @@
 
 /* Styles de la librairie angular-calendar (grille, cellules, en-têtes) */
 @import '../node_modules/angular-calendar/css/angular-calendar.css';
+/* Surcharges de la librairie pour app-calendar (après la librairie pour passer devant) */
+@import './styles/calendar.css';
 
 /* Sora — latin-ext */
 @font-face {
