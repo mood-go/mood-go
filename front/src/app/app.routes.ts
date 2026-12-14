@@ -25,8 +25,8 @@ import { Profile } from './pages/profile/profile';
 export const routes: Routes = [
   { path: '', component: Home },
   { path: 'events', component: EventList },
-  { path: 'activites-interieur', component: InternActivity },
-  {path: 'activites-exterieures', component: EventList},
+  { path: 'activites-interieures', component: InternActivity },
+  { path: 'activites-exterieures', component: EventList },
   {
     path: 'evenement/details/:type/:id',
     component: PageDetails,

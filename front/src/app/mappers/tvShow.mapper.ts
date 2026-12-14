@@ -43,7 +43,7 @@ export function toTvShowCards(tvShow: TvShow, genres: Genre[]): MediaDetails {
     mediaType: 'tv',
     title: tvShow.name,
     author: null,
-    releaseDate: tvShow.first_air_date,
+    releaseDate: tvShow.first_air_date ?? null,
     duration: null,
     description: tvShow.overview,
     providerUrl: null,

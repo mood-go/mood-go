@@ -42,6 +42,7 @@ export class FilterList {
   protected toggleGenre(id: number, checked: boolean) {
     if (checked) {
       this.filter.update((el) => ({ ...el, typeGenre: [...el.typeGenre, id], pageNumber: 1 }));
+      this.search.set('');
     } else {
       this.filter.update((el) => ({
         ...el,
@@ -72,11 +73,17 @@ export class FilterList {
       return;
     }
     this.filter.update((el) => ({ ...el, sortBy: chosen.value, pageNumber: 1 }));
+    this.search.set('');
   }
 
   onSubmit(value: string): void {
     this.search.set(value);
-    this.filter.update((el) => ({ ...el, pageNumber: 1 }));
+    this.filter.update((el) => ({
+      ...el,
+      sortBy: filterDefault.sortBy,
+      typeGenre: [],
+      pageNumber: 1,
+    }));
   }
 
   private applyFilter() {

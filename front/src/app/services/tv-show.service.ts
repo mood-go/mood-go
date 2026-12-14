@@ -31,6 +31,7 @@ export class TvShowService {
       );
       const result = TvShowResponseSchema.safeParse(response);
       if (!result.success) {
+        console.error(result.error.issues);
         throw new Error('Réponse invalide pour les séries populaires');
       }
       this.trending.set(result.data.results);
@@ -64,6 +65,7 @@ export class TvShowService {
 
       const result = TvShowResponseSchema.safeParse(response);
       if (!result.success) {
+        console.error(result.error.issues);
         throw new Error('Réponse invalide pour la liste des séries');
       }
       const genres = this.genreService.genres();
@@ -90,6 +92,7 @@ export class TvShowService {
         map((response) => {
           const result = TvShowDetailsSchema.safeParse(response);
           if (!result.success) {
+            console.error(result.error.issues);
             throw new Error(`Réponse invalide pour la série ${id}`);
           }
           return toTvShowMediaDetails(result.data);
@@ -109,6 +112,7 @@ export class TvShowService {
       );
       const result = TvShowResponseSchema.safeParse(response);
       if (!result.success) {
+        console.error(result.error.issues);
         throw new Error('Réponse invalide pour la liste des séries');
       }
 

@@ -34,6 +34,7 @@ export class MovieService {
       );
       const result = MovieResponseSchema.safeParse(response);
       if (result.error) {
+        console.error(result.error.issues);
         throw new Error(`Impossible de récuperer les films populaire`);
       }
       this.trending.set(result.data.results);
@@ -66,6 +67,7 @@ export class MovieService {
       );
       const result = MovieResponseSchema.safeParse(response);
       if (result.error) {
+        console.error(result.error.issues);
         throw new Error('Réponse invalide pour la liste des films');
       }
       const genres = this.genreService.genres();
@@ -91,6 +93,7 @@ export class MovieService {
         map((response) => {
           const result = MovieDetailsSchema.safeParse(response);
           if (result.error) {
+            console.error(result.error.issues);
             throw new Error(`Réponse invalide pour le film ${id}`);
           }
           return toMovieMediaDetails(result.data);
@@ -114,6 +117,7 @@ export class MovieService {
 
       const result = MovieResponseSchema.safeParse(response);
       if (result.error) {
+        console.error(result.error.issues);
         throw new Error('Réponse invalide pour la liste des films');
       }
       const genres = this.genreService.genres();
