@@ -4,6 +4,9 @@
    Sombre : Piste D · Couleurs 11 « Sombre · Soleil »
    ============================================================ */
 
+/* Styles de la librairie angular-calendar (grille, cellules, en-têtes) */
+@import '../node_modules/angular-calendar/css/angular-calendar.css';
+
 /* Sora — latin-ext */
 @font-face {
   font-family: 'Sora';

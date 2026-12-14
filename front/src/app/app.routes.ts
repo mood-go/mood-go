@@ -13,12 +13,13 @@ import { EventNotFound } from './pages/event-not-found/event-not-found';
 import { Login } from './pages/login/login';
 import { Favorites } from './pages/favorites/favorites';
 import { Profile } from './pages/profile/profile';
+import { PersonalCalendar } from './pages/personal-calendar/personal-calendar';
 
 export const routes: Routes = [
   { path: '', component: Home },
   { path: 'events', component: EventList },
   { path: 'activites-interieur', component: InternActivity },
-  {path: 'activites-exterieures', component: EventList},
+  { path: 'activites-exterieures', component: EventList },
   {
     path: 'evenement/details/:type/:id',
     component: PageDetails,
@@ -27,6 +28,7 @@ export const routes: Routes = [
     },
   },
   { path: 'favoris', component: Favorites },
+  { path: 'calendrier', component: PersonalCalendar },
   { path: 'profil', component: Profile },
   { path: 'evenement/introuvable', component: EventNotFound },
   { path: 'film-series', component: InternActivity },
@@ -37,5 +39,4 @@ export const routes: Routes = [
   { path: 'accessibilite', component: Accessibility },
   { path: 'page-introuvable', component: NotFound },
   { path: '**', component: NotFound },
-  
 ];
