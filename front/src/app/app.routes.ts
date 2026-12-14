@@ -13,6 +13,7 @@ import { EventNotFound } from './pages/event-not-found/event-not-found';
 import { Login } from './pages/login/login';
 import { Favorites } from './pages/favorites/favorites';
 import { Profile } from './pages/profile/profile';
+import { Register } from './pages/register/register';
 
 export const routes: Routes = [
   { path: '', component: Home },
@@ -26,12 +27,12 @@ export const routes: Routes = [
       mediaDetails: mediaDetailsResolver,
     },
   },
-  { path: 'favoris', component: Favorites },
-  { path: 'profil', component: Profile },
   { path: 'evenement/introuvable', component: EventNotFound },
-  { path: 'film-series', component: InternActivity },
   { path: 'mentions-legales', component: LegalNotice },
   { path: 'connexion', component: Login },
+  { path: 'inscription', component: Register },
+  { path: 'favoris', component: Favorites },
+  { path: 'profil', component: Profile },
   { path: 'cgu', component: GeneralTermsOfUse },
   { path: 'confidentialite', component: Confidentiality },
   { path: 'accessibilite', component: Accessibility },
