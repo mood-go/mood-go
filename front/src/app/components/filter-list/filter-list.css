@@ -100,6 +100,7 @@ label:has(input:focus-visible) {
   outline-offset: var(--focus-offset);
 }
 
+#activity-choice label:hover,
 #genre-choice label:hover,
 #genre-choice label:has(input:focus-visible) {
   border-color: var(--primary);

@@ -4,7 +4,14 @@
 <header class="header">
   <a class="logo" routerLink="/" aria-label="Moodgo, retour à l'accueil">
     <!-- Logo en SVG inline : ses couleurs suivent les variables du thème -->
-    <svg class="logo-icon" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true" focusable="false">
+    <svg
+      class="logo-icon"
+      width="44"
+      height="44"
+      viewBox="0 0 44 44"
+      aria-hidden="true"
+      focusable="false"
+    >
       <rect class="logo-bg" width="44" height="44" rx="10.56" />
       <g class="logo-stroke logo-letters">
         <circle cx="11.7" cy="14.08" r="4.93" />
@@ -41,12 +48,14 @@
           @if (isDirectoriesOpen()) {
             <ul id="directories-list" class="dropdown-list">
               <li>
-                <a routerLink="activites-interieur" (click)="closeDirectories()"
+                <a routerLink="activites-interieures" (click)="closeDirectories()"
                   >Activités intérieures</a
                 >
               </li>
               <li>
-                <a routerLink="activites-exterieures" (click)="closeDirectories()">Activités extérieures</a>
+                <a routerLink="activites-exterieures" (click)="closeDirectories()"
+                  >Activités extérieures</a
+                >
               </li>
             </ul>
           }
@@ -95,7 +104,9 @@
           <a #loginLink routerLink="" (click)="closeMenu()">Se connecter</a>
           <p id="directories-title">Annuaires</p>
           <ul aria-labelledby="directories-title">
-            <li><a routerLink="" (click)="closeMenu()">Activités intérieures</a></li>
+            <li>
+              <a routerLink="activites-interieures" (click)="closeMenu()">Activités intérieures</a>
+            </li>
             <li><a routerLink="" (click)="closeMenu()">Activités extérieures</a></li>
           </ul>
         </div>

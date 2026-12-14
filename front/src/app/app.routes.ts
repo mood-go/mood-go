@@ -18,7 +18,7 @@ import { PersonalCalendar } from './pages/personal-calendar/personal-calendar';
 export const routes: Routes = [
   { path: '', component: Home },
   { path: 'events', component: EventList },
-  { path: 'activites-interieur', component: InternActivity },
+  { path: 'activites-interieures', component: InternActivity },
   { path: 'activites-exterieures', component: EventList },
   {
     path: 'evenement/details/:type/:id',
