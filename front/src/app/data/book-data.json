@@ -1,0 +1,832 @@
+{
+  "kind": "books#volumes",
+  "totalItems": 539,
+  "items": [
+    {
+      "kind": "books#volume",
+      "id": "z-D7DwAAQBAJ",
+      "etag": "c2llZUD9lpk",
+      "selfLink": "https://www.googleapis.com/books/v1/volumes/z-D7DwAAQBAJ",
+      "volumeInfo": {
+        "title": "Dune - Tome 5 Les Hérétiques de Dune",
+        "authors": ["Frank Herbert"],
+        "publisher": "Robert Laffont",
+        "publishedDate": "2020-09-24",
+        "description": "Le chef-d'œuvre absolu de la science-fiction, adapté au cinéma par Denis Villeneuve. Leto II, le Tyran, l'Empereur-Dieu, est mort depuis des milliers d'années, mais son souvenir est dans toutes les mémoires. Sa disparition a entraîné la Grande Famine et la Dispersion de l'humanité à travers les univers. Pourtant ces désordres ont assuré la survie de l'humanité conformément aux plans du Tyran; et ses Prêtres en tirent argument pour justifier leurs ambitions. Mais la Révérende Mère Taraza sait bien que le pouvoir vient de l'Epice, source de la prescience. La planète Dune, devenue Rakis, restera-t-elle le centre de toutes les intrigues alors que le Bene Tleilax a appris à produire l'Epice sans le secours des vers géants ? Les forces qui se mesurent dans l'ombre sont à l'affût du moindre signe.",
+        "industryIdentifiers": [
+          {
+            "type": "ISBN_13",
+            "identifier": "9782221127520"
+          },
+          {
+            "type": "ISBN_10",
+            "identifier": "2221127528"
+          }
+        ],
+        "readingModes": {
+          "text": true,
+          "image": true
+        },
+        "pageCount": 587,
+        "printType": "BOOK",
+        "categories": ["Fiction"],
+        "maturityRating": "NOT_MATURE",
+        "allowAnonLogging": true,
+        "contentVersion": "1.2.2.0.preview.3",
+        "panelizationSummary": {
+          "containsEpubBubbles": false,
+          "containsImageBubbles": false
+        },
+        "imageLinks": {
+          "smallThumbnail": "http://books.google.com/books/content?id=z-D7DwAAQBAJ&printsec=frontcover&img=1&zoom=5&edge=curl&source=gbs_api",
+          "thumbnail": "http://books.google.com/books/content?id=z-D7DwAAQBAJ&printsec=frontcover&img=1&zoom=1&edge=curl&source=gbs_api"
+        },
+        "language": "fr",
+        "previewLink": "http://books.google.fr/books?id=z-D7DwAAQBAJ&printsec=frontcover&dq=dune&hl=&cd=1&source=gbs_api",
+        "infoLink": "https://play.google.com/store/books/details?id=z-D7DwAAQBAJ&source=gbs_api",
+        "canonicalVolumeLink": "https://play.google.com/store/books/details?id=z-D7DwAAQBAJ"
+      },
+      "saleInfo": {
+        "country": "FR",
+        "saleability": "FOR_SALE",
+        "isEbook": true,
+        "listPrice": {
+          "amount": 10.99,
+          "currencyCode": "EUR"
+        },
+        "retailPrice": {
+          "amount": 10.99,
+          "currencyCode": "EUR"
+        },
+        "buyLink": "https://play.google.com/store/books/details?id=z-D7DwAAQBAJ&rdid=book-z-D7DwAAQBAJ&rdot=1&source=gbs_api",
+        "offers": [
+          {
+            "finskyOfferType": 1,
+            "listPrice": {
+              "amountInMicros": 10990000,
+              "currencyCode": "EUR"
+            },
+            "retailPrice": {
+              "amountInMicros": 10990000,
+              "currencyCode": "EUR"
+            },
+            "giftable": true
+          }
+        ]
+      },
+      "accessInfo": {
+        "country": "FR",
+        "viewability": "PARTIAL",
+        "embeddable": true,
+        "publicDomain": false,
+        "textToSpeechPermission": "ALLOWED",
+        "epub": {
+          "isAvailable": true,
+          "acsTokenLink": "http://books.google.fr/books/download/Dune_Tome_5_Les_H%C3%A9r%C3%A9tiques_de_Dune-sample-epub.acsm?id=z-D7DwAAQBAJ&format=epub&output=acs4_fulfillment_token&dl_type=sample&source=gbs_api"
+        },
+        "pdf": {
+          "isAvailable": true,
+          "acsTokenLink": "http://books.google.fr/books/download/Dune_Tome_5_Les_H%C3%A9r%C3%A9tiques_de_Dune-sample-pdf.acsm?id=z-D7DwAAQBAJ&format=pdf&output=acs4_fulfillment_token&dl_type=sample&source=gbs_api"
+        },
+        "webReaderLink": "http://play.google.com/books/reader?id=z-D7DwAAQBAJ&hl=&source=gbs_api",
+        "accessViewStatus": "SAMPLE",
+        "quoteSharingAllowed": false
+      },
+      "searchInfo": {
+        "textSnippet": "Le chef-d&#39;œuvre absolu de la science-fiction, adapté au cinéma par Denis Villeneuve."
+      }
+    },
+    {
+      "kind": "books#volume",
+      "id": "GnwFAQAAIAAJ",
+      "etag": "cKS97VLcoz4",
+      "selfLink": "https://www.googleapis.com/books/v1/volumes/GnwFAQAAIAAJ",
+      "volumeInfo": {
+        "title": "Chapterhouse, Dune",
+        "authors": ["Frank Herbert"],
+        "publisher": "Putnam Publishing Group",
+        "publishedDate": "1985",
+        "description": "Science fiction-roman.",
+        "industryIdentifiers": [
+          {
+            "type": "OTHER",
+            "identifier": "STANFORD:36105003952665"
+          }
+        ],
+        "readingModes": {
+          "text": false,
+          "image": false
+        },
+        "pageCount": 472,
+        "printType": "BOOK",
+        "categories": ["Fiction"],
+        "maturityRating": "NOT_MATURE",
+        "allowAnonLogging": false,
+        "contentVersion": "0.6.1.0.preview.0",
+        "panelizationSummary": {
+          "containsEpubBubbles": false,
+          "containsImageBubbles": false
+        },
+        "imageLinks": {
+          "smallThumbnail": "http://books.google.com/books/content?id=GnwFAQAAIAAJ&printsec=frontcover&img=1&zoom=5&source=gbs_api",
+          "thumbnail": "http://books.google.com/books/content?id=GnwFAQAAIAAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api"
+        },
+        "language": "en",
+        "previewLink": "http://books.google.fr/books?id=GnwFAQAAIAAJ&q=dune&dq=dune&hl=&cd=2&source=gbs_api",
+        "infoLink": "http://books.google.fr/books?id=GnwFAQAAIAAJ&dq=dune&hl=&source=gbs_api",
+        "canonicalVolumeLink": "https://books.google.com/books/about/Chapterhouse_Dune.html?hl=&id=GnwFAQAAIAAJ"
+      },
+      "saleInfo": {
+        "country": "FR",
+        "saleability": "NOT_FOR_SALE",
+        "isEbook": false
+      },
+      "accessInfo": {
+        "country": "FR",
+        "viewability": "NO_PAGES",
+        "embeddable": false,
+        "publicDomain": false,
+        "textToSpeechPermission": "ALLOWED",
+        "epub": {
+          "isAvailable": false
+        },
+        "pdf": {
+          "isAvailable": false
+        },
+        "webReaderLink": "http://play.google.com/books/reader?id=GnwFAQAAIAAJ&hl=&source=gbs_api",
+        "accessViewStatus": "NONE",
+        "quoteSharingAllowed": false
+      },
+      "searchInfo": {
+        "textSnippet": "Science fiction-roman."
+      }
+    },
+    {
+      "kind": "books#volume",
+      "id": "2aKNEAAAQBAJ",
+      "etag": "1xmhbxJxj6U",
+      "selfLink": "https://www.googleapis.com/books/v1/volumes/2aKNEAAAQBAJ",
+      "volumeInfo": {
+        "title": "Dune",
+        "authors": ["Frank Herbert"],
+        "publisher": "National Geographic Books",
+        "publishedDate": "1999-10-01",
+        "description": "NOW A MAJOR MOTION PICTURE directed by Denis Villeneuve, starring Timothée Chalamet, Zendaya, Jason Momoa, Rebecca Ferguson, Oscar Isaac, Josh Brolin, Stellan Skarsgård, Dave Bautista, David Dastmalchian, Stephen McKinley Henderson, Chang Chen, Sharon Duncan-Brewster, Charlotte Rampling, and Javier Bardem. Frank Herbert’s epic masterpiece—a triumph of the imagination and the bestselling science fiction novel of all time. Set on the desert planet Arrakis, Dune is the story of the boy Paul Atreides, heir to a noble family tasked with ruling an inhospitable world where the only thing of value is the “spice” melange, a drug capable of extending life and enhancing consciousness. Coveted across the known universe, melange is a prize worth killing for.... When House Atreides is betrayed, the destruction of Paul’s family will set the boy on a journey toward a destiny greater than he could ever have imagined. And as he evolves into the mysterious man known as Muad’Dib, he will bring to fruition humankind’s most ancient and unattainable dream. A stunning blend of adventure and mysticism, environmentalism and politics, Dune won the first Nebula Award, shared the Hugo Award, and formed the basis of what is undoubtedly the grandest epic in science fiction.",
+        "industryIdentifiers": [
+          {
+            "type": "ISBN_13",
+            "identifier": "9780441005901"
+          },
+          {
+            "type": "ISBN_10",
+            "identifier": "044100590X"
+          }
+        ],
+        "readingModes": {
+          "text": true,
+          "image": false
+        },
+        "pageCount": 0,
+        "printType": "BOOK",
+        "categories": ["Fiction"],
+        "maturityRating": "NOT_MATURE",
+        "allowAnonLogging": false,
+        "contentVersion": "preview-1.0.0",
+        "panelizationSummary": {
+          "containsEpubBubbles": false,
+          "containsImageBubbles": false
+        },
+        "imageLinks": {
+          "smallThumbnail": "http://books.google.com/books/content?id=2aKNEAAAQBAJ&printsec=frontcover&img=1&zoom=5&source=gbs_api",
+          "thumbnail": "http://books.google.com/books/content?id=2aKNEAAAQBAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api"
+        },
+        "language": "en",
+        "previewLink": "http://books.google.fr/books?id=2aKNEAAAQBAJ&dq=dune&hl=&cd=3&source=gbs_api",
+        "infoLink": "http://books.google.fr/books?id=2aKNEAAAQBAJ&dq=dune&hl=&source=gbs_api",
+        "canonicalVolumeLink": "https://books.google.com/books/about/Dune.html?hl=&id=2aKNEAAAQBAJ"
+      },
+      "saleInfo": {
+        "country": "FR",
+        "saleability": "NOT_FOR_SALE",
+        "isEbook": false
+      },
+      "accessInfo": {
+        "country": "FR",
+        "viewability": "NO_PAGES",
+        "embeddable": false,
+        "publicDomain": false,
+        "textToSpeechPermission": "ALLOWED",
+        "epub": {
+          "isAvailable": false
+        },
+        "pdf": {
+          "isAvailable": false
+        },
+        "webReaderLink": "http://play.google.com/books/reader?id=2aKNEAAAQBAJ&hl=&source=gbs_api",
+        "accessViewStatus": "NONE",
+        "quoteSharingAllowed": false
+      },
+      "searchInfo": {
+        "textSnippet": "Set on the desert planet Arrakis, Dune is the story of the boy Paul Atreides, heir to a noble family tasked with ruling an inhospitable world where the only thing of value is the “spice” melange, a drug capable of extending life and ..."
+      }
+    },
+    {
+      "kind": "books#volume",
+      "id": "BpgkiOdga5IC",
+      "etag": "FdoSG439kLg",
+      "selfLink": "https://www.googleapis.com/books/v1/volumes/BpgkiOdga5IC",
+      "volumeInfo": {
+        "title": "The Winds of Dune",
+        "authors": ["Kevin J. Anderson", "Brian Herbert"],
+        "publisher": "Simon and Schuster",
+        "publishedDate": "2009-10-01",
+        "description": "Between the end of Frank Herbert's DUNE and his next novel, DUNE MESSIAH, lies an intriguing mystery: how a hero adored by a planet became a tyrant hated by a universe. Paul Atreides is the man who overthrew a corrupt empire and then launched a terrible jihad across the galaxy, shedding the blood of trillions. The now-hated tyrant, the blind emperor Paul Muad'Dib, has walked off into the endless desert of the planet Arrakis, known as Dune, leaving his turbulent empire without guidance. It's up to his mother Jessica, with her daughter Alia, the brave troubadour-warrior Gurney Halleck, the resurrected Duncan Idaho, the Fremen leader Stilgar, as well as Paul's wife-in-name and biographer, Princess Irulan, to try and hold an empire together even as it tears itself apart from within and without.",
+        "industryIdentifiers": [
+          {
+            "type": "ISBN_13",
+            "identifier": "9781847378484"
+          },
+          {
+            "type": "ISBN_10",
+            "identifier": "184737848X"
+          }
+        ],
+        "readingModes": {
+          "text": true,
+          "image": false
+        },
+        "pageCount": 583,
+        "printType": "BOOK",
+        "categories": ["Fiction"],
+        "maturityRating": "NOT_MATURE",
+        "allowAnonLogging": true,
+        "contentVersion": "1.6.6.0.preview.2",
+        "panelizationSummary": {
+          "containsEpubBubbles": false,
+          "containsImageBubbles": false
+        },
+        "imageLinks": {
+          "smallThumbnail": "http://books.google.com/books/content?id=BpgkiOdga5IC&printsec=frontcover&img=1&zoom=5&edge=curl&source=gbs_api",
+          "thumbnail": "http://books.google.com/books/content?id=BpgkiOdga5IC&printsec=frontcover&img=1&zoom=1&edge=curl&source=gbs_api"
+        },
+        "language": "en",
+        "previewLink": "http://books.google.fr/books?id=BpgkiOdga5IC&printsec=frontcover&dq=dune&hl=&cd=4&source=gbs_api",
+        "infoLink": "https://play.google.com/store/books/details?id=BpgkiOdga5IC&source=gbs_api",
+        "canonicalVolumeLink": "https://play.google.com/store/books/details?id=BpgkiOdga5IC"
+      },
+      "saleInfo": {
+        "country": "FR",
+        "saleability": "FOR_SALE",
+        "isEbook": true,
+        "listPrice": {
+          "amount": 6.35,
+          "currencyCode": "EUR"
+        },
+        "retailPrice": {
+          "amount": 6.35,
+          "currencyCode": "EUR"
+        },
+        "buyLink": "https://play.google.com/store/books/details?id=BpgkiOdga5IC&rdid=book-BpgkiOdga5IC&rdot=1&source=gbs_api",
+        "offers": [
+          {
+            "finskyOfferType": 1,
+            "listPrice": {
+              "amountInMicros": 6350000,
+              "currencyCode": "EUR"
+            },
+            "retailPrice": {
+              "amountInMicros": 6350000,
+              "currencyCode": "EUR"
+            },
+            "giftable": true
+          }
+        ]
+      },
+      "accessInfo": {
+        "country": "FR",
+        "viewability": "PARTIAL",
+        "embeddable": true,
+        "publicDomain": false,
+        "textToSpeechPermission": "ALLOWED_FOR_ACCESSIBILITY",
+        "epub": {
+          "isAvailable": true,
+          "acsTokenLink": "http://books.google.fr/books/download/The_Winds_of_Dune-sample-epub.acsm?id=BpgkiOdga5IC&format=epub&output=acs4_fulfillment_token&dl_type=sample&source=gbs_api"
+        },
+        "pdf": {
+          "isAvailable": false
+        },
+        "webReaderLink": "http://play.google.com/books/reader?id=BpgkiOdga5IC&hl=&source=gbs_api",
+        "accessViewStatus": "SAMPLE",
+        "quoteSharingAllowed": false
+      },
+      "searchInfo": {
+        "textSnippet": "The epic Dune saga continues in this propulsive sequel to Frank Herbert’s classic Dune Messiah, following the turbulent aftermath of Muad’Dib’s jihad."
+      }
+    },
+    {
+      "kind": "books#volume",
+      "id": "3SEAEAAAQBAJ",
+      "etag": "sQyERoa2ceo",
+      "selfLink": "https://www.googleapis.com/books/v1/volumes/3SEAEAAAQBAJ",
+      "volumeInfo": {
+        "title": "Dune",
+        "subtitle": "Un chef-d'oeuvre de la science fiction",
+        "authors": ["Nicolas Allard"],
+        "publisher": "Dunod",
+        "publishedDate": "2020-10-07",
+        "description": "En 2020, Dune reste le roman de science-fiction le plus lu au monde. Plus de 50 ans après sa première publication en 1965, le texte de l'écrivain américain Frank Herbert continue de passionner et de fasciner les lecteurs du monde entier. S’il est plus distant de notre époque que ne l'est le premier pas de l'Homme sur la Lune, il évoque pourtant des thématiques qui continuent à avoir une forte résonance dans notre monde ; en 2020, Dune est ainsi toujours une œuvre d'actualité, aussi bien parce qu’elle s'est intéressée à des questions intemporelles que parce qu'elle a développé des pensées visionnaires, qui allaient par la suite occuper une place centrale dans l'actualité mondiale. L’ouvrage de Nicolas Allard a pour objectif de décrire, décrypter et analyser les grands thèmes présents dans Dune, tout en mettant en évidence la portée politique et philosophique de ce texte qui, tout en étant un grand roman d'aventures, pose des questions sur des thèmes aussi essentiels que le féminisme, l'écologie, le transhumanisme, la monstruosité et l'héroïsme. Il procédera également à une étude comparée entre Dune et Star Wars afin d’identifier leurs subtilités propres, puis évoquera en guise de conclusion les adaptations cinématographiques passées et futures de ce chef-d’œuvre de la SF. L’ouvrage sera illustré par une dizaine de dessins au trait d’Emmanuel Briaire.",
+        "industryIdentifiers": [
+          {
+            "type": "ISBN_13",
+            "identifier": "9782100819232"
+          },
+          {
+            "type": "ISBN_10",
+            "identifier": "2100819232"
+          }
+        ],
+        "readingModes": {
+          "text": true,
+          "image": true
+        },
+        "pageCount": 182,
+        "printType": "BOOK",
+        "categories": ["Photography"],
+        "maturityRating": "NOT_MATURE",
+        "allowAnonLogging": true,
+        "contentVersion": "0.1.1.0.preview.3",
+        "panelizationSummary": {
+          "containsEpubBubbles": false,
+          "containsImageBubbles": false
+        },
+        "imageLinks": {
+          "smallThumbnail": "http://books.google.com/books/content?id=3SEAEAAAQBAJ&printsec=frontcover&img=1&zoom=5&edge=curl&source=gbs_api",
+          "thumbnail": "http://books.google.com/books/content?id=3SEAEAAAQBAJ&printsec=frontcover&img=1&zoom=1&edge=curl&source=gbs_api"
+        },
+        "language": "fr",
+        "previewLink": "http://books.google.fr/books?id=3SEAEAAAQBAJ&printsec=frontcover&dq=dune&hl=&cd=5&source=gbs_api",
+        "infoLink": "https://play.google.com/store/books/details?id=3SEAEAAAQBAJ&source=gbs_api",
+        "canonicalVolumeLink": "https://play.google.com/store/books/details?id=3SEAEAAAQBAJ"
+      },
+      "saleInfo": {
+        "country": "FR",
+        "saleability": "FOR_SALE",
+        "isEbook": true,
+        "listPrice": {
+          "amount": 12.99,
+          "currencyCode": "EUR"
+        },
+        "retailPrice": {
+          "amount": 12.99,
+          "currencyCode": "EUR"
+        },
+        "buyLink": "https://play.google.com/store/books/details?id=3SEAEAAAQBAJ&rdid=book-3SEAEAAAQBAJ&rdot=1&source=gbs_api",
+        "offers": [
+          {
+            "finskyOfferType": 1,
+            "listPrice": {
+              "amountInMicros": 12990000,
+              "currencyCode": "EUR"
+            },
+            "retailPrice": {
+              "amountInMicros": 12990000,
+              "currencyCode": "EUR"
+            },
+            "giftable": true
+          }
+        ]
+      },
+      "accessInfo": {
+        "country": "FR",
+        "viewability": "PARTIAL",
+        "embeddable": true,
+        "publicDomain": false,
+        "textToSpeechPermission": "ALLOWED",
+        "epub": {
+          "isAvailable": true,
+          "acsTokenLink": "http://books.google.fr/books/download/Dune-sample-epub.acsm?id=3SEAEAAAQBAJ&format=epub&output=acs4_fulfillment_token&dl_type=sample&source=gbs_api"
+        },
+        "pdf": {
+          "isAvailable": true,
+          "acsTokenLink": "http://books.google.fr/books/download/Dune-sample-pdf.acsm?id=3SEAEAAAQBAJ&format=pdf&output=acs4_fulfillment_token&dl_type=sample&source=gbs_api"
+        },
+        "webReaderLink": "http://play.google.com/books/reader?id=3SEAEAAAQBAJ&hl=&source=gbs_api",
+        "accessViewStatus": "SAMPLE",
+        "quoteSharingAllowed": false
+      },
+      "searchInfo": {
+        "textSnippet": "L’ouvrage de Nicolas Allard a pour objectif de décrire, décrypter et analyser les grands thèmes présents dans Dune, tout en mettant en évidence la portée politique et philosophique de ce texte qui, tout en étant un grand roman d ..."
+      }
+    },
+    {
+      "kind": "books#volume",
+      "id": "MVzOsSFbo6kC",
+      "etag": "qo2PiPC0Igk",
+      "selfLink": "https://www.googleapis.com/books/v1/volumes/MVzOsSFbo6kC",
+      "volumeInfo": {
+        "title": "Children Of Dune",
+        "subtitle": "The inspiration for the blockbuster film",
+        "authors": ["Frank Herbert"],
+        "publisher": "Hachette UK",
+        "publishedDate": "2010-12-30",
+        "description": "What The Lord of the Rings is to fantasy, Dune is to science fiction. Presenting Children of Dune, the third book in one of the most influential series of all time, which has inspired countless other stories for more than half a century, this is an awe-inspiring world, and a story of truly epic scope. The sand-blasted world of Arrakis has become green, watered and fertile. Old Paul Atreides, who led the desert Fremen to political and religious domination of the galaxy, is gone. But for the children of Dune, the very blossoming of their land contains the seeds of its own destruction. The altered climate is destroying the giant sandworms, and this in turn is disastrous for the planet's economy. Leto and Ghanima, Paul Atreides's twin children and his heirs, can see possible solutions - but fanatics begin to challenge the rule of the all-powerful Atreides empire, and more than economic disaster threatens ... Read the series which inspired the Academy Award-winning and jaw-dropping cinematic events Dune: Part One and Dune: Part Two. A science fiction spectacular like no other, this is a deeply climate conscious novel, and a compelling family saga for the ages. Dune reading order: Dune Dune Messiah Children of Dune God Emperor of Dune Heretics of Dune Chapterhouse Dune",
+        "industryIdentifiers": [
+          {
+            "type": "ISBN_13",
+            "identifier": "9780575104402"
+          },
+          {
+            "type": "ISBN_10",
+            "identifier": "0575104406"
+          }
+        ],
+        "readingModes": {
+          "text": true,
+          "image": false
+        },
+        "pageCount": 517,
+        "printType": "BOOK",
+        "categories": ["Fiction"],
+        "averageRating": 3.5,
+        "ratingsCount": 3,
+        "maturityRating": "NOT_MATURE",
+        "allowAnonLogging": true,
+        "contentVersion": "3.31.28.0.preview.2",
+        "panelizationSummary": {
+          "containsEpubBubbles": false,
+          "containsImageBubbles": false
+        },
+        "imageLinks": {
+          "smallThumbnail": "http://books.google.com/books/content?id=MVzOsSFbo6kC&printsec=frontcover&img=1&zoom=5&edge=curl&source=gbs_api",
+          "thumbnail": "http://books.google.com/books/content?id=MVzOsSFbo6kC&printsec=frontcover&img=1&zoom=1&edge=curl&source=gbs_api"
+        },
+        "language": "en",
+        "previewLink": "http://books.google.fr/books?id=MVzOsSFbo6kC&printsec=frontcover&dq=dune&hl=&cd=6&source=gbs_api",
+        "infoLink": "https://play.google.com/store/books/details?id=MVzOsSFbo6kC&source=gbs_api",
+        "canonicalVolumeLink": "https://play.google.com/store/books/details?id=MVzOsSFbo6kC"
+      },
+      "saleInfo": {
+        "country": "FR",
+        "saleability": "FOR_SALE",
+        "isEbook": true,
+        "listPrice": {
+          "amount": 5.49,
+          "currencyCode": "EUR"
+        },
+        "retailPrice": {
+          "amount": 5.49,
+          "currencyCode": "EUR"
+        },
+        "buyLink": "https://play.google.com/store/books/details?id=MVzOsSFbo6kC&rdid=book-MVzOsSFbo6kC&rdot=1&source=gbs_api",
+        "offers": [
+          {
+            "finskyOfferType": 1,
+            "listPrice": {
+              "amountInMicros": 5490000,
+              "currencyCode": "EUR"
+            },
+            "retailPrice": {
+              "amountInMicros": 5490000,
+              "currencyCode": "EUR"
+            },
+            "giftable": true
+          }
+        ]
+      },
+      "accessInfo": {
+        "country": "FR",
+        "viewability": "PARTIAL",
+        "embeddable": true,
+        "publicDomain": false,
+        "textToSpeechPermission": "ALLOWED",
+        "epub": {
+          "isAvailable": true,
+          "acsTokenLink": "http://books.google.fr/books/download/Children_Of_Dune-sample-epub.acsm?id=MVzOsSFbo6kC&format=epub&output=acs4_fulfillment_token&dl_type=sample&source=gbs_api"
+        },
+        "pdf": {
+          "isAvailable": false
+        },
+        "webReaderLink": "http://play.google.com/books/reader?id=MVzOsSFbo6kC&hl=&source=gbs_api",
+        "accessViewStatus": "SAMPLE",
+        "quoteSharingAllowed": false
+      },
+      "searchInfo": {
+        "textSnippet": "Presenting Children of Dune, the third book in one of the most influential series of all time, which has inspired countless other stories for more than half a century, this is an awe-inspiring world, and a story of truly epic scope."
+      }
+    },
+    {
+      "kind": "books#volume",
+      "id": "3EzDSgAACAAJ",
+      "etag": "P1VyGWafblw",
+      "selfLink": "https://www.googleapis.com/books/v1/volumes/3EzDSgAACAAJ",
+      "volumeInfo": {
+        "title": "L'empereur-dieu de Dune",
+        "authors": ["Frank Herbert"],
+        "publishedDate": "1982",
+        "description": "Leto Atréides, l'Empereur-Dieu de Dune, est désormais un ver de sable à face humaine. A peu près invulnérable et immortel ; il a entrevu dans l'avenir une terrible menace : l'extinction de l'espèce humaine. Pour la conjurer, il fait respecter impitoyablement, dans l'univers humain, son ordre, le Sentier d'Or. L'Empire a connu trente-cinq siècles de paix. La Guilde et le Bene Gesserit ont les mains liées : c'est Leto qui contrôle sur Dune les dernières réserves de l'indispensable épice. Les Tleilaxu et les Ixiens n'ont pas désarmé : les premiers livrent régulièrement à l'empereur des répliques piégées de son fidèle ghola, Duncan Idaho ; les seconds lui envoient Hwi Noree, la femme parfaite, issue d'une éprouvette et chargée à son insu de le séduire et de le détruire. Leto, par sa prescience, voit un avenir où il sera séduit ; il voit aussi que pour sauver l'humanité de la mort, il peut être amené à se sacrifier lui-même et à sacrifier la femme qu'il aimera, et qui réveille d'anciens souvenirs. L'Empereur-Dieu de Dune est peut-être le livre le plus émouvant de cette série sans équivalent.",
+        "industryIdentifiers": [
+          {
+            "type": "ISBN_10",
+            "identifier": "2266027239"
+          },
+          {
+            "type": "ISBN_13",
+            "identifier": "9782266027236"
+          }
+        ],
+        "readingModes": {
+          "text": false,
+          "image": false
+        },
+        "pageCount": 600,
+        "printType": "BOOK",
+        "maturityRating": "NOT_MATURE",
+        "allowAnonLogging": false,
+        "contentVersion": "preview-1.0.0",
+        "language": "fr",
+        "previewLink": "http://books.google.fr/books?id=3EzDSgAACAAJ&dq=dune&hl=&cd=7&source=gbs_api",
+        "infoLink": "http://books.google.fr/books?id=3EzDSgAACAAJ&dq=dune&hl=&source=gbs_api",
+        "canonicalVolumeLink": "https://books.google.com/books/about/L_empereur_dieu_de_Dune.html?hl=&id=3EzDSgAACAAJ"
+      },
+      "saleInfo": {
+        "country": "FR",
+        "saleability": "NOT_FOR_SALE",
+        "isEbook": false
+      },
+      "accessInfo": {
+        "country": "FR",
+        "viewability": "NO_PAGES",
+        "embeddable": false,
+        "publicDomain": false,
+        "textToSpeechPermission": "ALLOWED",
+        "epub": {
+          "isAvailable": false
+        },
+        "pdf": {
+          "isAvailable": false
+        },
+        "webReaderLink": "http://play.google.com/books/reader?id=3EzDSgAACAAJ&hl=&source=gbs_api",
+        "accessViewStatus": "NONE",
+        "quoteSharingAllowed": false
+      },
+      "searchInfo": {
+        "textSnippet": "Quatrième époque de cette immense fiction mythologique amorcée en 1965 avec ##Dune##."
+      }
+    },
+    {
+      "kind": "books#volume",
+      "id": "Wg1W4aIgm-wC",
+      "etag": "49GBs/52cFs",
+      "selfLink": "https://www.googleapis.com/books/v1/volumes/Wg1W4aIgm-wC",
+      "volumeInfo": {
+        "title": "The Complete Guide to Michigan Sand Dunes",
+        "authors": ["Jim DuFresne"],
+        "publisher": "University of Michigan Press",
+        "publishedDate": "2005",
+        "description": "\"With its comprehensive explanation of dune formation and variety, the book also includes information on activities at the dunes, including hiking, skiing, picnic and swimming areas, directions and parking, number of campsites, interesting and unique natural features found in and around each dune, and types of dune flora and fauna. Detailed maps provide a ready guide for all outdoor activities.\" \"With nearly 50 duneland areas, from the remote to the well know, this book will inspire travelers to take a closer look at one of the most awesome natural features found in the state. Even those who think they know the dunes well will find this book an amazing resource for their trips back to a specific dune or their exploration of a new dune.\"--BOOK JACKET.",
+        "industryIdentifiers": [
+          {
+            "type": "ISBN_10",
+            "identifier": "047203118X"
+          },
+          {
+            "type": "ISBN_13",
+            "identifier": "9780472031184"
+          }
+        ],
+        "readingModes": {
+          "text": false,
+          "image": true
+        },
+        "pageCount": 196,
+        "printType": "BOOK",
+        "categories": ["Nature"],
+        "maturityRating": "NOT_MATURE",
+        "allowAnonLogging": false,
+        "contentVersion": "0.4.6.0.preview.1",
+        "panelizationSummary": {
+          "containsEpubBubbles": false,
+          "containsImageBubbles": false
+        },
+        "imageLinks": {
+          "smallThumbnail": "http://books.google.com/books/content?id=Wg1W4aIgm-wC&printsec=frontcover&img=1&zoom=5&edge=curl&source=gbs_api",
+          "thumbnail": "http://books.google.com/books/content?id=Wg1W4aIgm-wC&printsec=frontcover&img=1&zoom=1&edge=curl&source=gbs_api"
+        },
+        "language": "en",
+        "previewLink": "http://books.google.fr/books?id=Wg1W4aIgm-wC&pg=PA16&dq=dune&hl=&cd=8&source=gbs_api",
+        "infoLink": "http://books.google.fr/books?id=Wg1W4aIgm-wC&dq=dune&hl=&source=gbs_api",
+        "canonicalVolumeLink": "https://books.google.com/books/about/The_Complete_Guide_to_Michigan_Sand_Dune.html?hl=&id=Wg1W4aIgm-wC"
+      },
+      "saleInfo": {
+        "country": "FR",
+        "saleability": "NOT_FOR_SALE",
+        "isEbook": false
+      },
+      "accessInfo": {
+        "country": "FR",
+        "viewability": "PARTIAL",
+        "embeddable": true,
+        "publicDomain": false,
+        "textToSpeechPermission": "ALLOWED",
+        "epub": {
+          "isAvailable": false
+        },
+        "pdf": {
+          "isAvailable": true
+        },
+        "webReaderLink": "http://play.google.com/books/reader?id=Wg1W4aIgm-wC&hl=&source=gbs_api",
+        "accessViewStatus": "SAMPLE",
+        "quoteSharingAllowed": false
+      },
+      "searchInfo": {
+        "textSnippet": "Jim DuFresne. Types. of. <b>Dunes</b>. There are three distinct types of coastal <b>dunes</b> . Linear <b>dunes</b> are also commonly known as beach <b>dunes</b> or <b>dune</b> - and - swale complexes . All the names refer to low , parallel ridges that are commonly found&nbsp;..."
+      }
+    },
+    {
+      "kind": "books#volume",
+      "id": "z3SF08iQGpEC",
+      "etag": "bBJR35vJnhs",
+      "selfLink": "https://www.googleapis.com/books/v1/volumes/z3SF08iQGpEC",
+      "volumeInfo": {
+        "title": "Dreamer of Dune",
+        "subtitle": "The Biography of Frank Herbert",
+        "authors": ["Brian Herbert"],
+        "publisher": "Macmillan",
+        "publishedDate": "2003-04-19",
+        "description": "Everyone knows Frank Herbert's Dune. This amazing and complex epic, combining politics, religion, human evolution, and ecology, has captured the imagination of generations of readers. One of the most popular science fiction novels ever written, it has become a worldwide phenomenon, winning awards, selling millions of copies around the world. In the prophetic year of 1984, Dune was made into a motion picture directed by David Lynch, and it has recently been produced as a three-part miniseries on the Sci-Fi Channel. Though he is best remembered for Dune, Frank Herbert was the author of more than twenty books at the time of his tragic death in 1986, including such classic novels as The Green Brain, The Santaroga Barrier, The White Plague and Dosadi Experiment. Brian Herbert, Frank Herbert's eldest son, tells the provocative story of his father's extraordinary life in this honest and loving chronicle. He has also brought to light all the events in Herbert's life that would find their way into speculative fiction's greatest epic. From his early years in Tacoma, Washington, and his education at the University of Washington, Seattle, and in the Navy, through the years of trying his hand as a TV cameraman, radio commentator, reporter, and editor of several West Coast newspaper, to the difficult years of poverty while struggling to become a published writer, Herbert worked long and hard before finding success after the publication of Dune in 1965. Brian Herbert writes about these years with a truthful intensity that brings every facet of his father's brilliant, and sometimes troubled, genius to full light. Insightful and provocative, containing family photos never published anywhere, this absorbing biography offers Brian Herbert's unique personal perspective on one of the most enigmatic and creative talents of our time. Dreamer of Dune is a 2004 Hugo Award Nominee for Best Related Work. At the Publisher's request, this title is being sold without Digital Rights Management Software (DRM) applied.",
+        "industryIdentifiers": [
+          {
+            "type": "ISBN_13",
+            "identifier": "9781429958448"
+          },
+          {
+            "type": "ISBN_10",
+            "identifier": "1429958448"
+          }
+        ],
+        "readingModes": {
+          "text": true,
+          "image": false
+        },
+        "pageCount": 803,
+        "printType": "BOOK",
+        "categories": ["Biography & Autobiography"],
+        "maturityRating": "NOT_MATURE",
+        "allowAnonLogging": true,
+        "contentVersion": "3.15.14.0.preview.2",
+        "panelizationSummary": {
+          "containsEpubBubbles": false,
+          "containsImageBubbles": false
+        },
+        "imageLinks": {
+          "smallThumbnail": "http://books.google.com/books/content?id=z3SF08iQGpEC&printsec=frontcover&img=1&zoom=5&edge=curl&source=gbs_api",
+          "thumbnail": "http://books.google.com/books/content?id=z3SF08iQGpEC&printsec=frontcover&img=1&zoom=1&edge=curl&source=gbs_api"
+        },
+        "language": "en",
+        "previewLink": "http://books.google.fr/books?id=z3SF08iQGpEC&printsec=frontcover&dq=dune&hl=&cd=9&source=gbs_api",
+        "infoLink": "https://play.google.com/store/books/details?id=z3SF08iQGpEC&source=gbs_api",
+        "canonicalVolumeLink": "https://play.google.com/store/books/details?id=z3SF08iQGpEC"
+      },
+      "saleInfo": {
+        "country": "FR",
+        "saleability": "FOR_SALE",
+        "isEbook": true,
+        "listPrice": {
+          "amount": 11.9,
+          "currencyCode": "EUR"
+        },
+        "retailPrice": {
+          "amount": 11.9,
+          "currencyCode": "EUR"
+        },
+        "buyLink": "https://play.google.com/store/books/details?id=z3SF08iQGpEC&rdid=book-z3SF08iQGpEC&rdot=1&source=gbs_api",
+        "offers": [
+          {
+            "finskyOfferType": 1,
+            "listPrice": {
+              "amountInMicros": 11900000,
+              "currencyCode": "EUR"
+            },
+            "retailPrice": {
+              "amountInMicros": 11900000,
+              "currencyCode": "EUR"
+            },
+            "giftable": true
+          }
+        ]
+      },
+      "accessInfo": {
+        "country": "FR",
+        "viewability": "PARTIAL",
+        "embeddable": true,
+        "publicDomain": false,
+        "textToSpeechPermission": "ALLOWED",
+        "epub": {
+          "isAvailable": true
+        },
+        "pdf": {
+          "isAvailable": false
+        },
+        "webReaderLink": "http://play.google.com/books/reader?id=z3SF08iQGpEC&hl=&source=gbs_api",
+        "accessViewStatus": "SAMPLE",
+        "quoteSharingAllowed": false
+      },
+      "searchInfo": {
+        "textSnippet": "Brian Herbert, Frank Herbert&#39;s eldest son, tells the provocative story of his father&#39;s extraordinary life in this honest and loving chronicle."
+      }
+    },
+    {
+      "kind": "books#volume",
+      "id": "CbkLwWUw6vIC",
+      "etag": "bVVH4WYqxkU",
+      "selfLink": "https://www.googleapis.com/books/v1/volumes/CbkLwWUw6vIC",
+      "volumeInfo": {
+        "title": "Sisterhood of Dune",
+        "authors": ["Kevin J. Anderson", "Brian Herbert"],
+        "publisher": "Simon and Schuster",
+        "publishedDate": "2012-01-12",
+        "description": "THE INSPIRATION BEHIND DUNE: PROPHECY, THE MAJOR NEW TV SERIES COMING AUTUMN 2024 ON SKY AND NOW. DISCOVER THE SISTERHOOD OF DUNE, THE ELECTRIFYING FIRST NOVEL IN THE PREQUEL TRILOGY THE GREAT SCHOOLS OF DUNE. It is 83 years after the last of the thinking machines were destroyed in the Battle of Corrin, after Faykan Butler established himself as the first Emperor of a new imperium. War hero Vorian Atreides has turned his back on Salusa Secundus, flying off to parts unknown. Abulurd Harkonnen, convicted of cowardice, was sent away to live on gloomy Lankiveil, and his descendants continue to blame Vor for the downfall of their fortunes. Raquella Berto-Anirul has formed the Bene Gesserit School as the first Reverend Mother. Descendants of Aurelius Venport and Norma Cenva have built a powerful transportation company using mutated Navigators who fly \"spacefolder ships\". Gilbertus Albans has established a school on bucolic Lampadas teaching humans to become Mentats. Even so, decades after the defeat of the thinking machines, anti-technology fervor continues to sweep across the human-settled planets, with powerful fanatical groups imposing violent purges… 'Frank Herbert would surely be delighted and proud of this continuation of his vision' DEAN KOONTZ 'The attendant excitement and myriad revelations not only make this a terrific read in its own right but will inspire readers to turn, or return, to its great predecessor' PUBLISHERS WEEKLY 'In a word, satisfying; all DUNE fans will want to investigate, newcomers will be tempted...' KIRKUS",
+        "industryIdentifiers": [
+          {
+            "type": "ISBN_13",
+            "identifier": "9780857200662"
+          },
+          {
+            "type": "ISBN_10",
+            "identifier": "0857200666"
+          }
+        ],
+        "readingModes": {
+          "text": true,
+          "image": false
+        },
+        "pageCount": 617,
+        "printType": "BOOK",
+        "categories": ["Fiction"],
+        "maturityRating": "NOT_MATURE",
+        "allowAnonLogging": true,
+        "contentVersion": "1.10.7.0.preview.2",
+        "panelizationSummary": {
+          "containsEpubBubbles": false,
+          "containsImageBubbles": false
+        },
+        "imageLinks": {
+          "smallThumbnail": "http://books.google.com/books/content?id=CbkLwWUw6vIC&printsec=frontcover&img=1&zoom=5&edge=curl&source=gbs_api",
+          "thumbnail": "http://books.google.com/books/content?id=CbkLwWUw6vIC&printsec=frontcover&img=1&zoom=1&edge=curl&source=gbs_api"
+        },
+        "language": "en",
+        "previewLink": "http://books.google.fr/books?id=CbkLwWUw6vIC&printsec=frontcover&dq=dune&hl=&cd=10&source=gbs_api",
+        "infoLink": "https://play.google.com/store/books/details?id=CbkLwWUw6vIC&source=gbs_api",
+        "canonicalVolumeLink": "https://play.google.com/store/books/details?id=CbkLwWUw6vIC"
+      },
+      "saleInfo": {
+        "country": "FR",
+        "saleability": "FOR_SALE",
+        "isEbook": true,
+        "listPrice": {
+          "amount": 6.35,
+          "currencyCode": "EUR"
+        },
+        "retailPrice": {
+          "amount": 6.35,
+          "currencyCode": "EUR"
+        },
+        "buyLink": "https://play.google.com/store/books/details?id=CbkLwWUw6vIC&rdid=book-CbkLwWUw6vIC&rdot=1&source=gbs_api",
+        "offers": [
+          {
+            "finskyOfferType": 1,
+            "listPrice": {
+              "amountInMicros": 6350000,
+              "currencyCode": "EUR"
+            },
+            "retailPrice": {
+              "amountInMicros": 6350000,
+              "currencyCode": "EUR"
+            },
+            "giftable": true
+          }
+        ]
+      },
+      "accessInfo": {
+        "country": "FR",
+        "viewability": "PARTIAL",
+        "embeddable": true,
+        "publicDomain": false,
+        "textToSpeechPermission": "ALLOWED_FOR_ACCESSIBILITY",
+        "epub": {
+          "isAvailable": true,
+          "acsTokenLink": "http://books.google.fr/books/download/Sisterhood_of_Dune-sample-epub.acsm?id=CbkLwWUw6vIC&format=epub&output=acs4_fulfillment_token&dl_type=sample&source=gbs_api"
+        },
+        "pdf": {
+          "isAvailable": false
+        },
+        "webReaderLink": "http://play.google.com/books/reader?id=CbkLwWUw6vIC&hl=&source=gbs_api",
+        "accessViewStatus": "SAMPLE",
+        "quoteSharingAllowed": false
+      },
+      "searchInfo": {
+        "textSnippet": "THE INSPIRATION BEHIND DUNE: PROPHECY, THE MAJOR NEW TV SERIES COMING AUTUMN 2024 ON SKY AND NOW. DISCOVER THE SISTERHOOD OF DUNE, THE ELECTRIFYING FIRST NOVEL IN THE PREQUEL TRILOGY THE GREAT SCHOOLS OF DUNE."
+      }
+    }
+  ]
+}
