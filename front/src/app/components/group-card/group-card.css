@@ -30,17 +30,32 @@
   font-weight: 800;
 }
 
-/* Trois couleurs de pastille, comme sur la maquette */
-.group-avatar--yellow {
+/* Une couleur de pastille par valeur de l'enum color du modèle Group */
+.group-avatar--YELLOW {
   background: var(--accent);
 }
 
-.group-avatar--blue {
+.group-avatar--BLUE {
   background: var(--primary);
+  color: var(--on-primary);
 }
 
-.group-avatar--grey {
+.group-avatar--GREY {
   background: var(--text-secondary);
+  color: var(--surface);
+}
+
+.group-avatar--RED {
+  background: #ff8a80;
+}
+
+.group-avatar--GREEN {
+  background: #7ed6a0;
+}
+
+.group-avatar--WHITE {
+  background: #ffffff;
+  border: 1px solid var(--border);
 }
 
 .group-members {

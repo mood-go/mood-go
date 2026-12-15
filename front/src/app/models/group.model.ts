@@ -1,11 +1,14 @@
 import * as z from 'zod';
 
 export const GroupSchema = z.object({
-  id: z.number(),
-  name: z.string(),
+  users_group_id: z.number(),
+  name: z.string().min(2).max(50),
+  color: z.enum(['BLUE', 'RED', 'YELLOW', 'GREEN', 'WHITE', 'GREY']),
+  description: z.string().max(255),
   membersCount: z.number(),
-  createdAt: z.string(),
-  avatarColor: z.string(),
+  createdAt: z.date(),
+  deleted_at: z.date(),
+  updated_at: z.date(),
 });
 
 export type Group = z.infer<typeof GroupSchema>;

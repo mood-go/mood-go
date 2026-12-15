@@ -24,7 +24,7 @@
   }
 
   <ul class="groups-list">
-    @for (group of pageGroup(); track group.id) {
+    @for (group of pageGroup(); track group.users_group_id) {
       <li>
         <app-group-card [group]="group" />
       </li>
