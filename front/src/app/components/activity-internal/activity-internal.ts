@@ -1,7 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { ServiceStep } from '../../services/service-step.service';
 import { SelectLink } from '../select-link/select-link';
-import { ActivityInt } from '../../models/movieAndTvShow.model'
+import { ActivityInt } from '../../models/movieAndTvShow.model';
 import { LinkNavigationActivityInternal } from '../link-navigation-activity-internal/link-navigation-activity-internal';
 import { StepProgress } from '../step-progress/step-progress';
 import { activityInternal } from '../../models/model-serviceStep';
@@ -14,10 +14,8 @@ import { string } from 'zod';
   templateUrl: './activity-internal.html',
 })
 export class ActivityInternal {
-
   private serviceStep = inject(ServiceStep);
   private choiceActivityInternal = this.serviceStep.choiceActivityInternal;
-
 
   constructor() {
     // Nouveau parcours : on efface les choix du parcours précédent
@@ -33,26 +31,25 @@ export class ActivityInternal {
       nameActivityInternal: 'Livre',
       nameChoiceActivityInternal: 'book',
 
-      routerLink: '/types'
+      routerLink: '/types',
     },
     {
       nameActivityInternal: 'Film',
       nameChoiceActivityInternal: 'movie',
-      routerLink: '/types'
+      routerLink: '/types',
     },
     {
       nameActivityInternal: 'Série',
       nameChoiceActivityInternal: 'tv',
-      routerLink: '/types'
-    }
+      routerLink: '/types',
+    },
   ];
 
-  methodChoiceActivityInternal(namechoice: activityInternal ): void {
+  methodChoiceActivityInternal(namechoice: activityInternal): void {
     this.choiceActivityInternal.set(namechoice);
   }
 
   methodFor(namechoice: activityInternal): () => void {
-  return () => this.methodChoiceActivityInternal(namechoice);
-}
-
+    return () => this.methodChoiceActivityInternal(namechoice);
+  }
 }
