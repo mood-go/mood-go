@@ -1,10 +1,5 @@
 /* ---------- Modale : créer un groupe ---------- */
 .create-group {
-  /* Couleurs des pastilles absentes des tokens globaux */
-  --swatch-mint: #7fe0c0;
-  --swatch-peach: #ffb48a;
-  --swatch-lilac: #c9b6ff;
-
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
@@ -53,6 +48,7 @@
 }
 
 .create-group-avatar {
+  text-transform: capitalize;
   display: grid;
   flex-shrink: 0;
   place-items: center;
@@ -161,24 +157,33 @@
   visibility: hidden;
 }
 
-.color-swatch--sun {
+/* Une pastille par valeur de l'enum color du modèle Group (mêmes couleurs que group-card.css) */
+.color-swatch--YELLOW {
   background: var(--accent);
 }
 
-.color-swatch--blue {
+.color-swatch--BLUE {
   background: var(--primary);
+  color: var(--on-primary);
 }
 
-.color-swatch--mint {
-  background: var(--swatch-mint);
+.color-swatch--RED {
+  background: #ff8a80;
 }
 
-.color-swatch--peach {
-  background: var(--swatch-peach);
+.color-swatch--GREEN {
+  background: #7ed6a0;
 }
 
-.color-swatch--lilac {
-  background: var(--swatch-lilac);
+/* Contour pour que le blanc reste visible sur le fond de la modale */
+.color-swatch--WHITE {
+  background: #ffffff;
+  border-color: var(--border);
+}
+
+.color-swatch--GREY {
+  background: var(--text-secondary);
+  color: var(--surface);
 }
 
 /* Couleur cochée : anneau autour de la pastille, coche visible, libellé en gras */

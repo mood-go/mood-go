@@ -1,6 +1,5 @@
 <app-modal [isOpen]="isOpen()">
-  <form class="create-group" aria-labelledby="create-group-title">
-    <!-- En-tête : titre + bouton de fermeture -->
+  <form class="create-group" aria-labelledby="create-group-title" [formRoot]="groupForm">
     <div class="create-group-header">
       <div>
         <h2 id="create-group-title" class="create-group-title">Créer un groupe</h2>
@@ -32,9 +31,10 @@
       </button>
     </div>
 
-    <!-- Nom du groupe, avec l'aperçu de la pastille -->
     <div class="create-group-name">
-      <span class="create-group-avatar" aria-hidden="true">L</span>
+      <span [class]="'create-group-avatar color-swatch--' + colorChoice()" aria-hidden="true">{{
+        fistLetterName() || 'L'
+      }}</span>
       <div class="field">
         <label class="field-label" for="group-name">
           Nom du groupe <span class="field-required" aria-hidden="true">*</span>
@@ -43,43 +43,38 @@
           id="group-name"
           class="field-input"
           type="text"
-          name="name"
           placeholder="Les copains du jeudi"
-          maxlength="40"
-          required
           aria-describedby="group-name-hint"
+          [formField]="groupForm.name"
         />
-        <p id="group-name-hint" class="field-hint">40 caractères maximum.</p>
+        <p id="group-name-hint" class="field-hint">50 caractères maximum.</p>
       </div>
     </div>
 
-    <!-- Description -->
     <div class="field">
       <label class="field-label" for="group-description">Description</label>
       <textarea
         id="group-description"
         class="field-input field-textarea"
-        name="description"
         rows="2"
         placeholder="Sorties du week-end, ciné, jeux…"
+        [formField]="groupForm.description"
       ></textarea>
     </div>
 
-    <!-- Couleur : un groupe de boutons radio -->
     <fieldset class="field-group">
       <legend class="field-label">Couleur du groupe</legend>
       <div class="color-list">
         <div class="color-option">
           <input
-            id="color-sun"
+            id="color-yellow"
             class="visually-hidden"
             type="radio"
-            name="color"
-            value="sun"
-            checked
+            value="YELLOW"
+            [formField]="groupForm.color"
           />
-          <label for="color-sun" class="color-label">
-            <span class="color-swatch color-swatch--sun" aria-hidden="true">
+          <label for="color-yellow" class="color-label">
+            <span class="color-swatch color-swatch--YELLOW" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" focusable="false">
                 <path
                   d="M3.5 8.5l3 3 6-7"
@@ -90,13 +85,19 @@
                 />
               </svg>
             </span>
-            Soleil
+            Jaune
           </label>
         </div>
         <div class="color-option">
-          <input id="color-blue" class="visually-hidden" type="radio" name="color" value="blue" />
+          <input
+            id="color-blue"
+            class="visually-hidden"
+            type="radio"
+            value="BLUE"
+            [formField]="groupForm.color"
+          />
           <label for="color-blue" class="color-label">
-            <span class="color-swatch color-swatch--blue" aria-hidden="true">
+            <span class="color-swatch color-swatch--BLUE" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" focusable="false">
                 <path
                   d="M3.5 8.5l3 3 6-7"
@@ -111,9 +112,15 @@
           </label>
         </div>
         <div class="color-option">
-          <input id="color-mint" class="visually-hidden" type="radio" name="color" value="mint" />
-          <label for="color-mint" class="color-label">
-            <span class="color-swatch color-swatch--mint" aria-hidden="true">
+          <input
+            id="color-red"
+            class="visually-hidden"
+            type="radio"
+            value="RED"
+            [formField]="groupForm.color"
+          />
+          <label for="color-red" class="color-label">
+            <span class="color-swatch color-swatch--RED" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" focusable="false">
                 <path
                   d="M3.5 8.5l3 3 6-7"
@@ -124,13 +131,19 @@
                 />
               </svg>
             </span>
-            Menthe
+            Rouge
           </label>
         </div>
         <div class="color-option">
-          <input id="color-peach" class="visually-hidden" type="radio" name="color" value="peach" />
-          <label for="color-peach" class="color-label">
-            <span class="color-swatch color-swatch--peach" aria-hidden="true">
+          <input
+            id="color-green"
+            class="visually-hidden"
+            type="radio"
+            value="GREEN"
+            [formField]="groupForm.color"
+          />
+          <label for="color-green" class="color-label">
+            <span class="color-swatch color-swatch--GREEN" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" focusable="false">
                 <path
                   d="M3.5 8.5l3 3 6-7"
@@ -141,13 +154,19 @@
                 />
               </svg>
             </span>
-            Pêche
+            Vert
           </label>
         </div>
         <div class="color-option">
-          <input id="color-lilac" class="visually-hidden" type="radio" name="color" value="lilac" />
-          <label for="color-lilac" class="color-label">
-            <span class="color-swatch color-swatch--lilac" aria-hidden="true">
+          <input
+            id="color-white"
+            class="visually-hidden"
+            type="radio"
+            value="WHITE"
+            [formField]="groupForm.color"
+          />
+          <label for="color-white" class="color-label">
+            <span class="color-swatch color-swatch--WHITE" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" focusable="false">
                 <path
                   d="M3.5 8.5l3 3 6-7"
@@ -158,7 +177,30 @@
                 />
               </svg>
             </span>
-            Lilas
+            Blanc
+          </label>
+        </div>
+        <div class="color-option">
+          <input
+            id="color-grey"
+            class="visually-hidden"
+            type="radio"
+            value="GREY"
+            [formField]="groupForm.color"
+          />
+          <label for="color-grey" class="color-label">
+            <span class="color-swatch color-swatch--GREY" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" focusable="false">
+                <path
+                  d="M3.5 8.5l3 3 6-7"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
+            Gris
           </label>
         </div>
       </div>
@@ -207,36 +249,6 @@
       <p id="invite-email-hint" class="field-hint">
         Une invitation part à chaque adresse à la création du groupe.
       </p>
-
-      <div class="invite-link">
-        <svg
-          class="invite-link-icon"
-          width="20"
-          height="20"
-          viewBox="0 0 24 24"
-          fill="none"
-          aria-hidden="true"
-          focusable="false"
-        >
-          <path
-            d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-          />
-          <path
-            d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-          />
-        </svg>
-        <div class="invite-link-text">
-          <p class="invite-link-title">Ou par lien d'invitation</p>
-          <p class="invite-link-url">moodgo.fr/i/code · valable 7 jours</p>
-        </div>
-        <button type="button" class="invite-link-copy">Copier le lien</button>
-      </div>
     </fieldset>
 
     <!-- Actions -->

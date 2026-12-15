@@ -25,8 +25,6 @@ export class Groups {
       description: 'Balade et resto pour le pont du 11 novembre.',
       membersCount: 10,
       createdAt: new Date('2026-11-06'),
-      updated_at: new Date('2026-11-06'),
-      deleted_at: new Date('2026-11-06'),
     },
     {
       users_group_id: 2,
@@ -35,8 +33,6 @@ export class Groups {
       description: 'Une séance par mois, on vote pour le film.',
       membersCount: 4,
       createdAt: new Date('2026-10-20'),
-      updated_at: new Date('2026-10-20'),
-      deleted_at: new Date('2026-10-20'),
     },
     {
       users_group_id: 3,
@@ -45,8 +41,6 @@ export class Groups {
       description: 'Un livre par mois, on en parle autour d’un café.',
       membersCount: 6,
       createdAt: new Date('2026-10-02'),
-      updated_at: new Date('2026-10-02'),
-      deleted_at: new Date('2026-10-02'),
     },
     {
       users_group_id: 4,
@@ -55,8 +49,6 @@ export class Groups {
       description: 'Chacun choisit le restaurant à tour de rôle.',
       membersCount: 3,
       createdAt: new Date('2026-09-15'),
-      updated_at: new Date('2026-09-15'),
-      deleted_at: new Date('2026-09-15'),
     },
     {
       users_group_id: 5,
@@ -65,8 +57,6 @@ export class Groups {
       description: 'Des énigmes, un chrono et beaucoup de cris.',
       membersCount: 8,
       createdAt: new Date('2026-09-01'),
-      updated_at: new Date('2026-09-01'),
-      deleted_at: new Date('2026-09-01'),
     },
     {
       users_group_id: 6,
@@ -75,8 +65,6 @@ export class Groups {
       description: 'Organisation du covoiturage et des places.',
       membersCount: 5,
       createdAt: new Date('2026-08-12'),
-      updated_at: new Date('2026-08-12'),
-      deleted_at: new Date('2026-08-12'),
     },
     {
       users_group_id: 7,
@@ -85,8 +73,6 @@ export class Groups {
       description: 'Sorties nature le dimanche matin.',
       membersCount: 7,
       createdAt: new Date('2026-07-28'),
-      updated_at: new Date('2026-07-28'),
-      deleted_at: new Date('2026-07-28'),
     },
   ];
 

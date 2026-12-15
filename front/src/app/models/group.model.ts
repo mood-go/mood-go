@@ -7,8 +7,8 @@ export const GroupSchema = z.object({
   description: z.string().max(255),
   membersCount: z.number(),
   createdAt: z.date(),
-  deleted_at: z.date(),
-  updated_at: z.date(),
+  deleted_at: z.date().optional(),
+  updated_at: z.date().optional(),
 });
 
 export type Group = z.infer<typeof GroupSchema>;
