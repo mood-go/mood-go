@@ -54,6 +54,7 @@ export class ServiceStep {
     const params = {
       with_genres: this.choiceCategory().join(','),
       sort_by: this.choiceType(),
+       with_origin_country: this.choiceCountry(),
       language: 'fr-FR',
     };
 
