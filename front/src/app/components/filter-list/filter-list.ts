@@ -3,6 +3,7 @@ import { Activity, Filter, filterDefault } from '../../models/filter.model';
 import { GenreService } from '../../services/genre.service';
 import { TvShowService } from '../../services/tv-show.service';
 import { MovieService } from '../../services/movie.service';
+import { BookService } from '../../services/book.service';
 import { MEDIA_TYPE_SLUG } from '../../utils/media-type.utils';
 import { KeyValuePipe } from '@angular/common';
 import { Button } from '../button/button';
@@ -18,6 +19,7 @@ export class FilterList {
   private genreService = inject(GenreService);
   private tvShowService = inject(TvShowService);
   private movieService = inject(MovieService);
+  private bookService = inject(BookService);
   protected mediaTypes = MEDIA_TYPE_SLUG;
   search = signal<string>('');
   filter = model<Filter>(filterDefault);
@@ -86,7 +88,9 @@ export class FilterList {
         this.search() === ''
           ? this.movieService.getWithFilter(this.filter())
           : this.movieService.getBySearch(this.search(), this.filter().pageNumber);
-
+        break;
+      case 'book':
+        this.bookService.getWithFilter(this.filter());
         break;
     }
   }
