@@ -33,10 +33,9 @@ export const CastMemberSchema = z.object({
 });
 export type CastMember = z.infer<typeof CastMemberSchema>;
 
-export type Type = {
+export type TypeShema = {
   nameType : string ;
    valueChoiceType: string
-  routerLink: string ;
 }
 
 // Un choix de l'étape 1 (Livre, Film, Série)
