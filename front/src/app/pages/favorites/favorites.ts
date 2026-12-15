@@ -9,7 +9,6 @@ import { InternCard } from '../../components/intern-card/intern-card';
   templateUrl: './favorites.html',
 })
 export class Favorites {
-
   visibleFilteredMedia: MediaDetails[] = [
     // Données de test temporaires (inspirées de TMDB), à remplacer par les vrais favoris
     {
@@ -31,6 +30,7 @@ export class Favorites {
       casting: ['Leonardo DiCaprio', 'Joseph Gordon-Levitt', 'Elliot Page', 'Tom Hardy'],
       rating: 8.4,
       imageUrl: 'https://image.tmdb.org/t/p/w500/9gk7adHYeDvHkCSEqAvQNLV5Uge.jpg',
+      imageKind: 'poster',
       genres: ['Action', 'Science-Fiction', 'Aventure'],
     },
     {
@@ -52,6 +52,7 @@ export class Favorites {
       casting: ['Matthew McConaughey', 'Anne Hathaway', 'Jessica Chastain', 'Michael Caine'],
       rating: 8.4,
       imageUrl: 'https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg',
+      imageKind: 'poster',
       genres: ['Aventure', 'Drame', 'Science-Fiction'],
     },
     {
@@ -73,6 +74,7 @@ export class Favorites {
       casting: ['Song Kang-ho', 'Lee Sun-kyun', 'Cho Yeo-jeong', 'Choi Woo-shik'],
       rating: 8.5,
       imageUrl: 'https://image.tmdb.org/t/p/w500/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg',
+      imageKind: 'poster',
       genres: ['Comédie', 'Thriller', 'Drame'],
     },
   ];

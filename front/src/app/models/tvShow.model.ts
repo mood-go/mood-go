@@ -19,7 +19,7 @@ export const TvShowSchema = z.object({
   poster_path: z.string().nullable(),
   genre_ids: z.array(z.number()),
   popularity: z.number(),
-  first_air_date: z.string(),
+  first_air_date: z.string().optional(),
   vote_average: z.number(),
   vote_count: z.number(),
   origin_country: z.array(z.string()),
@@ -52,8 +52,8 @@ export const EpisodeSchema = z.object({
   vote_count: z.number(),
   air_date: z.string().nullable(),
   episode_number: z.number(),
-  episode_type: z.string(),
-  production_code: z.string(),
+  episode_type: z.string().optional(),
+  production_code: z.string().nullable(),
   runtime: z.number().nullable(),
   season_number: z.number(),
   show_id: z.number(),
@@ -80,7 +80,7 @@ export const TvShowStatusSchema = z.enum([
   'Ended',
   'Canceled',
   'Pilot',
-]);
+]).nullable();
 export type TvShowStatus = z.infer<typeof TvShowStatusSchema>;
 
 export const TvShowTypeSchema = z.enum([
@@ -91,7 +91,7 @@ export const TvShowTypeSchema = z.enum([
   'Scripted',
   'Talk Show',
   'Video',
-]);
+]).nullable();
 export type TvShowType = z.infer<typeof TvShowTypeSchema>;
 
 export const TvShowCreditsSchema = z.object({
@@ -104,9 +104,9 @@ export const TvShowDetailsSchema = z.object({
   backdrop_path: z.string().nullable(),
   created_by: z.array(CreatorSchema),
   episode_run_time: z.array(z.number()),
-  first_air_date: z.string(),
+  first_air_date: z.string().nullable(),
   genres: z.array(GenreSchema),
-  homepage: z.string(),
+  homepage: z.string().nullable(),
   id: z.number(),
   in_production: z.boolean(),
   languages: z.array(z.string()),
@@ -128,7 +128,7 @@ export const TvShowDetailsSchema = z.object({
   seasons: z.array(SeasonSchema),
   spoken_languages: z.array(SpokenLanguageSchema),
   status: TvShowStatusSchema,
-  tagline: z.string(),
+  tagline: z.string().nullable(),
   type: TvShowTypeSchema,
   vote_average: z.number(),
   vote_count: z.number(),

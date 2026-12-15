@@ -1,0 +1,15 @@
+/* Desktop : 33px sous le header et au-dessus du footer, 44px entre filtres et liste */
+section {
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+  padding: 33px 0;
+}
+
+/* Mobile (même point de rupture que les tailles de texte dans styles.css) */
+@media (max-width: 600px) {
+  section {
+    gap: 16px;
+    padding: 8px 0 25px;
+  }
+}

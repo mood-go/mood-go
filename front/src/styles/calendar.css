@@ -1,0 +1,425 @@
+/* ============================================================
+   Surcharges de la librairie angular-calendar pour app-calendar
+   Fichier global (importé par styles.css) : le DOM des vues est
+   généré par la librairie, inaccessible depuis le CSS du composant
+   sans ::ng-deep (déprécié). Le préfixe app-calendar limite ces
+   règles au calendrier, sans fuite dans le reste de l'appli.
+   Les variables --calendar-* sont définies dans calendar.css.
+   ============================================================ */
+
+/* ============================================================
+   Calendrier — vue mois (maquette)
+   ============================================================ */
+
+/* Conteneur : on retire le fond blanc de la librairie */
+app-calendar .cal-month-view {
+  background-color: transparent;
+  font-family: var(--font-body);
+}
+
+/* --- En-tête des jours (Lun., Mar., ...) --- */
+app-calendar .cal-month-view .cal-header {
+  gap: 6px;
+  margin-bottom: 4px;
+  text-align: left;
+}
+
+app-calendar .cal-month-view .cal-header .cal-cell {
+  padding: 8px 10px;
+  color: var(--text-secondary);
+  font-size: var(--fs-badge);
+  font-weight: 600;
+}
+
+/* Pas de fond au survol de l'en-tête */
+app-calendar .cal-month-view .cal-header .cal-cell:hover {
+  background-color: transparent;
+}
+
+/* --- Grille : on remplace les bordures par des espaces --- */
+app-calendar .cal-month-view .cal-days {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border: 0;
+}
+
+app-calendar .cal-month-view .cal-days .cal-cell-row {
+  gap: 6px;
+  border-bottom: 0;
+}
+
+/* Pas de fond gris sur la ligne survolée */
+app-calendar .cal-month-view .cal-cell-row:hover {
+  background-color: transparent;
+}
+
+/* --- Cases des jours --- */
+app-calendar .cal-month-view .cal-day-cell {
+  min-height: 140px;
+  padding: 18px 16px;
+  border: 0;
+  border-radius: 10px;
+  background-color: var(--surface);
+  color: var(--text);
+}
+
+/* Les bordures droites de la librairie sont retirées */
+app-calendar .cal-month-view .cal-day-cell:not(:last-child) {
+  border-right: 0;
+}
+
+/* Survol et jour ouvert : léger éclaircissement */
+app-calendar .cal-month-view .cal-cell-row .cal-cell:hover,
+app-calendar .cal-month-view .cal-cell.cal-has-events.cal-open {
+  background-color: var(--calendar-hover);
+}
+
+/* Aujourd'hui : même fond que les autres cases, contour visible dans les deux thèmes */
+app-calendar .cal-month-view .cal-day-cell.cal-today {
+  background-color: var(--surface);
+  outline: 2px solid var(--calendar-highlight);
+  outline-offset: -2px;
+}
+
+/* Jours du mois précédent / suivant : masqués mais la place reste */
+app-calendar .cal-month-view .cal-day-cell.cal-out-month {
+  visibility: hidden;
+}
+
+/* --- Numéro du jour : en haut à gauche --- */
+app-calendar .cal-month-view .cal-cell-top {
+  flex: 0 0 auto;
+  min-height: 0;
+}
+
+app-calendar .cal-month-view .cal-day-number {
+  float: none;
+  display: block;
+  margin: 0 0 10px;
+  opacity: 1;
+  color: var(--text);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+/* La librairie grossit le jour courant et colore le week-end : on annule */
+app-calendar .cal-month-view .cal-day-cell.cal-today .cal-day-number {
+  font-size: 0.875rem;
+}
+
+app-calendar .cal-month-view .cal-day-cell.cal-weekend .cal-day-number {
+  color: var(--text);
+}
+
+/* Badge « nombre d'événements » de la librairie : inutile ici */
+app-calendar .cal-month-view .cal-day-badge {
+  display: none;
+}
+
+/* --- Événements : pastille jaune --- */
+app-calendar .cal-month-view .cal-events {
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  margin: 0;
+  line-height: 1.4;
+}
+
+app-calendar .cal-month-view .cal-event {
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background-color: var(--accent);
+  color: var(--on-accent);
+  font-size: var(--fs-badge);
+  font-weight: 700;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* ============================================================
+   Calendrier — vues semaine et jour (maquette)
+   La vue jour réutilise le DOM de la vue semaine (.cal-week-view),
+   donc ces règles valent pour les deux.
+   ============================================================ */
+
+/* --- Conteneur : carte arrondie --- */
+app-calendar .cal-week-view {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background-color: var(--surface);
+  color: var(--text);
+  font-family: var(--font-body);
+}
+
+/* --- En-tête des jours (Lun. 9, Mar. 10, ...) --- */
+app-calendar .cal-week-view .cal-day-headers {
+  padding-left: 70px; /* aligne avec la colonne des heures */
+  border: 0;
+  border-bottom: 1px solid var(--divider);
+}
+
+app-calendar .cal-week-view .cal-day-headers .cal-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 8px;
+  border: 0;
+  border-left: 1px solid var(--divider);
+  background-color: transparent;
+}
+
+/* Le <br> de la librairie empêche le nom et le numéro d'être sur la même ligne */
+app-calendar .cal-week-view .cal-day-headers .cal-header br {
+  display: none;
+}
+
+/* Nom du jour */
+app-calendar .cal-week-view .cal-day-headers .cal-header b {
+  color: var(--text-secondary);
+  font-size: var(--fs-badge);
+  font-weight: 500;
+  text-transform: capitalize; /* « lundi » → « Lundi » */
+}
+
+/* Numéro du jour */
+app-calendar .cal-week-view .cal-day-headers span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 8px; /* le texte peut être plus long que « 14 » (ex. « déc. 14 ») */
+  border-radius: 999px; /* rond si court, pilule si long : jamais d'ovale */
+  opacity: 1;
+  white-space: nowrap;
+  color: var(--text);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+/* Aujourd'hui : numéro dans une pastille primaire */
+app-calendar .cal-week-view .cal-header.cal-today {
+  background-color: transparent;
+}
+
+app-calendar .cal-week-view .cal-header.cal-today span {
+  background-color: var(--primary);
+  color: var(--on-primary);
+}
+
+/* La librairie colore le week-end en rouge : on annule */
+app-calendar .cal-week-view .cal-header.cal-weekend span {
+  color: var(--text);
+}
+
+/* Survol de l'en-tête et focus clavier */
+app-calendar .cal-week-view .cal-day-headers .cal-header:hover {
+  background-color: var(--calendar-hover);
+}
+
+app-calendar .cal-week-view .cal-day-headers .cal-header:focus-visible {
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: calc(var(--focus-width) * -1);
+}
+
+/* --- Zone « toute la journée » --- */
+app-calendar .cal-week-view .cal-all-day-events {
+  border-color: var(--divider);
+}
+
+/* --- Grille des heures --- */
+app-calendar .cal-week-view .cal-time-events {
+  border: 0;
+}
+
+app-calendar .cal-week-view .cal-day-column {
+  border-left-color: var(--divider);
+}
+
+/* Pas de rayures une heure sur deux */
+app-calendar .cal-week-view .cal-hour-odd {
+  background-color: transparent;
+}
+
+/* Filet plein à chaque heure, rien à la demi-heure */
+app-calendar .cal-week-view .cal-hour:not(:last-child) .cal-hour-segment,
+app-calendar .cal-week-view .cal-hour:last-child :not(:last-child) .cal-hour-segment {
+  border-bottom: 0;
+}
+
+app-calendar .cal-week-view .cal-hour:not(:last-child) {
+  border-bottom: 1px solid var(--divider);
+}
+
+/* Survol d'un créneau */
+app-calendar
+  .cal-week-view
+  .cal-time-events
+  .cal-day-columns:not(.cal-resize-active)
+  .cal-hour-segment:hover {
+  background-color: var(--calendar-hover);
+}
+
+/* Libellés des heures : petits, alignés à droite */
+app-calendar .cal-week-view .cal-time {
+  padding: 0 12px 0 0;
+  color: var(--text-secondary);
+  font-size: var(--fs-badge); /* 11px était trop petit à lire */
+  font-weight: 600;
+  text-align: right;
+}
+
+/* --- Événements : pastille jaune --- */
+app-calendar .cal-week-view .cal-time-events .cal-event,
+app-calendar .cal-week-view .cal-all-day-events .cal-event {
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 6px;
+  background-color: var(--accent);
+  color: var(--on-accent);
+  font-size: var(--fs-badge);
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: normal;
+}
+
+app-calendar .cal-week-view .cal-event:focus-visible {
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* --- Ligne de l'heure actuelle : trait avec un point (visible dans les deux thèmes) --- */
+app-calendar .cal-week-view .cal-current-time-marker {
+  height: 2px;
+  background-color: var(--calendar-highlight);
+}
+
+app-calendar .cal-week-view .cal-current-time-marker::before {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: -4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--calendar-highlight);
+}
+
+/* --- Vue jour : un peu d'air autour de la grille --- */
+app-calendar .cal-day-view .cal-week-view {
+  padding: 12px 12px 12px 0;
+}
+
+/* ============================================================
+   Mobile (≤ 600px, même point d'arrêt que styles.css)
+   ============================================================ */
+@media (max-width: 600px) {
+  /* --- Vue mois : cases compactes --- */
+  app-calendar .cal-month-view .cal-header,
+  app-calendar .cal-month-view .cal-days,
+  app-calendar .cal-month-view .cal-days .cal-cell-row {
+    gap: 3px;
+  }
+
+  /* Noms des jours : centrés, coupés s'ils sont trop longs */
+  app-calendar .cal-month-view .cal-header .cal-cell {
+    overflow: hidden;
+    padding: 6px 2px;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  app-calendar .cal-month-view .cal-day-cell {
+    min-height: 64px;
+    padding: 6px 4px;
+    border-radius: 8px;
+  }
+
+  app-calendar .cal-month-view .cal-day-number {
+    margin-bottom: 4px;
+    text-align: center;
+  }
+
+  /* Événements : un point jaune au lieu du texte (trop peu de place) */
+  app-calendar .cal-month-view .cal-events {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  app-calendar .cal-month-view .cal-event {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border-radius: 50%;
+    font-size: 0; /* masque le titre à l'écran */
+  }
+
+  /* --- Vues semaine et jour : colonne des heures réduite (70px → 44px) --- */
+  app-calendar .cal-week-view .cal-time-label-column,
+  app-calendar .cal-week-view .cal-time {
+    width: 44px;
+  }
+
+  app-calendar .cal-week-view .cal-time {
+    padding-right: 6px;
+  }
+
+  app-calendar .cal-week-view .cal-day-headers {
+    padding-left: 44px; /* reste aligné avec la colonne des heures */
+  }
+
+  /* Vue jour : la librairie décale les événements et la ligne de l'heure de 70px */
+  app-calendar .cal-day-view .cal-events-container {
+    margin-left: 44px;
+  }
+
+  app-calendar .cal-day-view .cal-current-time-marker {
+    margin-left: 44px;
+    width: calc(100% - 44px);
+  }
+
+  app-calendar .cal-day-view .cal-week-view {
+    padding: 8px 8px 8px 0;
+  }
+
+  /* --- Vue semaine : 7 colonnes ne tiennent pas, on fait défiler à l'horizontale --- */
+  app-calendar mwl-calendar-week-view:not(.cal-day-view) {
+    display: block;
+    overflow-x: auto;
+    border-radius: 12px;
+  }
+
+  app-calendar mwl-calendar-week-view:not(.cal-day-view) .cal-week-view {
+    min-width: 560px; /* environ 73px par jour */
+  }
+
+  /* La colonne des heures reste visible pendant le défilement */
+  app-calendar mwl-calendar-week-view:not(.cal-day-view) .cal-time-label-column {
+    position: sticky;
+    left: 0;
+    z-index: 3; /* au-dessus des événements et de la ligne de l'heure */
+    background-color: var(--surface);
+  }
+
+  /* En-tête : nom du jour au-dessus du numéro */
+  app-calendar .cal-week-view .cal-day-headers .cal-header {
+    flex-direction: column;
+    gap: 2px;
+    padding: 8px 2px;
+  }
+
+  app-calendar .cal-week-view .cal-day-headers span {
+    padding: 0 6px;
+    font-size: 0.75rem;
+  }
+}

@@ -1,7 +1,7 @@
 import { MediaDetails } from '../models/media.model';
 import { MovieDetails } from '../models/movie.model';
 import { Genre } from '../models/genre.model';
-import { getImageUrl } from '../utils/tmdb-image';
+import { getImageKind, getImageUrl } from '../utils/tmdb-image';
 import { Movie } from '../models/movie.model';
 import { getGenreNames } from '../utils/tmdb-genre';
 
@@ -36,6 +36,7 @@ export function toMovieMediaDetails(movie: MovieDetails): MediaDetails {
     casting: movie.credits.cast.map((member) => member.name).slice(0, 3),
     rating: movie.vote_average,
     imageUrl: getImageUrl(movie),
+    imageKind: getImageKind(movie),
     genres: movie.genres.map((genre) => genre.name),
   };
 }
@@ -45,13 +46,14 @@ export function toMovieCards(movie: Movie, genres: Genre[]): MediaDetails {
     mediaType: 'movie',
     title: movie.title,
     author: null,
-    releaseDate: movie.release_date,
+    releaseDate: movie.release_date ?? null,
     duration: null,
     description: movie.overview,
     providerUrl: null,
     casting: null,
     rating: movie.vote_average,
     imageUrl: getImageUrl(movie),
+    imageKind: getImageKind(movie),
     genres: getGenreNames(movie.genre_ids, genres),
   };
 }
