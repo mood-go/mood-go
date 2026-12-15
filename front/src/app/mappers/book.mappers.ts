@@ -1,4 +1,5 @@
 import { Book, GoogleVolume } from '../models/book.model';
+import { MediaDetails } from '../models/media.model';
 
 export function toBook({ id, volumeInfo: info, saleInfo }: GoogleVolume): Book {
   const forSale = saleInfo?.saleability === 'FOR_SALE';
@@ -19,6 +20,25 @@ export function toBook({ id, volumeInfo: info, saleInfo }: GoogleVolume): Book {
     buyUrl: forSale ? (saleInfo?.buyLink ?? null) : null,
     price: forSale ? (saleInfo?.retailPrice?.amount ?? null) : null,
     currency: forSale ? (saleInfo?.retailPrice?.currencyCode ?? null) : null,
+  };
+}
+
+export function toBookCards(book: Book): MediaDetails {
+  return {
+    id: book.id,
+    mediaType: 'book',
+    title: book.title,
+    author: book.authors.length > 0 ? { name: book.authors, type: 'Auteur·e' } : null,
+    releaseDate: book.publishedDate,
+    duration: book.pageCount ? { duration: book.pageCount, type: 'page(s)' } : null,
+    description: book.description,
+    providerUrl: null,
+    casting: null,
+    rating: null,
+    imageUrl: book.coverUrl,
+    // Une couverture est verticale, comme une affiche de film
+    imageKind: book.coverUrl ? 'poster' : 'fallback',
+    genres: book.categories,
   };
 }
 

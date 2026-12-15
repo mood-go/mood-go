@@ -39,7 +39,7 @@ export class FilterList {
     this.search.set('');
   }
 
-  protected toggleGenre(id: number, checked: boolean) {
+  protected toggleGenre(id: string, checked: boolean) {
     if (checked) {
       this.filter.update((el) => ({ ...el, typeGenre: [...el.typeGenre, id], pageNumber: 1 }));
       this.search.set('');
@@ -52,18 +52,7 @@ export class FilterList {
     }
   }
 
-  visibleGenre = computed(() => {
-    const genres = this.genreService.genres();
-    const activity = this.filter().activity;
-    const genreToKeep = MEDIA_TYPE_SLUG[activity].genreToKeep;
-
-    if (!genreToKeep) {
-      return genres;
-    }
-
-    const idsToKeep = genreToKeep.map((genre) => genre.id);
-    return genres.filter((genre) => idsToKeep.includes(genre.id));
-  });
+  visibleGenre = computed(() => MEDIA_TYPE_SLUG[this.filter().activity].genreToKeep);
 
   visibleSort = computed(() => MEDIA_TYPE_SLUG[this.filter().activity].sortOptions);
 
