@@ -1,21 +1,38 @@
-<article class="details">
-    <p class="details__date">
-    <time [dateTime]="schedule.startDate">{{ schedule.startDate | date: 'dd/MM/yy' }}</time>–<time [dateTime]="schedule.endDate">{{ schedule.endDate | date: 'dd/MM/yy' }}</time>
-    {{ schedule.openingDetails }} :
-    {{ schedule.startTime | date: 'HH:mm' }} - {{ schedule.endTime | date: 'HH:mm' }}
-  </p>
+@if (status() === 'loading') {
+  <p>Chargement…</p>
+} @else if (status() === 'error') {
+  <p role="alert">Oups, quelque chose s'est mal passé</p>
+} @else if (event(); as event) {
+  <article class="details">
+    @if (schedule(); as schedule) {
+      <p class="details__date">
+        <time [dateTime]="schedule.startDate">{{ schedule.startDate | date: 'dd/MM/yy' }}</time>
+        @if (schedule.endDate && schedule.endDate !== schedule.startDate) {
+          – <time [dateTime]="schedule.endDate">{{ schedule.endDate | date: 'dd/MM/yy' }}</time>
+        }
+        @if (schedule.startTime) {
+          · {{ schedule.startTime }}
+          @if (schedule.endTime) { - {{ schedule.endTime }} }
+        }
+      </p>
+    }
 
-  <h1 id="outdoor-title">{{ event.label }}</h1>
+    <h1 id="outdoor-title">{{ event.label['@fr'] }}</h1>
 
-  <p class="details__address">{{ address.streetAddress }}, {{ address.addressLocality }}</p>
+    @if (address(); as address) {
+      <p class="details__address">{{ address.streetAddress?.[0] }}, {{ address.addressLocality }}</p>
+    }
 
-  <section class="details__card" aria-label="Description">
-    <p>{{ description }}</p>
-  </section>
+    @if (description()) {
+      <section class="details__card" aria-label="Description">
+        <p>{{ description() }}</p>
+      </section>
+    }
 
-  <div class="details__actions">
-    <button type="button">Ajouter au calendrier</button>
-    <button type="button">Partager</button>
-    <button type="button" aria-pressed="false" [attr.aria-label]="'Ajouter ' + event.label + ' aux favoris'">♡</button>
-  </div>
-</article>
+    <div class="details__actions">
+      <button type="button">Ajouter au calendrier</button>
+      <button type="button">Partager</button>
+      <button type="button" aria-pressed="false" [attr.aria-label]="'Ajouter ' + event.label['@fr'] + ' aux favoris'">♡</button>
+    </div>
+  </article>
+}
