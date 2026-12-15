@@ -36,12 +36,12 @@ export class Types {
   }
   ]
 
- tvTypes: Type[] = [{ nameType: "Diffusées aujourd'hui", valueChoiceType: "airing_today", routerLink: "/categories" },
+  tvTypes: Type[] = [{ nameType: "Diffusées aujourd'hui", valueChoiceType: "airing_today", routerLink: "/categories" },
   {
-    nameType: "Film populaires", valueChoiceType: "popular", routerLink: "/categories"
+    nameType: "Séries populaires", valueChoiceType: "popular", routerLink: "/categories"
   },
   {
-    nameType: "Films les mieux notés", valueChoiceType: "top_rated", routerLink: "/categories"
+    nameType: "Séries les mieux notées", valueChoiceType: "top_rated", routerLink: "/categories"
   },
   {
     nameType: "En cours de diffusion", valueChoiceType: "on_the_air", routerLink: "/categories"
@@ -52,11 +52,10 @@ export class Types {
       this.types.set(this.movieTypes)
     }
     else if (this.choiceActivityInternal() === 'tv') {
-  this.types.set(this.tvTypes);
-}
+      this.types.set(this.tvTypes);
+    }
   }
-
-
+  
   methodFor(valuechoiceType: string): () => void {
     return () => this.valueChoiceType(valuechoiceType);
   }

@@ -26,6 +26,7 @@ export class ServiceStep {
       sort_by: this.choiceType(),
       with_genres: this.choiceCategory().join(','),
       with_origin_country: this.choiceCountry(),
+      language: 'fr-FR'
     };
 
     const response = await firstValueFrom(
@@ -53,6 +54,7 @@ export class ServiceStep {
     const params = {
       with_genres: this.choiceCategory().join(','),
       sort_by: this.choiceType(),
+      language: 'fr-FR'
     };
 
     const response = await firstValueFrom(

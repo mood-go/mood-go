@@ -1,8 +1,6 @@
-import { Component, inject, input, signal , computed } from '@angular/core';
+import { Component, inject, input, signal, computed } from '@angular/core';
 import { ServiceStep } from '../../services/service-step.service';
 import { SelectButton } from '../select-button/select-button';
-
-import { Category } from '../../models/movieAndTvShow.model';
 import { LinkNavigationActivityInternal } from '../link-navigation-activity-internal/link-navigation-activity-internal';
 import { GenreService } from '../../services/genre.service';
 
@@ -21,11 +19,15 @@ export class Categories {
   private choiceCategory = this.serviceStep.choiceCategory;
   private serviceGenre = inject(GenreService);
   private readonly hiddenGenreIds = [37, 35, 80, 18, 14, 27, 10402, 9648, 878, 53];
-// Liste des genres TMDB sans ceux qu'on ne propose pas
-protected categories = computed(() =>
-  this.serviceGenre.genres().filter(genre => !this.hiddenGenreIds.includes(genre.id))
-);
- 
+  private readonly hiddenTvGenreIds = [37, 10751, 10762, 10763, 10766, 10767, 10768];
+  // Liste des genres cachés selon l'activité choisie (films ou séries)
+  private hiddenIds = computed(() =>
+    this.choiceActivityInternal() === 'movie' ? this.hiddenGenreIds : this.hiddenTvGenreIds
+  );
+  protected categories = computed(() =>
+    this.serviceGenre.genres().filter(genre => !this.hiddenIds().includes(genre.id))
+  );
+
 
   constructor() {
     this.loadCategories();
@@ -42,7 +44,7 @@ protected categories = computed(() =>
 
     else if (this.choiceCategory().length < 3) {
       this.choiceCategory.update(categories => [...categories, id]);
-         this.messageNumberCategory.set('3 choix possibles');
+      this.messageNumberCategory.set('3 choix possibles');
     }
     else {
       this.messageNumberCategory.set('Vous ne pouvez sélectionner que 3 catégories maximum.');

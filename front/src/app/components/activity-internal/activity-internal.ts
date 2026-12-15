@@ -47,12 +47,12 @@ export class ActivityInternal {
     }
   ];
 
-  methodChoiceActivityInternal(namechoice: activityInternal ): void {
+  methodChoiceActivityInternal(namechoice: activityInternal): void {
     this.choiceActivityInternal.set(namechoice);
   }
 
   methodFor(namechoice: activityInternal): () => void {
-  return () => this.methodChoiceActivityInternal(namechoice);
-}
+    return () => this.methodChoiceActivityInternal(namechoice);
+  }
 
 }
