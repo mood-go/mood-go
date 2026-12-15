@@ -33,7 +33,7 @@
 
     <div class="create-group-name">
       <span [class]="'create-group-avatar color-swatch--' + colorChoice()" aria-hidden="true">{{
-        fistLetterName() || 'L'
+        firstLetterName() || 'L'
       }}</span>
       <div class="field">
         <label class="field-label" for="group-name">
@@ -65,148 +65,34 @@
     <fieldset class="field-group">
       <legend class="field-label">Couleur du groupe</legend>
       <div class="color-list">
-        <div class="color-option">
-          <input
-            id="color-yellow"
-            class="visually-hidden"
-            type="radio"
-            value="YELLOW"
-            [formField]="groupForm.color"
-          />
-          <label for="color-yellow" class="color-label">
-            <span class="color-swatch color-swatch--YELLOW" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" focusable="false">
-                <path
-                  d="M3.5 8.5l3 3 6-7"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-              </svg>
-            </span>
-            Jaune
-          </label>
-        </div>
-        <div class="color-option">
-          <input
-            id="color-blue"
-            class="visually-hidden"
-            type="radio"
-            value="BLUE"
-            [formField]="groupForm.color"
-          />
-          <label for="color-blue" class="color-label">
-            <span class="color-swatch color-swatch--BLUE" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" focusable="false">
-                <path
-                  d="M3.5 8.5l3 3 6-7"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-              </svg>
-            </span>
-            Bleu
-          </label>
-        </div>
-        <div class="color-option">
-          <input
-            id="color-red"
-            class="visually-hidden"
-            type="radio"
-            value="RED"
-            [formField]="groupForm.color"
-          />
-          <label for="color-red" class="color-label">
-            <span class="color-swatch color-swatch--RED" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" focusable="false">
-                <path
-                  d="M3.5 8.5l3 3 6-7"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-              </svg>
-            </span>
-            Rouge
-          </label>
-        </div>
-        <div class="color-option">
-          <input
-            id="color-green"
-            class="visually-hidden"
-            type="radio"
-            value="GREEN"
-            [formField]="groupForm.color"
-          />
-          <label for="color-green" class="color-label">
-            <span class="color-swatch color-swatch--GREEN" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" focusable="false">
-                <path
-                  d="M3.5 8.5l3 3 6-7"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-              </svg>
-            </span>
-            Vert
-          </label>
-        </div>
-        <div class="color-option">
-          <input
-            id="color-white"
-            class="visually-hidden"
-            type="radio"
-            value="WHITE"
-            [formField]="groupForm.color"
-          />
-          <label for="color-white" class="color-label">
-            <span class="color-swatch color-swatch--WHITE" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" focusable="false">
-                <path
-                  d="M3.5 8.5l3 3 6-7"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-              </svg>
-            </span>
-            Blanc
-          </label>
-        </div>
-        <div class="color-option">
-          <input
-            id="color-grey"
-            class="visually-hidden"
-            type="radio"
-            value="GREY"
-            [formField]="groupForm.color"
-          />
-          <label for="color-grey" class="color-label">
-            <span class="color-swatch color-swatch--GREY" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" focusable="false">
-                <path
-                  d="M3.5 8.5l3 3 6-7"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-              </svg>
-            </span>
-            Gris
-          </label>
-        </div>
+        @for (color of groupColor; track $index) {
+          <div class="color-option">
+            <input
+              [id]="'color-' + color"
+              class="visually-hidden"
+              type="radio"
+              [value]="color"
+              [formField]="groupForm.color"
+            />
+            <label [for]="'color-' + color" class="color-label">
+              <span [class]="'color-swatch color-swatch--' + color" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" focusable="false">
+                  <path
+                    d="M3.5 8.5l3 3 6-7"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </span>
+              {{ colorLabels[color] }}
+            </label>
+          </div>
+        }
       </div>
     </fieldset>
 
-    <!-- Invitations : par email puis par lien -->
     <fieldset class="field-group">
       <legend class="field-label">Inviter des membres</legend>
 
@@ -251,7 +137,6 @@
       </p>
     </fieldset>
 
-    <!-- Actions -->
     <div class="create-group-actions">
       <app-button text="Annuler" type="ghost" (click)="toggleOpen.emit()" />
       <app-button text="Créer le groupe" />

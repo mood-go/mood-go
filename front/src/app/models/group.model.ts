@@ -12,3 +12,13 @@ export const GroupSchema = z.object({
 });
 
 export type Group = z.infer<typeof GroupSchema>;
+
+export type GroupColor = Group['color'];
+export const GROUP_COLOR_LABELS: Record<GroupColor, string> = {
+  BLUE: 'Bleu',
+  RED: 'Rouge',
+  YELLOW: 'Jaune',
+  GREEN: 'Vert',
+  WHITE: 'Blanc',
+  GREY: 'Gris',
+};
