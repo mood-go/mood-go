@@ -1,0 +1,30 @@
+<section class="step-page" aria-labelledby="step-title">
+  <app-step-progress [current]="3" [total]="4" />
+
+  <header class="step-header">
+    <h1 id="step-title" class="step-title">Dis-nous ce qui te fait vibrer</h1>
+    <!-- aria-live : le lecteur d'écran annonce le compteur et le message de limite -->
+    <p class="step-subtitle" aria-live="polite">
+      {{ messageNumberCategory() }}
+    </p>
+  </header>
+
+  <div class="choices">
+    @for (category of categories(); track $index) {
+      <app-select-button
+        [name]="category.name"
+        [method]="methodFor(category.id)"
+        [selected]="choiceCategory().includes(category.id)"
+      ></app-select-button>
+    }
+   @empty {
+  <p class="empty" role="status">
+    Impossible d'afficher les catégories pour le moment. Reviens à l'étape précédente ou recommence un peu plus tard.
+  </p>
+}
+  </div>
+
+ <app-link-navigation-activity-internal nextLink = "/pays-origine"
+  [canGoNext]="choiceCategory().length > 0"
+/>
+</section>

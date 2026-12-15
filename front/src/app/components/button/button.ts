@@ -8,6 +8,6 @@ import { Component, input } from '@angular/core';
 })
 export class Button {
   text = input.required<string>();
-  type = input<'primary' | 'ghost'>('primary');
+  type = input<'primary' | 'ghost' | 'outline'>('primary');
   iconPosition = input<'left' | 'right'>('right');
 }
