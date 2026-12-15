@@ -1,16 +1,22 @@
 import { Component, computed, signal } from '@angular/core';
 import { Pagination } from '../../components/pagination/pagination';
 import { Button } from '../../components/button/button';
-import { GroupdCard } from '../../components/groupd-card/groupd-card';
 import { Group } from '../../models/group.model';
+import { CreateGroup } from '../../components/create-group/create-group';
+import { GroupCard } from '../../components/group-card/group-card';
 
 @Component({
-  imports: [Pagination, Button, GroupdCard],
+  imports: [Pagination, Button, CreateGroup, GroupCard],
   selector: 'app-groups',
   styleUrl: './groups.css',
   templateUrl: './groups.html',
 })
 export class Groups {
+  isOpen = signal<boolean>(false);
+  toggleOpen() {
+    this.isOpen.set(!this.isOpen());
+  }
+
   groups: Group[] = [
     {
       id: 1,

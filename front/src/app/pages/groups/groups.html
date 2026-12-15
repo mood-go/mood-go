@@ -5,7 +5,7 @@
       <p class="groups-count">{{ groupLength() || 0 }} groupes</p>
     </div>
 
-    <app-button text="Création d'un groupe" iconPosition="left">
+    <app-button text="Création d'un groupe" iconPosition="left" (click)="toggleOpen()">
       <svg
         icon
         width="16"
@@ -19,14 +19,23 @@
       </svg>
     </app-button>
   </header>
+  @if (isOpen()) {
+    <app-create-group [isOpen]="isOpen" (toggleOpen)="toggleOpen()" />
+  }
 
   <ul class="groups-list">
     @for (group of pageGroup(); track group.id) {
       <li>
-        <app-groupd-card [group]="group" />
+        <app-group-card [group]="group" />
       </li>
+    } @empty {
+      <p>Aucun groupes</p>
     }
   </ul>
 
-  <app-pagination [currentPage]="page()" [pageCount]="pageCount()" (currentPageChange)="changePage($event)"></app-pagination>
+  <app-pagination
+    [currentPage]="page()"
+    [pageCount]="pageCount()"
+    (currentPageChange)="changePage($event)"
+  ></app-pagination>
 </section>

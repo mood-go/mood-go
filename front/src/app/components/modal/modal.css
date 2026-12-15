@@ -22,6 +22,40 @@
   background: var(--surface);
   color: var(--text);
   box-shadow: 0 1.5rem 3rem var(--shadow-menu);
+
+  /* Scrollbar personnalisée (propriétés standard : Chrome, Edge, Firefox) */
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent; /* poignée, puis rail */
+}
+
+/* Survol : la poignée s'éclaircit pour montrer qu'on peut la saisir */
+@media (hover: hover) {
+  .modal:hover {
+    scrollbar-color: var(--text-secondary) transparent;
+  }
+}
+
+/* ---------- Safari (pas encore de scrollbar-color) ----------
+   Les pseudo-éléments -webkit- ne servent que là où le standard manque */
+@supports not (scrollbar-color: auto) {
+  .modal::-webkit-scrollbar {
+    width: 0.5rem;
+  }
+
+  /* Le rail s'arrête avant les coins arrondis de la boîte */
+  .modal::-webkit-scrollbar-track {
+    margin-block: 1.25rem;
+    background: transparent;
+  }
+
+  .modal::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: var(--border);
+  }
+
+  .modal::-webkit-scrollbar-thumb:hover {
+    background: var(--text-secondary);
+  }
 }
 
 /* ---------- Mobile ---------- */

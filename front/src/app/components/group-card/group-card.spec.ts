@@ -1,16 +1,16 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { GroupdCard } from './groupd-card';
+import { GroupCard } from './group-card';
 
 describe('GroupdCard', () => {
-  let component: GroupdCard;
-  let fixture: ComponentFixture<GroupdCard>;
+  let component: GroupCard;
+  let fixture: ComponentFixture<GroupCard>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [GroupdCard],
+      imports: [GroupCard],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(GroupdCard);
+    fixture = TestBed.createComponent(GroupCard);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

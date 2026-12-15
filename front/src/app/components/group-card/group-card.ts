@@ -4,10 +4,10 @@ import { DatePipe } from '@angular/common';
 
 @Component({
   imports: [DatePipe],
-  selector: 'app-groupd-card',
-  styleUrl: './groupd-card.css',
-  templateUrl: './groupd-card.html',
+  selector: 'app-group-card',
+  styleUrl: './group-card.css',
+  templateUrl: './group-card.html',
 })
-export class GroupdCard {
+export class GroupCard {
   readonly group = input.required<Group>();
 }

@@ -1,0 +1,248 @@
+<app-modal [isOpen]="isOpen()">
+  <form class="create-group" aria-labelledby="create-group-title">
+    <!-- En-tête : titre + bouton de fermeture -->
+    <div class="create-group-header">
+      <div>
+        <h2 id="create-group-title" class="create-group-title">Créer un groupe</h2>
+        <p class="create-group-required">
+          Les champs marqués d'un astérisque (*) sont obligatoires.
+        </p>
+      </div>
+      <button
+        type="button"
+        class="create-group-close"
+        aria-label="Fermer la fenêtre"
+        (click)="toggleOpen.emit()"
+      >
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 16 16"
+          fill="none"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path
+            d="M4 4l8 8M12 4l-8 8"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Nom du groupe, avec l'aperçu de la pastille -->
+    <div class="create-group-name">
+      <span class="create-group-avatar" aria-hidden="true">L</span>
+      <div class="field">
+        <label class="field-label" for="group-name">
+          Nom du groupe <span class="field-required" aria-hidden="true">*</span>
+        </label>
+        <input
+          id="group-name"
+          class="field-input"
+          type="text"
+          name="name"
+          placeholder="Les copains du jeudi"
+          maxlength="40"
+          required
+          aria-describedby="group-name-hint"
+        />
+        <p id="group-name-hint" class="field-hint">40 caractères maximum.</p>
+      </div>
+    </div>
+
+    <!-- Description -->
+    <div class="field">
+      <label class="field-label" for="group-description">Description</label>
+      <textarea
+        id="group-description"
+        class="field-input field-textarea"
+        name="description"
+        rows="2"
+        placeholder="Sorties du week-end, ciné, jeux…"
+      ></textarea>
+    </div>
+
+    <!-- Couleur : un groupe de boutons radio -->
+    <fieldset class="field-group">
+      <legend class="field-label">Couleur du groupe</legend>
+      <div class="color-list">
+        <div class="color-option">
+          <input
+            id="color-sun"
+            class="visually-hidden"
+            type="radio"
+            name="color"
+            value="sun"
+            checked
+          />
+          <label for="color-sun" class="color-label">
+            <span class="color-swatch color-swatch--sun" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" focusable="false">
+                <path
+                  d="M3.5 8.5l3 3 6-7"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
+            Soleil
+          </label>
+        </div>
+        <div class="color-option">
+          <input id="color-blue" class="visually-hidden" type="radio" name="color" value="blue" />
+          <label for="color-blue" class="color-label">
+            <span class="color-swatch color-swatch--blue" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" focusable="false">
+                <path
+                  d="M3.5 8.5l3 3 6-7"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
+            Bleu
+          </label>
+        </div>
+        <div class="color-option">
+          <input id="color-mint" class="visually-hidden" type="radio" name="color" value="mint" />
+          <label for="color-mint" class="color-label">
+            <span class="color-swatch color-swatch--mint" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" focusable="false">
+                <path
+                  d="M3.5 8.5l3 3 6-7"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
+            Menthe
+          </label>
+        </div>
+        <div class="color-option">
+          <input id="color-peach" class="visually-hidden" type="radio" name="color" value="peach" />
+          <label for="color-peach" class="color-label">
+            <span class="color-swatch color-swatch--peach" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" focusable="false">
+                <path
+                  d="M3.5 8.5l3 3 6-7"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
+            Pêche
+          </label>
+        </div>
+        <div class="color-option">
+          <input id="color-lilac" class="visually-hidden" type="radio" name="color" value="lilac" />
+          <label for="color-lilac" class="color-label">
+            <span class="color-swatch color-swatch--lilac" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" focusable="false">
+                <path
+                  d="M3.5 8.5l3 3 6-7"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
+            Lilas
+          </label>
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- Invitations : par email puis par lien -->
+    <fieldset class="field-group">
+      <legend class="field-label">Inviter des membres</legend>
+
+      <label class="field-sublabel" for="invite-email">Par email</label>
+      <div class="invite-row">
+        <input
+          id="invite-email"
+          class="field-input"
+          type="email"
+          name="inviteEmail"
+          placeholder="nom@exemple.fr"
+          autocomplete="email"
+          aria-describedby="invite-email-hint"
+        />
+        <app-button text="Ajouter" type="ghost" />
+      </div>
+
+      <ul class="invite-list" aria-label="Emails invités">
+        <li class="invite-chip">
+          ami1@exemple.fr
+          <button type="button" class="invite-chip-remove" aria-label="Retirer ami1@exemple.fr">
+            <svg
+              width="10"
+              height="10"
+              viewBox="0 0 16 16"
+              fill="none"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path
+                d="M4 4l8 8M12 4l-8 8"
+                stroke="currentColor"
+                stroke-width="2.5"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+        </li>
+      </ul>
+      <p id="invite-email-hint" class="field-hint">
+        Une invitation part à chaque adresse à la création du groupe.
+      </p>
+
+      <div class="invite-link">
+        <svg
+          class="invite-link-icon"
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path
+            d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+          <path
+            d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+        </svg>
+        <div class="invite-link-text">
+          <p class="invite-link-title">Ou par lien d'invitation</p>
+          <p class="invite-link-url">moodgo.fr/i/code · valable 7 jours</p>
+        </div>
+        <button type="button" class="invite-link-copy">Copier le lien</button>
+      </div>
+    </fieldset>
+
+    <!-- Actions -->
+    <div class="create-group-actions">
+      <app-button text="Annuler" type="ghost" (click)="toggleOpen.emit()" />
+      <app-button text="Créer le groupe" />
+    </div>
+  </form>
+</app-modal>
