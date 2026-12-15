@@ -4,22 +4,21 @@ import { HttpClient } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
 import { environment } from '../../environments/environment';
 
-
 @Service()
 export class CountryService {
-
-  private readonly http = inject(HttpClient)
+  private readonly http = inject(HttpClient);
   readonly countries = signal<Country[]>([]);
-  loading = signal<string>('')
+  loading = signal<string>('');
 
   async getCountries(): Promise<void> {
-
-    this.loading.set('Chargement en cours')
+    this.loading.set('Chargement en cours');
     try {
       const headers = { Authorization: `Bearer ${environment.tmdbApiTokenAccess}` };
 
       const response = await firstValueFrom(
-        this.http.get<unknown>(`${environment.tmdbApiUrl}/configuration/countries?language=fr-FR`, { headers })
+        this.http.get<unknown>(`${environment.tmdbApiUrl}/configuration/countries?language=fr-FR`, {
+          headers,
+        }),
       );
       const result = CountriesResponseSchema.safeParse(response);
       if (result.error) {
@@ -29,9 +28,8 @@ export class CountryService {
       this.countries.set(result.data);
     } catch (e) {
       console.error(e);
-    }
-    finally {
-      this.loading.set('')
+    } finally {
+      this.loading.set('');
     }
   }
 }
