@@ -28,8 +28,8 @@ import { OutdoorDetails } from './pages/outdoor-details/outdoor-details';
 export const routes: Routes = [
   { path: '', component: Home },
   { path: 'events', component: EventList },
-  { path: 'activites-interieur', component: InternActivity },
-  {path: 'activites-exterieures', component: EventList},
+  { path: 'activites-interieures', component: InternActivity },
+  { path: 'activites-exterieures', component: EventList },
   { path: 'activites-exterieures/:id', component: OutdoorDetails },
   {
     path: 'evenement/details/:type/:id',
