@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { EventCard } from './event-card';
 
 describe('EventCard', () => {
@@ -8,6 +9,7 @@ describe('EventCard', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [EventCard],
+      providers: [provideRouter([])],
     }).compileComponents();
 
     fixture = TestBed.createComponent(EventCard);
