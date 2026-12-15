@@ -1,0 +1,10 @@
+<div class="step-progress">
+  <p class="step-label">Étape {{ current() }} sur {{ total() }}</p>
+  <!-- Barres décoratives : le texte « Étape x sur y » donne déjà l'info -->
+  <div class="step-bars" aria-hidden="true">
+    @for (step of steps(); track step) {
+      <!-- Barre colorée si l'étape est atteinte -->
+      <span class="bar" [class.is-done]="step <= current()"></span>
+    }
+  </div>
+</div>
