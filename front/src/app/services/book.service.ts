@@ -85,9 +85,13 @@ export class BookService {
       if (this.lastKey !== key) {
         return;
       }
-      this.filtered.set(response.items.map((book) => toBookCards(book)));
-      this.totalPages.set(Math.min(Math.ceil(response.totalItems / MAX_BOOK_PAGES)));
 
+      this.filtered.set(response.items.map((book) => toBookCards(book)));
+      if (filter.pageNumber === 1) {
+        this.totalPages.set(
+          Math.min(Math.ceil(response.totalItems / BOOKS_PER_PAGE), MAX_BOOK_PAGES),
+        );
+      }
       this.filteringStatus.set('success');
     } catch (e) {
       this.cache.delete(key);
