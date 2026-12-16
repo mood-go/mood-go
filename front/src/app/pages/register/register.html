@@ -1,1 +1,197 @@
-<p>register works!</p>
+<div class="register">
+  <picture>
+    <source
+      media="(max-width: 768px)"
+      srcset="/assets/images/login/login-mobile.webp"
+      width="355"
+      height="219"
+    />
+    <img
+      class="register__image"
+      src="/assets/images/login/login-desktop.webp"
+      width="620"
+      height="520"
+      alt="Moodgo : Un mood. Une idée. Go."
+    />
+  </picture>
+
+  <section class="register__content" aria-labelledby="register-title">
+    <h1 id="register-title" class="register__title">Créer un compte</h1>
+
+    <!-- formRoot : à l'envoi, marque les champs comme touchés et lance send() si tout est valide -->
+    <form [formRoot]="userForm" #registerForm>
+      <!-- Pseudo -->
+      <div class="field">
+        <label for="username">Pseudo *</label>
+        <input
+          id="username"
+          class="field__input"
+          type="text"
+          autocomplete="username"
+          [formField]="userForm.username"
+          [class.is-invalid]="userForm.username().touched() && userForm.username().invalid()"
+          aria-describedby="username-error"
+        />
+        @if (userForm.username().touched() && userForm.username().invalid()) {
+          <p id="username-error" class="field__error">
+            {{ userForm.username().errors()[0].message }}
+          </p>
+        }
+      </div>
+
+      <!-- Email -->
+      <div class="field">
+        <label for="email">Email *</label>
+        <input
+          id="email"
+          class="field__input"
+          type="email"
+          autocomplete="email"
+          [formField]="userForm.email"
+          [class.is-invalid]="userForm.email().touched() && userForm.email().invalid()"
+          aria-describedby="email-error"
+        />
+        @if (userForm.email().touched() && userForm.email().invalid()) {
+          <p id="email-error" class="field__error">
+            {{ userForm.email().errors()[0].message }}
+          </p>
+        }
+      </div>
+
+      <!-- Année de naissance -->
+      <div class="field">
+        <label for="birthYear">Année de naissance *</label>
+        <select
+          id="birthYear"
+          class="field__input"
+          [formField]="userForm.birthYear"
+          [class.is-invalid]="userForm.birthYear().touched() && userForm.birthYear().invalid()"
+          aria-describedby="birthYear-error"
+        >
+          <option value="" disabled>Choisis une année</option>
+          @for (year of years; track year) {
+            <option [value]="year">{{ year }}</option>
+          }
+        </select>
+        @if (userForm.birthYear().touched() && userForm.birthYear().invalid()) {
+          <p id="birthYear-error" class="field__error">
+            {{ userForm.birthYear().errors()[0].message }}
+          </p>
+        }
+      </div>
+
+      <!-- Mot de passe et confirmation, côte à côte -->
+      <div class="field-row">
+        <div class="field">
+          <label for="password">Mot de passe *</label>
+          <div class="field__password">
+            <input
+              id="password"
+              class="field__input"
+              [type]="isPasswordHidden() ? 'password' : 'text'"
+              autocomplete="new-password"
+              [formField]="userForm.password"
+              [class.is-invalid]="userForm.password().touched() && userForm.password().invalid()"
+              aria-describedby="password-error"
+            />
+            <button
+              type="button"
+              class="field__eye"
+              aria-label="Afficher le mot de passe"
+              [attr.aria-pressed]="!isPasswordHidden()"
+              (click)="togglePassword()"
+            >
+              <span
+                class="field__eye-icon"
+                [class.is-open]="!isPasswordHidden()"
+                aria-hidden="true"
+              ></span>
+            </button>
+          </div>
+          @if (userForm.password().touched() && userForm.password().invalid()) {
+            <p id="password-error" class="field__error">
+              {{ userForm.password().errors()[0].message }}
+            </p>
+          }
+        </div>
+
+        <div class="field">
+          <label for="confirmPassword">Confirmer le mot de passe *</label>
+          <div class="field__password">
+            <input
+              id="confirmPassword"
+              class="field__input"
+              [type]="isConfirmPasswordHidden() ? 'password' : 'text'"
+              autocomplete="new-password"
+              [formField]="userForm.confirmPassword"
+              [class.is-invalid]="
+                userForm.confirmPassword().touched() && userForm.confirmPassword().invalid()
+              "
+              aria-describedby="confirmPassword-error"
+            />
+            <button
+              type="button"
+              class="field__eye"
+              aria-label="Afficher la confirmation du mot de passe"
+              [attr.aria-pressed]="!isConfirmPasswordHidden()"
+              (click)="toggleConfirmPassword()"
+            >
+              <span
+                class="field__eye-icon"
+                [class.is-open]="!isConfirmPasswordHidden()"
+                aria-hidden="true"
+              ></span>
+            </button>
+          </div>
+          @if (userForm.confirmPassword().touched() && userForm.confirmPassword().invalid()) {
+            <p id="confirmPassword-error" class="field__error">
+              {{ userForm.confirmPassword().errors()[0].message }}
+            </p>
+          }
+        </div>
+      </div>
+
+      <!-- Conditions générales d'utilisation -->
+      <div class="field field--checkbox">
+        <div class="checkbox">
+          <input
+            id="acceptTerms"
+            class="checkbox__input"
+            type="checkbox"
+            [formField]="userForm.acceptTerms"
+            aria-describedby="acceptTerms-error"
+          />
+          <label for="acceptTerms" class="checkbox__label">
+            J'accepte les
+            <a routerLink="/cgu" target="_blank">conditions générales</a>
+          </label>
+        </div>
+        @if (userForm.acceptTerms().touched() && userForm.acceptTerms().invalid()) {
+          <p id="acceptTerms-error" class="field__error">
+            {{ userForm.acceptTerms().errors()[0].message }}
+          </p>
+        }
+      </div>
+
+      <div class="register__actions">
+        <!-- app-button est un bouton de type "button" : requestSubmit() envoie le formulaire -->
+        <app-button
+          class="register__submit"
+          text="S'inscrire"
+          btnStyle="primary"
+          (click)="registerForm.requestSubmit()"
+        />
+        <!-- A developper -->
+        <button type="button" class="register__google">
+          <img src="/assets/images/icon/google.svg" width="20" height="20" alt="" />
+          Ou s'inscrire avec Google
+        </button>
+      </div>
+    </form>
+
+    <p class="register__login">
+      Déjà inscrit·e ?
+      <a routerLink="/connexion">Se connecter</a>
+    </p>
+  </section>
+</div>
