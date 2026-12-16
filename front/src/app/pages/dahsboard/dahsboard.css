@@ -1,0 +1,15 @@
+/* La page occupe toute la zone du <main> au lieu d'être centrée */
+:host {
+  display: flex;
+  flex: 1;
+  align-self: stretch;
+  /* Annule la marge de page du <main> pour coller la sidebar au bord gauche */
+  margin-inline: calc(-1 * var(--page-margin));
+}
+
+/* Mobile : la sidebar devient une barre d'onglets au-dessus du contenu */
+@media (max-width: 768px) {
+  :host {
+    flex-direction: column;
+  }
+}
