@@ -1,0 +1,263 @@
+/* ---------- Mise en page : image à gauche, formulaire à droite ---------- */
+.register {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  align-items: center;
+  gap: 3.375rem;
+  max-width: 1085px;
+  margin: 0 auto;
+  padding: 3rem 0;
+}
+
+.register__image {
+  width: 100%;
+  border-radius: 1.5rem;
+}
+
+.register__title {
+  margin-bottom: 1.5rem;
+  font-size: var(--fs-h1);
+  font-weight: 800;
+}
+
+/* ---------- Champs ---------- */
+.field {
+  margin-bottom: 1.5rem;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: var(--fs-label);
+  font-weight: 700;
+}
+
+.field__input {
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--surface);
+  color: var(--text);
+  font-size: var(--fs-input);
+}
+
+/* Champ en erreur : après saisie ou après un essai d'envoi */
+.field__input.is-invalid {
+  border-color: var(--error);
+}
+
+.field__error {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.375rem;
+  color: var(--error);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+/* Icône d'erreur devant le message */
+.field__error::before {
+  content: '';
+  flex-shrink: 0;
+  width: 1rem;
+  height: 1rem;
+  background: currentColor;
+  mask: url('/assets/images/icon/error.svg') center / contain no-repeat;
+}
+
+/* Mot de passe et confirmation sur une même ligne.
+   3 rangées communes (libellé, champ, erreur) : si un libellé passe sur
+   deux lignes, les deux champs restent quand même alignés */
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto auto;
+  column-gap: 1rem;
+}
+
+.field-row .field {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  align-items: end;
+}
+
+/* Libellés sur une seule ligne, comme la maquette */
+.field-row label {
+  white-space: nowrap;
+}
+
+/* Écran moyen : pas assez de place pour deux colonnes, on empile */
+@media (max-width: 1100px) {
+  .field-row,
+  .field-row .field {
+    display: block;
+  }
+}
+
+/* ---------- Case des conditions générales (ronde, comme la maquette) ---------- */
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.checkbox__input {
+  flex-shrink: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 2px solid var(--border);
+  border-radius: 50%;
+  background: var(--text);
+  appearance: none;
+  cursor: pointer;
+}
+
+/* Case cochée : rond plein de la couleur primaire */
+.checkbox__input:checked {
+  border-color: var(--text);
+  background: var(--primary);
+}
+
+.checkbox__input:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+}
+
+/* Le label de la case n'utilise pas le style des autres labels */
+.field .checkbox__label {
+  margin-bottom: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.checkbox__label a {
+  text-decoration: underline;
+}
+
+.checkbox__label a:hover,
+.checkbox__label a:focus-visible {
+  text-decoration-thickness: 3px;
+}
+
+/* ---------- Boutons ----------
+   Côte à côte, ou l'un sous l'autre si la place manque */
+.register__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.register__submit {
+  flex: 1 1 12rem;
+  min-height: 3.25rem;
+  padding: 0.75rem 1rem;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--on-primary);
+  font-family: var(--font-body);
+  font-size: var(--fs-button);
+  font-weight: 700;
+}
+
+/* Même survol que le bouton primaire du site */
+.register__submit:hover {
+  border-color: var(--text);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.register__google {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3.25rem;
+  padding: 0.5rem;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: #333333;
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+/* ---------- Lien vers la connexion ---------- */
+.register__login {
+  margin-top: 1rem;
+  color: var(--text-secondary);
+  font-size: 1.125rem;
+}
+
+.register__login a {
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+/* Survol et clavier : couleur plus contrastée et soulignement épaissi */
+.register__login a:hover,
+.register__login a:focus-visible {
+  color: var(--text);
+  text-decoration-thickness: 3px;
+}
+
+/* ---------- Mobile : une seule colonne ---------- */
+@media (max-width: 768px) {
+  .register {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+    padding: 0 0 2rem;
+  }
+
+  /* Mot de passe et confirmation l'un sous l'autre */
+  .field-row {
+    display: block;
+  }
+
+  .field-row .field {
+    display: block;
+  }
+
+  .register__actions {
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .register__submit,
+  .register__google {
+    flex: none;
+  }
+
+  .register__google {
+    font-size: 0.9375rem;
+  }
+
+  .register__login {
+    margin-top: 3rem;
+    font-size: 1rem;
+    text-align: center;
+  }
+}
+
+/* ---------- Mode contraste élevé Windows : les fonds disparaissent ---------- */
+@media (forced-colors: active) {
+  .register__submit,
+  .register__google {
+    border-color: ButtonText;
+  }
+
+  .checkbox__input {
+    appearance: auto;
+  }
+
+  .field__error::before {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
+}
