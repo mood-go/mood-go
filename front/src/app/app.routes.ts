@@ -1,4 +1,3 @@
-
 import { Routes } from '@angular/router';
 import { NotFound } from './pages/not-found/not-found';
 import { Home } from './pages/home/home';
@@ -18,12 +17,13 @@ import { EventNotFound } from './pages/event-not-found/event-not-found';
 import { Login } from './pages/login/login';
 import { OriginCountries } from './components/origin-countries/origin-countries';
 
-
 import { Favorites } from './pages/favorites/favorites';
 import { Profile } from './pages/profile/profile';
 import { Register } from './pages/register/register';
 import { PersonalCalendar } from './pages/personal-calendar/personal-calendar';
+import { Dahsboard } from './pages/dahsboard/dahsboard';
 import { Groups } from './pages/groups/groups';
+import { DashboardLayout } from './layout/dashboard-layout/dashboard-layout';
 
 export const routes: Routes = [
   { path: '', component: Home },
@@ -40,29 +40,37 @@ export const routes: Routes = [
   { path: 'favoris', component: Favorites },
   { path: 'groupes', component: Groups },
   { path: 'calendrier', component: PersonalCalendar },
-  { path: 'profil', component: Profile },
   { path: 'evenement/introuvable', component: EventNotFound },
   {
-    path: 'trouver-activite-interieure', component: ActivityInternal,
+    path: 'trouver-activite-interieure',
+    component: ActivityInternal,
   },
   {
-    path: 'types', component: Types,
+    path: 'types',
+    component: Types,
   },
 
   {
-    path: 'categories', component: Categories,
+    path: 'categories',
+    component: Categories,
   },
 
-   {
-    path: 'pays-origine', component: OriginCountries,
+  {
+    path: 'pays-origine',
+    component: OriginCountries,
   },
   {
-    path: 'suggestion-film-ou-serie', component: ContentSuggestion,
+    path: 'suggestion-film-ou-serie',
+    component: ContentSuggestion,
   },
   { path: 'mentions-legales', component: LegalNotice },
   { path: 'connexion', component: Login },
+  {
+    path: 'tableau-de-bord',
+    component: DashboardLayout,
+    children: [{ path: '', component: Dahsboard }],
+  },
   { path: 'inscription', component: Register },
-  { path: 'favoris', component: Favorites },
   { path: 'profil', component: Profile },
   { path: 'cgu', component: GeneralTermsOfUse },
   { path: 'confidentialite', component: Confidentiality },
