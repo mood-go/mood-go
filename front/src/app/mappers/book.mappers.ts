@@ -1,5 +1,6 @@
 import { Book, GoogleVolume } from '../models/book.model';
 import { MediaDetails } from '../models/media.model';
+import { FALLBACK_IMAGE_URL } from '../utils/tmdb-image';
 
 export function toBook({ id, volumeInfo: info, saleInfo }: GoogleVolume): Book {
   const forSale = saleInfo?.saleability === 'FOR_SALE';
@@ -35,9 +36,8 @@ export function toBookCards(book: Book): MediaDetails {
     providerUrl: null,
     casting: null,
     rating: null,
-    imageUrl: book.coverUrl,
-    // Une couverture est verticale, comme une affiche de film
-    imageKind: book.coverUrl ? 'poster' : 'fallback',
+    imageUrl: book.coverUrl ?? FALLBACK_IMAGE_URL,
+    imageKind: book.coverUrl ? 'posterBook' : 'fallback',
     genres: book.categories,
   };
 }
