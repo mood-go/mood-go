@@ -228,6 +228,12 @@
   color: var(--on-primary);
 }
 
+/* Bouton « Autre idée » indisponible : la fiche ne vient pas d'une suggestion */
+.details__btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
 .details__idea {
   display: flex;
   justify-content: center;
