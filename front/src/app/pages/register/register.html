@@ -19,7 +19,7 @@
     <h1 id="register-title" class="register__title">Créer un compte</h1>
 
     <!-- formRoot : à l'envoi, marque les champs comme touchés et lance send() si tout est valide -->
-    <form [formRoot]="userForm">
+    <form [formRoot]="userForm" #registerForm>
       <!-- Pseudo -->
       <div class="field">
         <label for="username">Pseudo *</label>
@@ -174,7 +174,13 @@
       </div>
 
       <div class="register__actions">
-        <button type="submit" class="register__submit">S'inscrire</button>
+        <!-- app-button est un bouton de type "button" : requestSubmit() envoie le formulaire -->
+        <app-button
+          class="register__submit"
+          text="S'inscrire"
+          btnStyle="primary"
+          (click)="registerForm.requestSubmit()"
+        />
         <!-- A developper -->
         <button type="button" class="register__google">
           <img src="/assets/images/icon/google.svg" width="20" height="20" alt="" />

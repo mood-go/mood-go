@@ -7,4 +7,4 @@ export type RegisterData = {
   acceptTerms: boolean;
 };
 
-export type SentUser = Omit<RegisterData, 'password' | 'confirmPassword'>;
+

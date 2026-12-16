@@ -197,24 +197,10 @@
   gap: 0.5rem;
 }
 
+/* Conteneur du bouton S'inscrire (app-button gère son propre style et son survol) */
 .register__submit {
+  display: flex;
   flex: 1 1 12rem;
-  min-height: 3.25rem;
-  padding: 0.75rem 1rem;
-  border: 2px solid transparent;
-  border-radius: 999px;
-  background: var(--primary);
-  color: var(--on-primary);
-  font-family: var(--font-body);
-  font-size: var(--fs-button);
-  font-weight: 700;
-}
-
-/* Même survol que le bouton primaire du site */
-.register__submit:hover {
-  border-color: var(--text);
-  background: var(--surface);
-  color: var(--text);
 }
 
 .register__google {
@@ -232,6 +218,16 @@
   font-family: var(--font-body);
   font-size: 0.8125rem;
   font-weight: 700;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+/* Survol et clavier : même effet que le bouton primaire du site */
+.register__google:hover,
+.register__google:focus-visible {
+  border-color: var(--text);
+  background: var(--surface);
 }
 
 /* ---------- Lien vers la connexion ---------- */
@@ -293,7 +289,6 @@
 
 /* ---------- Mode contraste élevé Windows : les fonds disparaissent ---------- */
 @media (forced-colors: active) {
-  .register__submit,
   .register__google {
     border-color: ButtonText;
   }
