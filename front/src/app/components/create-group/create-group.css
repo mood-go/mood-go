@@ -125,6 +125,33 @@
   font-size: var(--fs-badge);
 }
 
+/* Message d'erreur : icône + texte, jamais la couleur seule (même motif que login.css) */
+.field-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  color: var(--error);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.field-error::before {
+  content: '';
+  flex-shrink: 0;
+  width: 1rem;
+  height: 1rem;
+  margin-block-start: 0.1rem;
+  background: currentColor;
+  mask: url('/assets/images/icon/error.svg') center / contain no-repeat;
+}
+
+/* Le champ passe en rouge (bordure plus épaisse) tant que son bloc affiche une erreur */
+.field:has(.field-error) .field-input {
+  border-color: var(--error);
+  box-shadow: 0 0 0 1px var(--error);
+}
+
 /* ---------- Choix de la couleur ---------- */
 .color-list {
   display: flex;

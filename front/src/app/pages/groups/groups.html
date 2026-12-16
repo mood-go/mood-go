@@ -19,19 +19,18 @@
       </svg>
     </app-button>
   </header>
-  @if (isOpen()) {
-    <app-create-group [isOpen]="isOpen" (toggleOpen)="toggleOpen()" />
-  }
 
-  <ul class="groups-list">
-    @for (group of pageGroup(); track group.users_group_id) {
-      <li>
-        <app-group-card [group]="group" />
-      </li>
-    } @empty {
-      <p>Aucun groupes</p>
-    }
-  </ul>
+  @if (pageGroup().length > 0) {
+    <ul class="groups-list">
+      @for (group of pageGroup(); track group.users_group_id) {
+        <li>
+          <app-group-card [group]="group" />
+        </li>
+      }
+    </ul>
+  } @else {
+    <p>Aucun groupe</p>
+  }
 
   <app-pagination
     [currentPage]="page()"
@@ -39,3 +38,8 @@
     (currentPageChange)="changePage($event)"
   ></app-pagination>
 </section>
+
+
+@if (isOpen()) {
+  <app-create-group [isOpen]="isOpen" (toggleOpen)="toggleOpen()" />
+}

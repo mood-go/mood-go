@@ -50,6 +50,6 @@ export class CreateGroup {
 
   // TODO - connect with backend
   async createGroup() {
-    console.log('OK');
+    return;
   }
 }

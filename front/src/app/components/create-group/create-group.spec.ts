@@ -1,3 +1,4 @@
+import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { CreateGroup } from './create-group';
 
@@ -12,6 +13,8 @@ describe('CreateGroup', () => {
 
     fixture = TestBed.createComponent(CreateGroup);
     component = fixture.componentInstance;
+    // isOpen est un input requis : on lui donne une valeur avant le premier rendu
+    fixture.componentRef.setInput('isOpen', signal(false));
     await fixture.whenStable();
   });
 

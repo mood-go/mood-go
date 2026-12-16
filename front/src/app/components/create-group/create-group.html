@@ -47,7 +47,12 @@
           aria-describedby="group-name-hint"
           [formField]="groupForm.name"
         />
-        <p id="group-name-hint" class="field-hint">50 caractères maximum.</p>
+        
+        @if (groupForm.name().touched() && groupForm.name().errors()[0]; as error) {
+          <p id="group-name-hint" class="field-error" role="alert">{{ error.message }}</p>
+        } @else {
+          <p id="group-name-hint" class="field-hint">50 caractères maximum.</p>
+        }
       </div>
     </div>
 
@@ -58,8 +63,12 @@
         class="field-input field-textarea"
         rows="2"
         placeholder="Sorties du week-end, ciné, jeux…"
+        aria-describedby="group-description-error"
         [formField]="groupForm.description"
       ></textarea>
+      @if (groupForm.description().touched() && groupForm.description().errors()[0]; as error) {
+        <p id="group-description-error" class="field-error" role="alert">{{ error.message }}</p>
+      }
     </div>
 
     <fieldset class="field-group">
@@ -91,6 +100,9 @@
           </div>
         }
       </div>
+      @if (groupForm.color().touched() && groupForm.color().errors()[0]; as error) {
+        <p class="field-error" role="alert">{{ error.message }}</p>
+      }
     </fieldset>
 
     <fieldset class="field-group">
