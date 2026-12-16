@@ -44,14 +44,14 @@
       }
 
       <div class="actions">
-        <app-button  text = "Voir le détail"  type="primary" iconPosition="left"[routerLink]="['/evenement/details', choiceActivityInternaletranslate(), result.id]">
+        <app-button  text = "Voir le détail"  btnStyle="primary" iconPosition="left"[routerLink]="['/evenement/details', choiceActivityInternaletranslate(), result.id]">
          <span icon class="icon icon-next" aria-hidden="true"></span>
         </app-button>
-        <app-button text="Autre idée" type="ghost" iconPosition="left" (click)="otherSuggestionActivityInternal()">
+        <app-button text="Autre idée" btnStyle="ghost" iconPosition="left" (click)="otherSuggestionActivityInternal()">
           <span  icon class="icon icon-restart" aria-hidden="true"></span>
         </app-button>
         <!-- Recommencer : retour à l'étape 1, qui efface les choix du parcours -->
-        <app-button text="Recommencer" type="outline" iconPosition="left" routerLink="/trouver-activite-interieure" [replaceUrl]="true">
+        <app-button text="Recommencer" btnStyle="outline" iconPosition="left" routerLink="/trouver-activite-interieure" [replaceUrl]="true">
           <span icon class="icon icon-restart" aria-hidden="true"></span>
         </app-button>
       </div>
