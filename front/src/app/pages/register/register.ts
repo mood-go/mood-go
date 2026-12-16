@@ -46,6 +46,18 @@ export class Register {
 
   sent = signal<SentUser | null>(null);
 
+  // Œil : mot de passe et confirmation masqués au départ
+  protected readonly isPasswordHidden = signal(true);
+  protected readonly isConfirmPasswordHidden = signal(true);
+
+  protected togglePassword(): void {
+    this.isPasswordHidden.update((isHidden) => !isHidden);
+  }
+
+  protected toggleConfirmPassword(): void {
+    this.isConfirmPasswordHidden.update((isHidden) => !isHidden);
+  }
+
   async send(): Promise<void> {
     // Appel à l'API pour enregistrer l'utilisateur
    // On retire les mots de passe : on ne garde que les infos du profil

@@ -84,15 +84,30 @@
       <div class="field-row">
         <div class="field">
           <label for="password">Mot de passe *</label>
-          <input
-            id="password"
-            class="field__input"
-            type="password"
-            autocomplete="new-password"
-            [formField]="userForm.password"
-            [class.is-invalid]="userForm.password().touched() && userForm.password().invalid()"
-            aria-describedby="password-error"
-          />
+          <div class="field__password">
+            <input
+              id="password"
+              class="field__input"
+              [type]="isPasswordHidden() ? 'password' : 'text'"
+              autocomplete="new-password"
+              [formField]="userForm.password"
+              [class.is-invalid]="userForm.password().touched() && userForm.password().invalid()"
+              aria-describedby="password-error"
+            />
+            <button
+              type="button"
+              class="field__eye"
+              aria-label="Afficher le mot de passe"
+              [attr.aria-pressed]="!isPasswordHidden()"
+              (click)="togglePassword()"
+            >
+              <span
+                class="field__eye-icon"
+                [class.is-open]="!isPasswordHidden()"
+                aria-hidden="true"
+              ></span>
+            </button>
+          </div>
           @if (userForm.password().touched() && userForm.password().invalid()) {
             <p id="password-error" class="field__error">
               {{ userForm.password().errors()[0].message }}
@@ -102,17 +117,32 @@
 
         <div class="field">
           <label for="confirmPassword">Confirmer le mot de passe *</label>
-          <input
-            id="confirmPassword"
-            class="field__input"
-            type="password"
-            autocomplete="new-password"
-            [formField]="userForm.confirmPassword"
-            [class.is-invalid]="
-              userForm.confirmPassword().touched() && userForm.confirmPassword().invalid()
-            "
-            aria-describedby="confirmPassword-error"
-          />
+          <div class="field__password">
+            <input
+              id="confirmPassword"
+              class="field__input"
+              [type]="isConfirmPasswordHidden() ? 'password' : 'text'"
+              autocomplete="new-password"
+              [formField]="userForm.confirmPassword"
+              [class.is-invalid]="
+                userForm.confirmPassword().touched() && userForm.confirmPassword().invalid()
+              "
+              aria-describedby="confirmPassword-error"
+            />
+            <button
+              type="button"
+              class="field__eye"
+              aria-label="Afficher la confirmation du mot de passe"
+              [attr.aria-pressed]="!isConfirmPasswordHidden()"
+              (click)="toggleConfirmPassword()"
+            >
+              <span
+                class="field__eye-icon"
+                [class.is-open]="!isConfirmPasswordHidden()"
+                aria-hidden="true"
+              ></span>
+            </button>
+          </div>
           @if (userForm.confirmPassword().touched() && userForm.confirmPassword().invalid()) {
             <p id="confirmPassword-error" class="field__error">
               {{ userForm.confirmPassword().errors()[0].message }}

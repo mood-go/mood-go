@@ -68,6 +68,52 @@
   mask: url('/assets/images/icon/error.svg') center / contain no-repeat;
 }
 
+/* ---------- Œil du mot de passe ---------- */
+.field__password {
+  position: relative;
+}
+
+/* Place pour l'œil : le texte saisi ne passe pas dessous */
+.field__password .field__input {
+  padding-right: 3.5rem;
+}
+
+/* Edge ajoute son propre œil : on le masque pour ne pas en avoir deux */
+.field__password .field__input::-ms-reveal {
+  display: none;
+}
+
+.field__eye {
+  position: absolute;
+  top: 50%;
+  right: 0.25rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.5rem;
+  color: var(--text);
+  transform: translateY(-50%);
+}
+
+.field__eye:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+/* Œil fermé : mot de passe masqué */
+.field__eye-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  background: currentColor;
+  mask: url('/assets/images/icon/eye-close.svg') center / contain no-repeat;
+}
+
+/* Œil ouvert : mot de passe affiché */
+.field__eye-icon.is-open {
+  mask-image: url('/assets/images/icon/eye-detail.svg');
+}
+
 /* Mot de passe et confirmation sur une même ligne.
    3 rangées communes (libellé, champ, erreur) : si un libellé passe sur
    deux lignes, les deux champs restent quand même alignés */
@@ -256,6 +302,7 @@
     appearance: auto;
   }
 
+  .field__eye-icon,
   .field__error::before {
     background: CanvasText;
     forced-color-adjust: none;
