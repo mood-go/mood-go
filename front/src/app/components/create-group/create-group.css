@@ -54,6 +54,8 @@
   place-items: center;
   width: 4rem;
   height: 4rem;
+  /* Bordure transparente : .color-swatch--WHITE lui donne une couleur pour que l'avatar blanc reste visible */
+  border: 1px solid transparent;
   border-radius: 1rem;
   background: var(--accent);
   color: var(--on-accent);
@@ -255,6 +257,7 @@
   align-items: center;
   gap: 0.25rem;
   padding-inline: 0.75rem 0.25rem;
+  border: 1px solid var(--border);
   border-radius: 999px;
   background: var(--surface-raised);
   color: var(--text);

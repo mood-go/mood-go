@@ -81,6 +81,7 @@
               class="visually-hidden"
               type="radio"
               [value]="color"
+              aria-describedby="group-color-error"
               [formField]="groupForm.color"
             />
             <label [for]="'color-' + color" class="color-label">
@@ -101,7 +102,7 @@
         }
       </div>
       @if (groupForm.color().touched() && groupForm.color().errors()[0]; as error) {
-        <p class="field-error" role="alert">{{ error.message }}</p>
+        <p id="group-color-error" class="field-error" role="alert">{{ error.message }}</p>
       }
     </fieldset>
 

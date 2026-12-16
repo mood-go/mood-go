@@ -37,6 +37,7 @@ export class CreateGroup {
     this.groupModel,
     (path) => {
       required(path.name, { message: 'Saisissez le nom du groupe.' });
+      required(path.color, { message: 'Choisissez une couleur pour le groupe.' });
       minLength(path.name, 2, { message: 'Le nom du groupe doit contenir au moins 2 caractères.' });
       maxLength(path.name, 50, {
         message: 'Le nom du groupe doit contenir au plus 50 caractères.',
