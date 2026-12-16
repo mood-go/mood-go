@@ -1,19 +1,19 @@
 import { Component, input, viewChild, inject, computed } from '@angular/core';
 import { MediaDetails } from '../../models/media.model';
 import { RouterLink } from '@angular/router';
+import { CurrencyPipe } from '@angular/common';
 import { ContentSuggestion } from '../content-suggestion/content-suggestion';
 import { ServiceStep } from '../../services/service-step.service';
 
 @Component({
-  imports: [RouterLink],
+  imports: [RouterLink, CurrencyPipe],
   selector: 'app-event-details',
   styleUrl: './event-details.css',
   templateUrl: './event-details.html',
 })
 export class EventDetails {
   mediaDetails = input.required<MediaDetails>();
-   private serviceStep = inject(ServiceStep);
-
+  private serviceStep = inject(ServiceStep);
 
   protected fromSuggestion = computed(() => {
     const suggestion = this.serviceStep.suggestion();
