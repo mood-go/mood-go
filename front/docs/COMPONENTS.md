@@ -76,3 +76,17 @@ export class ClassName {
   }
 }
 ```
+
+## Dashboard sidebar
+
+Parent html
+
+```html
+<app-dash-sidebar />
+```
+
+Parent ts
+
+```ts
+  imports: [DashSidebar],
+```
