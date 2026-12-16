@@ -21,3 +21,22 @@
   font-weight: 800;
   line-height: 1.2;
 }
+
+/* ---------- Mobile : libellé à gauche, chiffre à droite ---------- */
+@media (max-width: 768px) {
+  .stat-card {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .stat-value {
+    flex-shrink: 0; /* Le chiffre ne se fait jamais écraser par un long libellé */
+  }
+
+  /* Première carte (demandes en attente) : chiffre mis en évidence */
+  :host(:first-child) .stat-value {
+    color: var(--text-accent);
+  }
+}

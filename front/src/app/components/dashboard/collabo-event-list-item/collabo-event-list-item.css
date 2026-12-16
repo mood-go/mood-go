@@ -84,6 +84,11 @@ td {
   mask: url('/assets/images/icon/eye-detail.svg') center / contain no-repeat;
 }
 
+/* Le libellé court ne sert que sur mobile */
+.label-short {
+  display: none;
+}
+
 /* ---------- Mobile ---------- */
 @media (max-width: 768px) {
   /* Une ligne = une carte : titre, infos, puis pastille et lien côte à côte */
@@ -128,5 +133,19 @@ td {
 
   .badge-prefix {
     display: inline;
+  }
+
+  .label-short {
+    display: inline;
+  }
+
+  /* Libellé complet masqué à l'écran mais toujours lu par les lecteurs d'écran */
+  .label-full {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 }
