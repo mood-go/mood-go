@@ -4,18 +4,9 @@
   <section class="stats" aria-labelledby="stats-title">
     <h2 id="stats-title" class="visually-hidden">Chiffres clés</h2>
     <dl class="stats-list">
-      <div class="stat-card">
-        <dt class="stat-label">Demandes de mise en avant en attente</dt>
-        <dd class="stat-value stat-value--accent">[n]</dd>
-      </div>
-      <div class="stat-card">
-        <dt class="stat-label">Événements proposés à vérifier</dt>
-        <dd class="stat-value">[n]</dd>
-      </div>
-      <div class="stat-card">
-        <dt class="stat-label">Mises en avant actives</dt>
-        <dd class="stat-value">[n]</dd>
-      </div>
+      <app-stat-card label="Demandes de mise en avant en attente" value="[n]" />
+      <app-stat-card label="Événements proposés à vérifier" value="[n]" />
+      <app-stat-card label="Mises en avant actives" value="[n]" />
     </dl>
   </section>
 
@@ -33,51 +24,7 @@
           </tr>
         </thead>
         <tbody>
-          <tr>
-            <th scope="row" class="cell-title">[Titre événement]</th>
-            <td class="cell-info">[Date] · [Heure] · [Adresse, Tours]</td>
-            <td class="cell-api">
-              <span class="badge badge--yes">
-                <span class="badge-prefix">Déjà dans l'API : </span>Oui
-              </span>
-            </td>
-            <td class="cell-action">
-              <a class="detail-link" href="/admin/evenements-proposes">
-                <span class="icon-eye" aria-hidden="true"></span>
-                Voir le détail<span class="visually-hidden"> de [Titre événement]</span>
-              </a>
-            </td>
-          </tr>
-          <tr>
-            <th scope="row" class="cell-title">[Titre événement]</th>
-            <td class="cell-info">[Date] · [Heure] · [Adresse, Tours]</td>
-            <td class="cell-api">
-              <span class="badge badge--no">
-                <span class="badge-prefix">Déjà dans l'API : </span>Non
-              </span>
-            </td>
-            <td class="cell-action">
-              <a class="detail-link" href="/admin/evenements-proposes">
-                <span class="icon-eye" aria-hidden="true"></span>
-                Voir le détail<span class="visually-hidden"> de [Titre événement]</span>
-              </a>
-            </td>
-          </tr>
-          <tr>
-            <th scope="row" class="cell-title">[Titre événement]</th>
-            <td class="cell-info">[Date] · [Heure] · [Adresse, Tours]</td>
-            <td class="cell-api">
-              <span class="badge badge--no">
-                <span class="badge-prefix">Déjà dans l'API : </span>Non
-              </span>
-            </td>
-            <td class="cell-action">
-              <a class="detail-link" href="/admin/evenements-proposes">
-                <span class="icon-eye" aria-hidden="true"></span>
-                Voir le détail<span class="visually-hidden"> de [Titre événement]</span>
-              </a>
-            </td>
-          </tr>
+          <tr app-collabo-event-list-item></tr>
         </tbody>
       </table>
     </div>
