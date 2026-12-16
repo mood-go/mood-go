@@ -1,4 +1,7 @@
-/* Desktop : 33px sous le header et au-dessus du footer, 44px entre filtres et liste */
+:host {
+  max-width: 100%;
+}
+
 section {
   display: flex;
   flex-direction: column;
@@ -6,7 +9,6 @@ section {
   padding: 33px 0;
 }
 
-/* Mobile (même point de rupture que les tailles de texte dans styles.css) */
 @media (max-width: 600px) {
   section {
     gap: 16px;

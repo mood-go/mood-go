@@ -98,7 +98,7 @@ export class MovieService {
   }
 
   async getWithFilter(filter: Filter = filterDefault): Promise<void> {
-    const genreIds = [...filter.typeGenre].sort((a, b) => a - b).join(',');
+    const genreIds = [...filter.typeGenre].sort().join(',');
     const key = `filter|${filter.sortBy}|${filter.pageNumber}|${genreIds}`;
     this.lastKey = key;
     await this.genreService.getAllGenres('movie');
