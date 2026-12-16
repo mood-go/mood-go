@@ -4,9 +4,10 @@ import { EventCard } from '../../event-card/event-card';
 import { EventStoreService } from '../../services/event-store.service';
 import { NgTemplateOutlet } from '@angular/common';
 import { Button } from '../../components/button/button';
+import { RouterLink } from '@angular/router';
 
 @Component({
-  imports: [EventCard, NgTemplateOutlet,Button],
+  imports: [EventCard, NgTemplateOutlet,Button,RouterLink],
   selector: 'app-event-list',
   styleUrl: './event-list.css',
   templateUrl: './event-list.html',
