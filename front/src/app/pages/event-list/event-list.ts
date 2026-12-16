@@ -20,6 +20,9 @@ export class EventList {
     { value: 'Conference', label: 'Conférences' },
     { value: 'Concert', label: 'Concerts' },
     { value: 'Festival', label: 'Festivals' },
+    { value: 'TheaterEvent', label: 'Théâtre' },
+    { value: 'FoodEvent', label: 'Gastronomie' },
+    { value: 'SportsAndLeisurePlace', label: 'Sports et loisirs' },
   ];
 
   constructor() {

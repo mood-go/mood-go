@@ -1,4 +1,4 @@
-import { Component, computed, input } from '@angular/core';
+import { Component, computed, effect, input } from '@angular/core';
 import { DatePipe} from '@angular/common';
 import { Event } from '../models/event.model';
 
@@ -9,6 +9,8 @@ const TYPE_LABELS: Record<string, string> = {
   Concert: 'Concert',
   Festival: 'Festival',
   TheaterEvent: 'Théâtre',
+  FoodEvent: 'Gastronomie',
+  SportsAndLeisurePlace: 'Sports et loisirs',
 };
 
 
@@ -20,6 +22,8 @@ const TYPE_ICONS: Record<string, string> = {
   Conference: './assets/images/events/conference-magnific.webp',
   Concert: './assets/images/events/concert-magnific.webp',
   Festival: './assets/images/events/fete-kornkun.webp',
+  FoodEvent: './assets/images/events/plat-principal-magnific.webp',
+  SportsAndLeisurePlace: './assets/images/events/loisirs-aliegns.webp',
 };
 
 const first = <T,>(v: T | T[] | undefined | null): T | undefined => (Array.isArray(v) ? v[0] : (v ?? undefined));
@@ -35,7 +39,7 @@ export class EventCard {
 
   
   // Premier type reconnu : sert au libellé du badge ET à l'icône
-  private readonly knownType = computed(() => (this.events()?.type ?? []).find((t) => TYPE_LABELS[t]));
+  private readonly knownType = computed(() => (this.events()?.type?? []).find((t) => TYPE_LABELS[t]));
   
   readonly typeLabel = computed(() => {
     const known = this.knownType();
