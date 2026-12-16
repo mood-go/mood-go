@@ -16,7 +16,7 @@ const TYPE_LABELS: Record<string, string> = {
 const TYPE_ICONS: Record<string, string> = {
   Exhibition: './assets/images/events/exposition-ali-syaifullah.png',
   CulturalEvent: './assets/images/events/theatre-magnific.png',
-  TheaterEvent: './assets/images/events/theatre.png',
+  TheaterEvent: './assets/images/events/theatre-magnific.png',
   Conference: './assets/images/events/conference-magnific.png',
   Concert: './assets/images/events/concert-magnific.png',
   Festival: './assets/images/events/fete-kornkun.png',
