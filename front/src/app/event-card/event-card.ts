@@ -14,12 +14,12 @@ const TYPE_LABELS: Record<string, string> = {
 
 // Icônes à placer dans public/icons/
 const TYPE_ICONS: Record<string, string> = {
-  Exhibition: './assets/images/events/exposition-ali-syaifullah.png',
-  CulturalEvent: './assets/images/events/theatre-magnific.png',
-  TheaterEvent: './assets/images/events/theatre-magnific.png',
-  Conference: './assets/images/events/conference-magnific.png',
-  Concert: './assets/images/events/concert-magnific.png',
-  Festival: './assets/images/events/fete-kornkun.png',
+  Exhibition: './assets/images/events/exposition-ali-syaifullah.webp',
+  CulturalEvent: './assets/images/events/theatre-magnific.webp',
+  TheaterEvent: './assets/images/events/theatre-magnific.webp',
+  Conference: './assets/images/events/conference-magnific.webp',
+  Concert: './assets/images/events/concert-magnific.webp',
+  Festival: './assets/images/events/fete-kornkun.webp',
 };
 
 const first = <T,>(v: T | T[] | undefined | null): T | undefined => (Array.isArray(v) ? v[0] : (v ?? undefined));
