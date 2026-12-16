@@ -1,0 +1,86 @@
+.group-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  height: 100%;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--surface);
+}
+
+/* Haut de la carte : pastille à gauche, nombre de membres à droite */
+.group-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-block-end: 0.75rem;
+}
+
+.group-avatar {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.625rem;
+  color: var(--on-accent);
+  font-family: var(--font-body);
+  font-size: var(--fs-h2);
+  font-weight: 800;
+}
+
+/* Une couleur de pastille par valeur de l'enum color du modèle Group */
+.group-avatar--YELLOW {
+  background: var(--accent);
+}
+
+.group-avatar--BLUE {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.group-avatar--GREY {
+  background: var(--text-secondary);
+  color: var(--surface);
+}
+
+.group-avatar--RED {
+  background: #ff8a80;
+}
+
+.group-avatar--GREEN {
+  background: #7ed6a0;
+}
+
+.group-avatar--WHITE {
+  background: #ffffff;
+  border: 1px solid var(--border);
+}
+
+.group-members {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: var(--surface-raised);
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: var(--fs-badge);
+  font-weight: 700;
+}
+
+.group-name {
+  font-family: var(--font-body);
+  font-size: var(--fs-h2);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--text);
+}
+
+.group-date {
+  color: var(--text-secondary);
+  font-family: var(--font-display);
+  font-size: var(--fs-badge);
+}

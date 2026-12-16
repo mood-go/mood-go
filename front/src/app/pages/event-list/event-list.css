@@ -40,7 +40,8 @@
 
 .filters input[type="date"] {
   flex: 0 1 200px;        /* largeur fixe, ne s'étire pas */
-  color-scheme: dark;     /* icône du calendrier lisible sur fond sombre */
+  color-scheme: var(--text-secondary);
+  /* icône du calendrier lisible sur fond sombre */
 }
 
 /* ===== Bulles ===== */

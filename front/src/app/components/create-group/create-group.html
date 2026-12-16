@@ -1,0 +1,158 @@
+<app-modal [isOpen]="isOpen()">
+  <form class="create-group" aria-labelledby="create-group-title" [formRoot]="groupForm">
+    <div class="create-group-header">
+      <div>
+        <h2 id="create-group-title" class="create-group-title">Créer un groupe</h2>
+        <p class="create-group-required">
+          Les champs marqués d'un astérisque (*) sont obligatoires.
+        </p>
+      </div>
+      <button
+        type="button"
+        class="create-group-close"
+        aria-label="Fermer la fenêtre"
+        (click)="toggleOpen.emit()"
+      >
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 16 16"
+          fill="none"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path
+            d="M4 4l8 8M12 4l-8 8"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+        </svg>
+      </button>
+    </div>
+
+    <div class="create-group-name">
+      <span [class]="'create-group-avatar color-swatch--' + colorChoice()" aria-hidden="true">{{
+        firstLetterName() || 'L'
+      }}</span>
+      <div class="field">
+        <label class="field-label" for="group-name">
+          Nom du groupe <span class="field-required" aria-hidden="true">*</span>
+        </label>
+        <input
+          id="group-name"
+          class="field-input"
+          type="text"
+          placeholder="Les copains du jeudi"
+          aria-describedby="group-name-hint"
+          [formField]="groupForm.name"
+        />
+        
+        @if (groupForm.name().touched() && groupForm.name().errors()[0]; as error) {
+          <p id="group-name-hint" class="field-error" role="alert">{{ error.message }}</p>
+        } @else {
+          <p id="group-name-hint" class="field-hint">50 caractères maximum.</p>
+        }
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label" for="group-description">Description</label>
+      <textarea
+        id="group-description"
+        class="field-input field-textarea"
+        rows="2"
+        placeholder="Sorties du week-end, ciné, jeux…"
+        aria-describedby="group-description-error"
+        [formField]="groupForm.description"
+      ></textarea>
+      @if (groupForm.description().touched() && groupForm.description().errors()[0]; as error) {
+        <p id="group-description-error" class="field-error" role="alert">{{ error.message }}</p>
+      }
+    </div>
+
+    <fieldset class="field-group">
+      <legend class="field-label">Couleur du groupe</legend>
+      <div class="color-list">
+        @for (color of groupColor; track $index) {
+          <div class="color-option">
+            <input
+              [id]="'color-' + color"
+              class="visually-hidden"
+              type="radio"
+              [value]="color"
+              aria-describedby="group-color-error"
+              [formField]="groupForm.color"
+            />
+            <label [for]="'color-' + color" class="color-label">
+              <span [class]="'color-swatch color-swatch--' + color" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" focusable="false">
+                  <path
+                    d="M3.5 8.5l3 3 6-7"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </span>
+              {{ colorLabels[color] }}
+            </label>
+          </div>
+        }
+      </div>
+      @if (groupForm.color().touched() && groupForm.color().errors()[0]; as error) {
+        <p id="group-color-error" class="field-error" role="alert">{{ error.message }}</p>
+      }
+    </fieldset>
+
+    <fieldset class="field-group">
+      <legend class="field-label">Inviter des membres</legend>
+
+      <label class="field-sublabel" for="invite-email">Par email</label>
+      <div class="invite-row">
+        <input
+          id="invite-email"
+          class="field-input"
+          type="email"
+          name="inviteEmail"
+          placeholder="nom@exemple.fr"
+          autocomplete="email"
+          aria-describedby="invite-email-hint"
+        />
+        <app-button text="Ajouter" btnStyle="ghost" />
+      </div>
+
+      <ul class="invite-list" aria-label="Emails invités">
+        <li class="invite-chip">
+          ami1@exemple.fr
+          <button type="button" class="invite-chip-remove" aria-label="Retirer ami1@exemple.fr">
+            <svg
+              width="10"
+              height="10"
+              viewBox="0 0 16 16"
+              fill="none"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path
+                d="M4 4l8 8M12 4l-8 8"
+                stroke="currentColor"
+                stroke-width="2.5"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+        </li>
+      </ul>
+      <p id="invite-email-hint" class="field-hint">
+        Une invitation part à chaque adresse à la création du groupe.
+      </p>
+    </fieldset>
+
+    <div class="create-group-actions">
+      <app-button text="Annuler" btnStyle="ghost" (click)="toggleOpen.emit()" />
+      <app-button text="Créer le groupe" />
+    </div>
+  </form>
+</app-modal>
