@@ -4,7 +4,10 @@ import * as z from 'zod';
 export const ImageKindSchema = z.enum(['backdrop', 'poster', 'fallback']);
 export type ImageKind = z.infer<typeof ImageKindSchema>;
 
-type TmdbMedia = { poster_path: string | null; backdrop_path: string | null };
+type TmdbMedia = {
+  poster_path: string | null;
+  backdrop_path: string | null;
+};
 const FALLBACK_IMAGE_URL = '/assets/images/icon/no-asset.svg';
 
 export function getImageKind(media: TmdbMedia): ImageKind {
@@ -14,6 +17,7 @@ export function getImageKind(media: TmdbMedia): ImageKind {
   if (media.poster_path) {
     return 'poster';
   }
+
   return 'fallback';
 }
 
