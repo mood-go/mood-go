@@ -30,6 +30,7 @@ describe('EventDetails', () => {
       imageUrl: null,
       imageKind: 'fallback',
       genres: [],
+      bookInfo: null,
     };
     fixture.componentRef.setInput('mediaDetails', mediaDetails);
     await fixture.whenStable();
