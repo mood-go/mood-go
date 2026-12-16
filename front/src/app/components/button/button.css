@@ -41,6 +41,16 @@
   font-family: var(--font-display);
 }
 
+/* ---------- Variante outline : contour discret, texte couleur lien ----------
+   Boutons secondaires de navigation (Retour, Recommencer) */
+.btn--outline {
+  padding: 0.75rem 1.5rem;
+  border-color: var(--border);
+  background: transparent;
+  color: var(--link);
+  font-family: var(--font-display);
+}
+
 /* ---------- Survol ----------
    Seulement sur les appareils qui ont un vrai survol (souris) :
    évite l'effet « survol collé » après un tap sur mobile */
@@ -58,6 +68,12 @@
     border-color: var(--primary);
     color: var(--on-primary);
   }
+
+  /* Outline : texte, icône et contour passent en blanc (maquette) */
+  .btn--outline:hover {
+    border-color: var(--text);
+    color: var(--text);
+  }
 }
 
 /* ---------- Focus clavier ----------
@@ -73,6 +89,11 @@
   background: var(--primary);
   border-color: var(--primary);
   color: var(--on-primary);
+}
+
+.btn--outline:focus-visible {
+  border-color: var(--text);
+  color: var(--text);
 }
 
 /* ---------- Mode contraste élevé Windows ----------
