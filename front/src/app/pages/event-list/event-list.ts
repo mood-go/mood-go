@@ -3,9 +3,10 @@ import { Component, inject } from '@angular/core';
 import { EventCard } from '../../event-card/event-card';
 import { EventStoreService } from '../../services/event-store.service';
 import { NgTemplateOutlet } from '@angular/common';
+import { Button } from '../../components/button/button';
 
 @Component({
-  imports: [EventCard, NgTemplateOutlet],
+  imports: [EventCard, NgTemplateOutlet,Button],
   selector: 'app-event-list',
   styleUrl: './event-list.css',
   templateUrl: './event-list.html',

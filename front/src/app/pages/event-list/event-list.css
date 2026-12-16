@@ -145,3 +145,8 @@
   text-align: center;
   color: var(--text);
 }
+.mood-btn {
+  display: block;
+  width: fit-content;
+  margin: 16px 0 0 auto;
+}
