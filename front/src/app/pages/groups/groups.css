@@ -1,3 +1,9 @@
+/* Le parent .main centre ses enfants (flex) : on force la page à prendre toute la largeur */
+:host {
+  display: block;
+  width: 100%;
+}
+
 /* Page en colonne : la pagination est poussée en bas */
 .groups {
   display: flex;
