@@ -48,7 +48,9 @@ export class Register {
 
   async send(): Promise<void> {
     // Appel à l'API pour enregistrer l'utilisateur
-    this.sent.set(this.user());
+   // On retire les mots de passe : on ne garde que les infos du profil
+  const { password, confirmPassword, ...userWithoutPassword } = this.user();
+  this.sent.set(userWithoutPassword);
     this.user.set({ username: '', email: '', password: '', confirmPassword: '', birthYear: '', acceptTerms: false });
     this.userForm().reset();
   }
