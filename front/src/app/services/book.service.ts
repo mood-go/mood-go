@@ -1,9 +1,14 @@
 import { inject, Service, signal } from '@angular/core';
-import { firstValueFrom } from 'rxjs';
+import { firstValueFrom, map, Observable } from 'rxjs';
 import { environment } from '../../environments/environment';
 import { Status } from '../models/status.model';
 import { HttpClient } from '@angular/common/http';
-import { Book, BookResponseSchema, BookResponse } from '../models/book.model';
+import {
+  Book,
+  BookResponseSchema,
+  BookResponse,
+  SingleBookResponseSchema,
+} from '../models/book.model';
 import { Filter, filterDefault } from '../models/filter.model';
 import { MediaDetails } from '../models/media.model';
 import { toBookCards } from '../mappers/book.mappers';
@@ -18,29 +23,6 @@ export class BookService {
   readonly filtered = signal<MediaDetails[]>([]);
   readonly totalPages = signal<number>(1);
   private lastKey: string | null = null;
-
-  async getFicitionalBook(): Promise<void> {
-    this.filteringStatus.set('loading');
-    try {
-      const headers = { 'X-Goog-Api-Key': environment.googleBooksApiKey };
-      const response = await firstValueFrom(
-        this.http.get<unknown>(
-          `${environment.bookApiURL}?q=fiction&langRestrict=fr&printType=books&orderBy=newest&maxResults=20`,
-          { headers },
-        ),
-      );
-      const result = BookResponseSchema.safeParse(response);
-      if (!result.success) {
-        this.filteringStatus.set('error');
-        throw new Error(`Impossible de récuperer les livres`);
-      }
-      this.books.set(result.data.items);
-      this.filteringStatus.set('success');
-    } catch (e) {
-      console.error(e);
-      this.filteringStatus.set('error');
-    }
-  }
 
   private async fetchWithFilter(filter: Filter = filterDefault): Promise<BookResponse> {
     const year = new Date().getFullYear();
@@ -101,5 +83,23 @@ export class BookService {
       }
       this.filteringStatus.set('error');
     }
+  }
+
+  getById(id: string): Observable<MediaDetails> {
+    const headers = { 'X-Goog-Api-Key': environment.googleBooksApiKey };
+    return this.http
+      .get<unknown>(`${environment.bookApiURL}/${id}`, {
+        headers,
+      })
+      .pipe(
+        map((response) => {
+          const result = SingleBookResponseSchema.safeParse(response);
+          if (!result.success) {
+            console.error(result.error.issues);
+            throw new Error(`Réponse invalide pour le livre ${id}`);
+          }
+          return toBookCards(result.data);
+        }),
+      );
   }
 }
