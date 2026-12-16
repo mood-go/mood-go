@@ -1,4 +1,4 @@
-import { Component, computed, effect, input } from '@angular/core';
+import { Component, computed, input } from '@angular/core';
 import { DatePipe} from '@angular/common';
 import { Event } from '../models/event.model';
 
