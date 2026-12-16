@@ -21,7 +21,7 @@
   display: grid;
   place-items: center;
   background: var(--surface);   /* carré derrière le pictogramme */
-  color: #8FA2FF;               /* couleur du pictogramme */
+  color:var(--text-secondary);             /* couleur du pictogramme */
   border-inline-end: 1px solid var(--border);   /* séparateur texte / image */
   transition: border-color 0.2s;
 }
