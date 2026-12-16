@@ -23,6 +23,7 @@ import { Register } from './pages/register/register';
 import { PersonalCalendar } from './pages/personal-calendar/personal-calendar';
 import { Dahsboard } from './pages/dahsboard/dahsboard';
 import { Groups } from './pages/groups/groups';
+import { DashboardLayout } from './layout/dashboard-layout/dashboard-layout';
 
 export const routes: Routes = [
   { path: '', component: Home },
@@ -39,7 +40,6 @@ export const routes: Routes = [
   { path: 'favoris', component: Favorites },
   { path: 'groupes', component: Groups },
   { path: 'calendrier', component: PersonalCalendar },
-  { path: 'profil', component: Profile },
   { path: 'evenement/introuvable', component: EventNotFound },
   {
     path: 'trouver-activite-interieure',
@@ -65,9 +65,12 @@ export const routes: Routes = [
   },
   { path: 'mentions-legales', component: LegalNotice },
   { path: 'connexion', component: Login },
-  { path: 'tableau-de-bord', component: Dahsboard },
+  {
+    path: 'tableau-de-bord',
+    component: DashboardLayout,
+    children: [{ path: '', component: Dahsboard }],
+  },
   { path: 'inscription', component: Register },
-  { path: 'favoris', component: Favorites },
   { path: 'profil', component: Profile },
   { path: 'cgu', component: GeneralTermsOfUse },
   { path: 'confidentialite', component: Confidentiality },

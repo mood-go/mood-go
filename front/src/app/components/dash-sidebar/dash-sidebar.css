@@ -78,12 +78,21 @@
 
 /* ---------- Mobile : barre d'onglets horizontale ---------- */
 @media (max-width: 768px) {
+  /* La barre passe sous le contenu et reste collée en bas de l'écran */
+  :host {
+    order: 1; /* Affichée après le contenu du dashboard */
+    margin-top: auto; /* Poussée en bas même si le contenu est court */
+    position: sticky;
+    bottom: 0;
+    z-index: 1; /* Reste au-dessus du contenu qui défile */
+  }
+
   .sidebar {
     height: auto;
     min-width: 0;
     padding: 8px;
     border-right: none;
-    border-bottom: 1px solid var(--border);
+    border-top: 1px solid var(--border);
   }
 
   .sidebar-list {
@@ -110,6 +119,24 @@
 
   /* Libellé complet masqué à l'écran mais toujours lu par les lecteurs d'écran */
   .label-full {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* ---------- Très petit écran : icônes seules ---------- */
+@media (max-width: 321px) {
+  /* Le libellé court est déjà ignoré des lecteurs d'écran (aria-hidden) : on peut le retirer */
+  .label-short {
+    display: none;
+  }
+
+  /* Libellés masqués à l'écran mais toujours lus par les lecteurs d'écran */
+  .label {
     position: absolute;
     width: 1px;
     height: 1px;
