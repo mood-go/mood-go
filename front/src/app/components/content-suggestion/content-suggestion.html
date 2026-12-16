@@ -50,6 +50,10 @@
         <app-button text="Autre idée" type="ghost" iconPosition="left" (click)="otherSuggestionActivityInternal()">
           <span  icon class="icon icon-restart" aria-hidden="true"></span>
         </app-button>
+        <!-- Recommencer : retour à l'étape 1, qui efface les choix du parcours -->
+        <app-button text="Recommencer" type="outline" iconPosition="left" routerLink="/trouver-activite-interieure" [replaceUrl]="true">
+          <span icon class="icon icon-restart" aria-hidden="true"></span>
+        </app-button>
       </div>
     </div>
   </article>
