@@ -1,0 +1,15 @@
+<section class="step-page" aria-labelledby="step-title">
+  <app-step-progress [current]="4" [total]="4" />
+
+  <header class="step-header">
+    <h1 id="step-title" class="step-title">Envie d'évasion ? Choisis ta destination</h1>
+    <p class="step-subtitle">Un seul choix possible</p>
+  </header>
+
+  <div class="choices">
+    @for(country of countries(); track country.iso_3166_1){
+      <app-select-link [nameLink]="country.native_name" [methodLink]="methodFor(country.iso_3166_1)" nameRouterLink="/suggestion-film-ou-serie"></app-select-link>
+    }
+  </div>
+
+  <app-link-navigation-activity-internal  nextLink = "/suggestion-film-ou-serie"/>

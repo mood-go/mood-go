@@ -1,0 +1,30 @@
+<nav class="step-nav" aria-label="Navigation entre les étapes">
+  <div class="secondary-actions">
+    @if (canGoBack()) {
+       <app-button text="Retour" btnStyle="outline" iconPosition="left" (click)="goBack()">
+        <span icon class="icon icon-back" aria-hidden="true"></span>
+      </app-button>
+    } @else {
+  <app-button text="Retour" btnStyle="outline" iconPosition="left" inert>
+    <span icon class="icon icon-back" aria-hidden="true"></span>
+  </app-button>
+}
+
+    <app-button text="Recommencer" btnStyle="outline" iconPosition="left" (click)="startOver()">
+      <span icon class="icon icon-restart" aria-hidden="true"></span>
+    </app-button>
+  </div>
+
+  @if (nextLink()) {
+    @if (canGoNext()) {
+      <app-button text="Suivant" btnStyle="primary" iconPosition="right" [routerLink]="nextLink()">
+        <span icon class="icon icon-next" aria-hidden="true"></span>
+      </app-button>
+    } @else {
+      <!-- Aucun choix fait : Suivant désactivé -->
+      <button type="button" class="nav-button nav-button-primary" disabled>
+        Suivant<span class="icon icon-next" aria-hidden="true"></span>
+      </button>
+    }
+  }
+</nav>

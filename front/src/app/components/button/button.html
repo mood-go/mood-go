@@ -1,1 +1,3 @@
-<button type="button" [class]="`btn btn--${type()} btn--icon-${iconPosition()}`">{{ text() }} <ng-content select="[icon]" /></button>
+<button type="button" [class]="`btn btn--${btnStyle()} btn--icon-${iconPosition()}`">
+  {{ text() }} <ng-content select="[icon]" />
+</button>
