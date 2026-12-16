@@ -19,7 +19,7 @@ export class EventService {
   getPage(page: number, pageSize: number, f: EventFilters): Promise<EventResponse> {
     let params = new HttpParams()
       .set('geo_distance', '47.3941,0.6848,20km')
-      .set('fields', 'hasTheme,type,label,takesPlaceAt')
+      .set('fields', 'hasTheme,type,label,takesPlaceAt,hasDescription,offers,hasContact')
       .set('lang', 'fr')
       .set('page_size', pageSize)
       .set('page', page);
