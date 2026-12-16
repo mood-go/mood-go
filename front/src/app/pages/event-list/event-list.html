@@ -1,21 +1,4 @@
-<div class="filters">
-  <input
-    type="search"
-    aria-label="Rechercher un événement"
-    placeholder="Rechercher un événement…"
-    [value]="store.search()"
-    (input)="store.setSearch($any($event.target).value)"
-  />
-
-  <input
-    type="date"
-    aria-label="Filtrer par date"
-    [value]="store.date()"
-    (change)="store.setDate($any($event.target).value)"
-  />
-</div>
-
- <app-button class="mood-btn" text="Changer de mood" btnStyle="ghost" iconPosition="left" routerLink="/">
+<app-button class="mood-btn" text="Changer de mood" btnStyle="ghost" iconPosition="left" routerLink="/">
     <svg
       icon
       width="20"
@@ -34,6 +17,26 @@
       <path d="M2.5 2.5V6.66667H6.66667"></path>
     </svg>
   </app-button>
+  
+<div class="filters">
+  
+  <input
+    type="search"
+    aria-label="Rechercher un événement"
+    placeholder="Rechercher un événement…"
+    [value]="store.search()"
+    (input)="store.setSearch($any($event.target).value)"
+  />
+
+  <input
+    type="date"
+    aria-label="Filtrer par date"
+    [value]="store.date()"
+    (change)="store.setDate($any($event.target).value)"
+  />
+</div>
+
+ 
   
 
 <div class="chips" role="group" aria-label="Filtrer par type d'événement">
