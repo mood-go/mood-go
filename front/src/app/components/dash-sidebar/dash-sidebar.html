@@ -1,0 +1,39 @@
+<nav class="sidebar" aria-label="Administration">
+  <ul class="sidebar-list">
+    <li>
+      <a
+        class="sidebar-link"
+        routerLink="/admin"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page"
+        [routerLinkActiveOptions]="{ exact: true }"
+      >
+        <span class="icon icon-dashboard" aria-hidden="true"></span>
+        <span class="label">Tableau de bord</span>
+      </a>
+    </li>
+    <li>
+      <a
+        class="sidebar-link"
+        routerLink="/admin/mises-en-avant"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page"
+      >
+        <span class="icon icon-highlight" aria-hidden="true"></span>
+        <span class="label">Mises en avant</span>
+      </a>
+    </li>
+    <li>
+      <a
+        class="sidebar-link"
+        routerLink="/admin/evenements-proposes"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page"
+      >
+        <span class="icon icon-proposed" aria-hidden="true"></span>
+        <span class="label label-full">Événements proposés</span>
+        <span class="label label-short" aria-hidden="true">Proposés</span>
+      </a>
+    </li>
+  </ul>
+</nav>
