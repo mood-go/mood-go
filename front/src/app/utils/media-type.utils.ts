@@ -91,8 +91,8 @@ export const MEDIA_TYPE_SLUG: Record<Activity, APIs> = {
       { label: 'Développement personnel', id: 'self-help' },
     ],
     sortOptions: [
-      { label: 'Plus pertinents', value: 'relevance' },
       { label: 'Plus récents', value: 'newest' },
+      { label: 'Plus pertinents', value: 'relevance' },
     ],
   },
 };

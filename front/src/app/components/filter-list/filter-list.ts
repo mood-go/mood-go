@@ -44,7 +44,10 @@ export class FilterList {
   protected toggleGenre(id: string, checked: boolean) {
     if (checked) {
       this.filter.update((el) => ({ ...el, typeGenre: [...el.typeGenre, id], pageNumber: 1 }));
-      this.search.set('');
+      // l'API Google book permet le cumul des genres/catégories et de la recherche
+      if (this.filter().activity !== 'book') {
+        this.search.set('');
+      }
     } else {
       this.filter.update((el) => ({
         ...el,
@@ -64,17 +67,25 @@ export class FilterList {
       return;
     }
     this.filter.update((el) => ({ ...el, sortBy: chosen.value, pageNumber: 1 }));
-    this.search.set('');
+    // l'API Google book permet le cumul des genres/catégories et de la recherche
+    if (this.filter().activity !== 'book') {
+      this.search.set('');
+    }
   }
 
   onSubmit(value: string): void {
     this.search.set(value);
-    this.filter.update((el) => ({
-      ...el,
-      sortBy: filterDefault.sortBy,
-      typeGenre: [],
-      pageNumber: 1,
-    }));
+    // l'API Google book permet le cumul des genres/catégories et de la recherche
+    if (this.filter().activity === 'book') {
+      this.filter.update((el) => ({ ...el, pageNumber: 1 }));
+    } else {
+      this.filter.update((el) => ({
+        ...el,
+        sortBy: filterDefault.sortBy,
+        typeGenre: [],
+        pageNumber: 1,
+      }));
+    }
   }
 
   private applyFilter() {
@@ -90,7 +101,7 @@ export class FilterList {
           : this.movieService.getBySearch(this.search(), this.filter().pageNumber);
         break;
       case 'book':
-        this.bookService.getWithFilter(this.filter());
+        this.bookService.getWithFilter(this.filter(), this.search());
         break;
     }
   }

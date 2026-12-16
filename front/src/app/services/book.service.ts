@@ -42,12 +42,20 @@ export class BookService {
     }
   }
 
-  private async fetchWithFilter(filter: Filter = filterDefault): Promise<BookResponse> {
-    const year = new Date().getFullYear();
+  private async fetchWithFilter(
+    filter: Filter = filterDefault,
+    search: string = '',
+  ): Promise<BookResponse> {
+    const genres = filter.typeGenre.map((genre) => `subject:"${genre}"`);
+    const keywords = search.trim();
+    const terms = keywords === '' ? genres : [keywords, ...genres];
+    const orderBy =
+      filter.sortBy === 'newest' || filter.sortBy === 'relevance' ? filter.sortBy : 'newest';
+    const query = terms.length === 0 ? 'subject:"fiction"' : terms.join(' ');
     const headers = { 'X-Goog-Api-Key': environment.googleBooksApiKey };
     const params: Record<string, string | number | boolean> = {
-      q: String(year),
-      orderBy: 'newest',
+      q: query,
+      orderBy: orderBy,
       printType: 'books',
       langRestrict: 'fr',
       maxResults: BOOKS_PER_PAGE,
@@ -68,15 +76,15 @@ export class BookService {
     return result.data;
   }
 
-  async getWithFilter(filter: Filter = filterDefault): Promise<void> {
+  async getWithFilter(filter: Filter = filterDefault, search: string = ''): Promise<void> {
     const genreIds = [...filter.typeGenre].sort().join(',');
-    const key = `filter|${filter.sortBy}|${filter.pageNumber}|${genreIds}`;
+    const key = `filter|${search.trim()}|${filter.sortBy}|${filter.pageNumber}|${genreIds}`;
     this.lastKey = key;
 
     let request = this.cache.get(key);
     if (request === undefined) {
       this.filteringStatus.set('loading');
-      request = this.fetchWithFilter(filter);
+      request = this.fetchWithFilter(filter, search);
       this.cache.set(key, request);
     }
 
