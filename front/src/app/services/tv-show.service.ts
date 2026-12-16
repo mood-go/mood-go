@@ -4,12 +4,7 @@ import { firstValueFrom, map, Observable } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../environments/environment';
 import { Filter, filterDefault } from '../models/filter.model';
-import {
-  TvShow,
-  TvShowDetailsSchema,
-  TvShowResponse,
-  TvShowResponseSchema,
-} from '../models/tvShow.model';
+import { TvShowDetailsSchema, TvShowResponse, TvShowResponseSchema } from '../models/tvShow.model';
 import { MediaDetails } from '../models/media.model';
 import { toTvShowCards, toTvShowMediaDetails } from '../mappers/tvShow.mapper';
 import { GenreService } from './genre.service';
@@ -95,7 +90,7 @@ export class TvShowService {
   }
 
   async getWithFilter(filter: Filter = filterDefault): Promise<void> {
-    const genreIds = [...filter.typeGenre].sort((a, b) => a - b).join(',');
+    const genreIds = [...filter.typeGenre].sort().join(',');
     const key = `filter|${filter.sortBy}|${filter.pageNumber}|${genreIds}`;
     this.lastKey = key;
     await this.genreService.getAllGenres('tv');

@@ -4,11 +4,22 @@ import { Event } from '../models/event.model';
 
 const TYPE_LABELS: Record<string, string> = {
   Exhibition: 'Exposition',
-  ShowEvent: 'Spectacle',
+  CulturalEvent: 'Spectacle',
   Conference: 'Conférence',
   Concert: 'Concert',
   Festival: 'Festival',
   TheaterEvent: 'Théâtre',
+};
+
+
+// Icônes à placer dans public/icons/
+const TYPE_ICONS: Record<string, string> = {
+  Exhibition: './assets/images/events/exposition-ali-syaifullah.webp',
+  CulturalEvent: './assets/images/events/theatre-magnific.webp',
+  TheaterEvent: './assets/images/events/theatre-magnific.webp',
+  Conference: './assets/images/events/conference-magnific.webp',
+  Concert: './assets/images/events/concert-magnific.webp',
+  Festival: './assets/images/events/fete-kornkun.webp',
 };
 
 const first = <T,>(v: T | T[] | undefined | null): T | undefined => (Array.isArray(v) ? v[0] : (v ?? undefined));
@@ -22,9 +33,20 @@ const first = <T,>(v: T | T[] | undefined | null): T | undefined => (Array.isArr
 export class EventCard {
   events = input<Event>();
 
+  
+  // Premier type reconnu : sert au libellé du badge ET à l'icône
+  private readonly knownType = computed(() => (this.events()?.type ?? []).find((t) => TYPE_LABELS[t]));
+  
   readonly typeLabel = computed(() => {
-    const known = (this.events()?.type ?? []).find((t) => TYPE_LABELS[t]);
+    const known = this.knownType();
     return known ? TYPE_LABELS[known] : 'Événement';
+  });
+
+  // Valeur CSS pour le masque de l'icône ; null si le type n'a pas d'icône (on garde alors la punaise)
+  readonly iconUrl = computed(() => {
+    const known = this.knownType();
+    const src = known ? TYPE_ICONS[known] : undefined;
+    return src ? `url("${src}")` : null;
   });
 
   // Prochaine période à venir, sinon la première

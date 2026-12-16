@@ -22,6 +22,7 @@ import { Profile } from './pages/profile/profile';
 import { Register } from './pages/register/register';
 import { PersonalCalendar } from './pages/personal-calendar/personal-calendar';
 import { Dahsboard } from './pages/dahsboard/dahsboard';
+import { Groups } from './pages/groups/groups';
 
 export const routes: Routes = [
   { path: '', component: Home },
@@ -36,6 +37,7 @@ export const routes: Routes = [
     },
   },
   { path: 'favoris', component: Favorites },
+  { path: 'groupes', component: Groups },
   { path: 'calendrier', component: PersonalCalendar },
   { path: 'profil', component: Profile },
   { path: 'evenement/introuvable', component: EventNotFound },

@@ -4,6 +4,7 @@ export const ActivitySchema = z.enum(['tv', 'movie', 'book']);
 export type Activity = z.infer<typeof ActivitySchema>;
 
 export const SortBySchema = z.enum([
+  // Séries et films
   'popularity.asc',
   'popularity.desc',
   'vote_average.asc',
@@ -20,6 +21,9 @@ export const SortBySchema = z.enum([
   'title.desc',
   'primary_release_date.asc',
   'primary_release_date.desc',
+  // Livre uniquement
+  'relevance',
+  'newest',
 ]);
 export type SortBy = z.infer<typeof SortBySchema>;
 
@@ -27,7 +31,7 @@ export const FilterSchema = z.object({
   activity: ActivitySchema,
   sortBy: SortBySchema,
   pageNumber: z.number(),
-  typeGenre: z.array(z.number()),
+  typeGenre: z.array(z.string()),
 });
 export type Filter = z.infer<typeof FilterSchema>;
 
