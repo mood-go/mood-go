@@ -5,6 +5,7 @@ import { Filter, filterDefault } from '../../models/filter.model';
 import { Pagination } from '../../components/pagination/pagination';
 import { TvShowService } from '../../services/tv-show.service';
 import { MovieService } from '../../services/movie.service';
+import { BookService } from '../../services/book.service';
 @Component({
   imports: [InternList, FilterList, Pagination],
   selector: 'app-intern-activity',
@@ -14,6 +15,7 @@ import { MovieService } from '../../services/movie.service';
 export class InternActivity {
   private tvShowService = inject(TvShowService);
   private movieService = inject(MovieService);
+  private bookService = inject(BookService);
   filter = signal<Filter>(filterDefault);
 
   pageCount = computed(() => {
@@ -23,7 +25,7 @@ export class InternActivity {
       case 'movie':
         return this.movieService.totalPages();
       case 'book':
-        return 1;
+        return this.bookService.totalPages();
     }
   });
 
