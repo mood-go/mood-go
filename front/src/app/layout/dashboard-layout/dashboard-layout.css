@@ -1,0 +1,26 @@
+/* Le layout occupe toute la zone du <main> au lieu d'être centré */
+:host {
+  display: flex;
+  flex: 1;
+  align-self: stretch;
+  /* Annule la marge de page du <main> pour coller la sidebar au bord gauche.
+     On recalcule avec 100vw : dans var(--page-margin), le 100% vaudrait ici
+     la largeur du <main> (déjà réduite par son padding), pas celle de l'écran */
+  margin-left: calc(-1 * max(50px, (100vw - 1920px) / 2));
+  margin-right: calc(-1 * var(--page-margin));
+}
+
+/* La page enfant prend toute la place restante à côté de la sidebar */
+.dashboard-content {
+  flex: 1;
+  min-width: 0; /* Évite qu'un contenu large fasse déborder la page */
+}
+
+/* Mobile : la sidebar devient une barre d'onglets sous le contenu */
+@media (max-width: 768px) {
+  :host {
+    flex-direction: column;
+    /* Sur mobile la marge est fixe (20px), la variable suffit */
+    margin-left: calc(-1 * var(--page-margin));
+  }
+}
