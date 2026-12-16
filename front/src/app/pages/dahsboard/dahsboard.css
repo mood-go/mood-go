@@ -163,7 +163,6 @@
 
 .detail-link:hover {
   background: var(--surface-raised);
-  text-decoration: underline;
 }
 
 .detail-link:focus-visible {
