@@ -27,6 +27,7 @@ export class Register {
 
   userForm = form(this.user, (path) => {
     required(path.username, { message: 'Le pseudo est obligatoire.' });
+    minLength(path.username, 3, { message: 'Le pseudo doit contenir au moins 3 caractères.' });
     maxLength(path.username, 32, { message: 'Le pseudo ne doit pas dépasser 32 caractères.' });
     required(path.email, { message: "L'email est obligatoire." });
     email(path.email, { message: "L'email n'est pas valide." });
@@ -39,12 +40,11 @@ export class Register {
     pattern(path.password, /[0-9]/, { message: 'Le mot de passe doit contenir au moins un chiffre.' });
     pattern(path.password, /[^A-Za-z0-9]/, { message: 'Le mot de passe doit contenir au moins un caractère spécial.' });
     required(path.confirmPassword, { message: 'La confirmation du mot de passe est obligatoire.' });
-    minLength(path.confirmPassword, 16, { message: 'La confirmation du mot de passedoit contenir au moins 16 caractères.' });
-    maxLength(path.confirmPassword, 255, { message: 'La confirmation du mot de passe ne doit pas dépasser 255 caractères.' });
-    pattern(path.confirmPassword, /[A-Z]/, { message: 'La confirmation du mot de passe doit contenir au moins une majuscule.' });
-    pattern(path.confirmPassword, /[a-z]/, { message: 'La confirmation du mot de passe doit contenir au moins une minuscule.' });
-    pattern(path.confirmPassword, /[0-9]/, { message: 'La confirmation du mot de passe doit contenir au moins un chiffre.' });
-    pattern(path.confirmPassword, /[^A-Za-z0-9]/, { message: 'La confirmation du mot de passe doit contenir au moins un caractère spécial.' });
+    validate(path.confirmPassword, ({ value, valueOf }) =>
+      value() === valueOf(path.password)
+        ? undefined
+        : { kind: 'passwordMismatch', message: 'Les mots de passe ne sont pas identiques.' }
+    );
     validate(path.acceptTerms, ({ value }) => value() ? undefined
       : { kind: 'termsNotAccepted', message: "Tu dois accepter les conditions générales d'utilisation." }
     );
