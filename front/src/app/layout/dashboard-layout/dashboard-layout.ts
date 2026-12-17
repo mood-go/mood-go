@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { DashSidebar } from '../../components/dash-sidebar/dash-sidebar';
+import { DashSidebar } from '../../components/dashboard/dash-sidebar/dash-sidebar';
 
 @Component({
   imports: [RouterOutlet, DashSidebar],
