@@ -78,6 +78,7 @@
 }
 
 .chip--reset {
+  margin-top: 0.5rem;
   border-style: dashed;
   color: var(--text);
 }
