@@ -7,6 +7,9 @@ import { GenreService } from '../../services/genre.service';
 import { StepProgress } from '../step-progress/step-progress';
 import { ChoiceCardStyle } from '../../models/choice-card.model';
 
+// Seulement l'icône et la couleur : pas de description pour les catégories
+type CategoryStyle = Pick<ChoiceCardStyle, 'icon' | 'color'>;
+
 @Component({
   imports: [StepProgress, SelectButton, LinkNavigationActivityInternal],
   selector: 'app-categories',
@@ -30,23 +33,23 @@ export class Categories {
   );
 
   // Apparence de la carte de chaque genre TMDB affiché (clé = id du genre)
-  private readonly categoryStyles: Record<number, ChoiceCardStyle> = {
-    28: { icon: 'bolt', description: 'Adrénaline & cascades', color: 'orange' },
-    12: { icon: 'compass', description: 'Quêtes & grands espaces', color: 'green' },
-    16: { icon: 'sparkles', description: 'Pour petits et grands', color: 'cyan' },
-    99: { icon: 'globe', description: "Apprendre en s'évadant", color: 'blue' },
-    10751: { icon: 'house', description: 'À regarder ensemble', color: 'yellow' },
-    36: { icon: 'hourglass', description: "Récits d'époque", color: 'gold' },
-    10749: { icon: 'heart', description: 'Cœurs qui battent', color: 'pink' },
-    10770: { icon: 'tv', description: 'Format télé', color: 'purple' },
-    10752: { icon: 'shield', description: 'Batailles & courage', color: 'red' },
-    18: { icon: 'cloud-rain', description: 'Émotions fortes', color: 'red' },
-    35: { icon: 'smile', description: 'Rire garanti', color: 'yellow' },
-    80: { icon: 'search', description: 'Enquêtes & suspense', color: 'purple' },
-    10759: { icon: 'bolt', description: 'Adrénaline & grands espaces', color: 'orange' },
-    10765: { icon: 'rocket', description: 'Autres mondes', color: 'cyan' },
-    9648: { icon: 'question', description: 'Secrets & énigmes', color: 'purple' },
-    10764: { icon: 'camera', description: 'Dans la vraie vie', color: 'pink' },
+  private readonly categoryStyles: Record<number, CategoryStyle> = {
+    28: { icon: 'bolt', color: 'orange' },
+    12: { icon: 'compass', color: 'green' },
+    16: { icon: 'sparkles', color: 'cyan' },
+    99: { icon: 'globe', color: 'blue' },
+    10751: { icon: 'house', color: 'yellow' },
+    36: { icon: 'hourglass', color: 'gold' },
+    10749: { icon: 'heart', color: 'pink' },
+    10770: { icon: 'tv', color: 'purple' },
+    10752: { icon: 'shield', color: 'red' },
+    18: { icon: 'cloud-rain', color: 'red' },
+    35: { icon: 'smile', color: 'yellow' },
+    80: { icon: 'search', color: 'purple' },
+    10759: { icon: 'bolt', color: 'orange' },
+    10765: { icon: 'rocket', color: 'cyan' },
+    9648: { icon: 'question', color: 'purple' },
+    10764: { icon: 'camera', color: 'pink' },
   };
 
   constructor() {
@@ -54,7 +57,7 @@ export class Categories {
   }
 
   // Apparence d'un genre ; undefined si le genre n'est pas dans la liste (carte simple)
-  protected styleFor(id: number): ChoiceCardStyle | undefined {
+  protected styleFor(id: number): CategoryStyle | undefined {
     return this.categoryStyles[id];
   }
 
