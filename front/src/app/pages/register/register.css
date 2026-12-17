@@ -41,6 +41,7 @@
   background: var(--surface);
   color: var(--text);
   font-size: var(--fs-input);
+  
 }
 
 /* Champ en erreur : après saisie ou après un essai d'envoi */
