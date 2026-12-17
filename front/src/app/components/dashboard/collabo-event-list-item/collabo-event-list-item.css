@@ -1,0 +1,151 @@
+/* L'hôte est le <tr> lui-même : filet entre les lignes */
+:host {
+  border-top: 1px solid var(--divider);
+}
+
+/* Le CSS de la page n'atteint pas ces cellules : on redonne l'espacement ici */
+th,
+td {
+  padding: 12px 16px;
+  vertical-align: middle;
+}
+
+.cell-title {
+  font-weight: 700;
+}
+
+.cell-info {
+  color: var(--text-secondary);
+}
+
+/* Colonne Actions alignée à droite */
+.cell-action {
+  text-align: right;
+}
+
+/* ---------- Pastille « Déjà dans l'API » ---------- */
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: var(--fs-badge);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Oui : pastille discrète, bordée pour rester visible en thème clair */
+.badge--yes {
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* Non : pastille jaune, l'info reste écrite (pas portée par la couleur seule) */
+.badge--no {
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* Le préfixe n'est utile qu'en mobile, quand l'en-tête de colonne disparaît */
+.badge-prefix {
+  display: none;
+}
+
+/* ---------- Lien « Voir le détail » ---------- */
+.detail-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px; /* Cible tactile suffisante */
+  padding: 8px 16px;
+  border: 2px solid var(--text);
+  border-radius: 999px;
+  color: var(--text);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.detail-link:hover {
+  background: var(--surface-raised);
+}
+
+.detail-link:focus-visible {
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: var(--focus-offset);
+}
+
+/* Icône en masque : elle prend la couleur du texte (thème clair/sombre) */
+.icon-eye {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  background: currentColor;
+  mask: url('/assets/images/icon/eye-detail.svg') center / contain no-repeat;
+}
+
+/* Le libellé court ne sert que sur mobile */
+.label-short {
+  display: none;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 768px) {
+  /* Une ligne = une carte : titre, infos, puis pastille et lien côte à côte */
+  :host {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      'title title'
+      'info info'
+      'api action';
+    align-items: center;
+    gap: 8px 12px;
+    margin-bottom: 12px;
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+  }
+
+  th,
+  td {
+    display: block;
+    padding: 0;
+  }
+
+  .cell-title {
+    grid-area: title;
+    font-size: var(--fs-card-desc);
+  }
+
+  .cell-info {
+    grid-area: info;
+  }
+
+  .cell-api {
+    grid-area: api;
+  }
+
+  .cell-action {
+    grid-area: action;
+  }
+
+  .badge-prefix {
+    display: inline;
+  }
+
+  .label-short {
+    display: inline;
+  }
+
+  /* Libellé complet masqué à l'écran mais toujours lu par les lecteurs d'écran */
+  .label-full {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
