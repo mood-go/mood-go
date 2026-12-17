@@ -26,6 +26,8 @@
 @font-face {
   font-family: 'Sora';
   src: url('../public/assets/font/sora-latin-wght-normal.woff2') format('woff2');
+
+
   font-weight: 100 800;
   font-style: normal;
   font-display: swap;
@@ -398,6 +400,7 @@ main {
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
 }
 h1 {
   font-size: 3.125rem;
