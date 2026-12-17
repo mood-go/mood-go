@@ -1,0 +1,21 @@
+/* Le layout occupe toute la hauteur du <main> : la barre reste en bas même si la page est courte */
+:host {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  align-self: stretch;
+}
+
+/* La page enfant prend toute la place au-dessus de la barre */
+.connected-content {
+  flex: 1;
+  min-width: 0; /* Évite qu'un contenu large fasse déborder la page */
+}
+
+/* Mobile : la barre annule la marge de page du <main> pour aller d'un bord à l'autre */
+@media (max-width: 768px) {
+  app-sidebar-connected {
+    margin-left: calc(-1 * var(--page-margin));
+    margin-right: calc(-1 * var(--page-margin));
+  }
+}

@@ -2,7 +2,7 @@ import { Service, signal } from '@angular/core';
 
 @Service()
 export class AuthService {
-  isLoggedIn = signal(true);
+  isLoggedIn = signal(false);
 
   logout() {
     this.isLoggedIn.set(false);

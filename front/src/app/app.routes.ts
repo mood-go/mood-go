@@ -23,6 +23,7 @@ import { PersonalCalendar } from './pages/personal-calendar/personal-calendar';
 import { Dahsboard } from './pages/dahsboard/dahsboard';
 import { Groups } from './pages/groups/groups';
 import { DashboardLayout } from './layout/dashboard-layout/dashboard-layout';
+import { ConnectedLayout } from './layout/connected-layout/connected-layout';
 import { authGuard } from './guard/Auth-login/auth-guard';
 
 export const routes: Routes = [
@@ -45,10 +46,18 @@ export const routes: Routes = [
     canActivate: [authGuard],
     children: [{ path: '', component: Dahsboard }],
   },
-  { path: 'profil', component: Profile, canActivate: [authGuard] },
-  { path: 'favoris', component: Favorites, canActivate: [authGuard] },
-  { path: 'groupes', component: Groups, canActivate: [authGuard] },
-  { path: 'calendrier', component: PersonalCalendar, canActivate: [authGuard] },
+  {
+    path: '',
+    component: ConnectedLayout,
+    canActivate: [authGuard],
+    children: [
+      { path: 'profil', component: Profile },
+      { path: 'favoris', component: Favorites },
+      { path: 'groupes', component: Groups },
+      { path: 'calendrier', component: PersonalCalendar },
+    ],
+  },
+
   { path: 'evenement/introuvable', component: EventNotFound },
   {
     path: 'trouver-activite-interieure',
