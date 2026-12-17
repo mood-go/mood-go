@@ -103,6 +103,10 @@
   --icon: url('/assets/images/icon/profil.svg');
 }
 
+.icon-logout {
+  --icon: url('/assets/images/icon/exit.svg');
+}
+
 .icon-calendar {
   --icon: url('/assets/images/icon/calendrier.svg');
 }
@@ -253,6 +257,20 @@
   padding: 12px 0;
   color: var(--text);
   font-weight: 600;
+}
+
+/* Bouton de déconnexion affiché comme les liens du menu */
+.mobile-menu .logout-link {
+  display: block;
+  width: 100%;
+  padding: 12px 0;
+  border: none;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
 }
 
 .mobile-menu p {

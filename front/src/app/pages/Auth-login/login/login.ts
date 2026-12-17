@@ -1,5 +1,6 @@
-import { Component, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Component, signal, inject } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
+import { AuthService } from '../../../services/Auth-Login/auth.service';
 
 @Component({
   imports: [RouterLink],
@@ -9,8 +10,13 @@ import { RouterLink } from '@angular/router';
 })
 export class Login {
   protected readonly isMdpHidden = signal(true);
+  protected authService = inject(AuthService);
+  private readonly router = inject(Router);
 
   protected togglePassword() {
     this.isMdpHidden.update((isHidden) => !isHidden);
+  }
+  protected login() {
+    this.authService.login();
   }
 }
