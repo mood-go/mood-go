@@ -66,7 +66,8 @@
         </dl>
       </section>
 
-      <a class="preferences-link" routerLink="preferences">
+      <details class="preferences-link settings">
+        <summary class="settings-summary">
         <svg
           class="preferences-icon"
           width="20"
@@ -87,11 +88,73 @@
           <circle cx="15" cy="15" r="2" stroke="currentColor" stroke-width="1.6" />
         </svg>
         <span class="preferences-text">
-          <span class="preferences-title">Préférences</span>
-          <span class="preferences-desc">Thème, notifications, catégories favorites…</span>
+          <span class="preferences-title">Gestion</span>
+          <span class="preferences-desc">Style, compte…</span>
         </span>
         <span class="icon icon-next" aria-hidden="true"></span>
-      </a>
+        </summary>
+
+        <div class="settings-content">
+          <details class="submenu">
+            <summary class="submenu-summary">
+              Style
+              <span class="icon icon-next" aria-hidden="true"></span>
+            </summary>
+            <div class="submenu-content">
+              <fieldset class="option-group">
+                <legend class="option-legend">Thème</legend>
+                <label class="option">
+                  <input
+                    type="radio"
+                    name="theme"
+                    value="system"
+                    [checked]="themeService.themeState() === 'system'"
+                    (change)="themeService.themeState.set('system')"
+                  />
+                  Comme mon appareil
+                </label>
+                <label class="option">
+                  <input
+                    type="radio"
+                    name="theme"
+                    value="light"
+                    [checked]="themeService.themeState() === 'light'"
+                    (change)="themeService.themeState.set('light')"
+                  />
+                  Clair
+                </label>
+                <label class="option">
+                  <input
+                    type="radio"
+                    name="theme"
+                    value="dark"
+                    [checked]="themeService.themeState() === 'dark'"
+                    (change)="themeService.themeState.set('dark')"
+                  />
+                  Sombre
+                </label>
+              </fieldset>
+
+              <label class="option option--switch">
+                <span>Animations</span>
+                <input type="checkbox" class="switch" role="switch" checked />
+              </label>
+            </div>
+          </details>
+          <details class="submenu">
+            <summary class="submenu-summary">
+              Gestion du compte
+              <span class="icon icon-next" aria-hidden="true"></span>
+            </summary>
+            <div class="submenu-content">
+              <button type="button" class="settings-button">Télécharger mes données</button>
+              <button type="button" class="settings-button settings-button--danger">
+                Supprimer le compte
+              </button>
+            </div>
+          </details>
+        </div>
+      </details>
 
 
       <button type="button" class="logout-button">
