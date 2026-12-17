@@ -35,7 +35,7 @@ export type CastMember = z.infer<typeof CastMemberSchema>;
 
 export type TypeShema = {
   nameType : string ;
-   valueChoiceType: string
+   nameChoiceType: string
 }
 
 // Un choix de l'étape 1 (Livre, Film, Série)

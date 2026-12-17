@@ -1,1 +1,11 @@
-<a class="choice-card" [routerLink]="nameRouterLink()" (click)="methodLink()()">{{nameLink()}}</a>
+<a
+  class="choice-card"
+  [class.has-icon]="icon()"
+  [routerLink]="nameRouterLink()"
+  (click)="methodLink()()"
+>
+  @if (icon(); as iconName) {
+    <app-choice-icon class="choice-card__icon" [icon]="iconName" [color]="color()" />
+  }
+  <span class="choice-card__name">{{ nameLink() }}</span>
+</a>
