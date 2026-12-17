@@ -1,38 +1,97 @@
-@if (status() === 'loading') {
-  <p>Chargement…</p>
-} @else if (status() === 'error') {
-  <p role="alert">Oups, quelque chose s'est mal passé</p>
-} @else if (event(); as event) {
-  <article class="details">
-    @if (schedule(); as schedule) {
-      <p class="details__date">
-        <time [dateTime]="schedule.startDate">{{ schedule.startDate | date: 'dd/MM/yy' }}</time>
-        @if (schedule.endDate && schedule.endDate !== schedule.startDate) {
-          – <time [dateTime]="schedule.endDate">{{ schedule.endDate | date: 'dd/MM/yy' }}</time>
+<div class="details-page">
+  <a routerLink="/activites-exterieures" class="details__back">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M19 12H5M12 19l-7-7 7-7" />
+    </svg>
+    Retour aux activités
+  </a>
+
+  @if (status() === 'loading') {
+    <p class="details__feedback" aria-live="polite">Chargement…</p>
+  } @else if (status() === 'error') {
+    <p class="details__feedback details__feedback--error" role="alert">Oups, quelque chose s'est mal passé</p>
+  } @else if (event(); as event) {
+    <article class="details" [class.details--with-media]="imageUrl()" aria-labelledby="outdoor-title">
+      <div class="details__content">
+        @if (schedule(); as schedule) {
+          <p class="details__date">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="18" rx="2" />
+              <path d="M16 2v4M8 2v4M3 10h18" />
+            </svg>
+            <span>
+              <time [dateTime]="schedule.startDate">{{ schedule.startDate | date: 'dd/MM/yy' }}</time>
+              @if (schedule.endDate && schedule.endDate !== schedule.startDate) {
+                –<time [dateTime]="schedule.endDate">{{ schedule.endDate | date: 'dd/MM/yy' }}</time>
+              }
+              @if (schedule.startTime) {
+                · {{ schedule.startTime }}
+                @if (schedule.endTime) { - {{ schedule.endTime }} }
+              }
+            </span>
+          </p>
         }
-        @if (schedule.startTime) {
-          · {{ schedule.startTime }}
-          @if (schedule.endTime) { - {{ schedule.endTime }} }
+
+        <h1 id="outdoor-title" class="details__title">{{ event.label['@fr'] }}</h1>
+
+        @if (formattedAddress(); as address) {
+          <p class="details__address">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z" />
+              <circle cx="12" cy="10" r="2.5" />
+            </svg>
+            <span>{{ address }}</span>
+          </p>
         }
-      </p>
-    }
 
-    <h1 id="outdoor-title">{{ event.label['@fr'] }}</h1>
+        @if (priceLabel(); as price) {
+          <p class="details__price">
+            <span class="details__price-label">Tarif :</span> {{ price }}
+          </p>
+        }
 
-    @if (address(); as address) {
-      <p class="details__address">{{ address.streetAddress?.[0] }}, {{ address.addressLocality }}</p>
-    }
+        @if (description(); as text) {
+          <section class="details__card" aria-label="Description">
+            <p>{{ text }}</p>
+          </section>
+        }
 
-    @if (description()) {
-      <section class="details__card" aria-label="Description">
-        <p>{{ description() }}</p>
-      </section>
-    }
+        <div class="details__actions">
+          <app-button text="Ajouter au calendrier" btnStyle="primary" iconPosition="left">
+            <svg icon width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="18" rx="2" />
+              <path d="M16 2v4M8 2v4M3 10h18M12 14v4M10 16h4" />
+            </svg>
+          </app-button>
 
-    <div class="details__actions">
-      <button type="button">Ajouter au calendrier</button>
-      <button type="button">Partager</button>
-      <button type="button" aria-pressed="false" [attr.aria-label]="'Ajouter ' + event.label['@fr'] + ' aux favoris'">♡</button>
-    </div>
-  </article>
-}
+          <app-button text="Partager" btnStyle="ghost" iconPosition="left">
+            <svg icon width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="18" cy="5" r="3" />
+              <circle cx="6" cy="12" r="3" />
+              <circle cx="18" cy="19" r="3" />
+              <path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4" />
+            </svg>
+          </app-button>
+
+          <button
+            type="button"
+            class="details__fav"
+            aria-pressed="false"
+            [attr.aria-label]="'Ajouter ' + event.label['@fr'] + ' aux favoris'"
+            [title]="'Ajouter ' + event.label['@fr'] + ' aux favoris'"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      @if (imageUrl(); as src) {
+        <div class="details__media">
+          <img [src]="src" [alt]="'Illustration de ' + event.label['@fr']" />
+        </div>
+      }
+    </article>
+  }
+</div>

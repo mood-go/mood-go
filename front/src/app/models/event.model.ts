@@ -48,11 +48,11 @@ export const EventSchema = z.object({
     })),
     offers: z.array(z.object({
         pricesSpecification: z.array(z.object({
-            minPrice: z.number(),
-            priceCurrency: z.string(),
-            maxPrice: z.number(),
-            identifier: z.string(),
-        })),
+            minPrice: z.number().optional(),
+            priceCurrency: z.string().optional(),
+            maxPrice: z.number().optional(),
+            identifier: z.string().optional(),
+        })).optional(),
     })).optional(),
 });
 

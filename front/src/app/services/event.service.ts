@@ -49,7 +49,7 @@ export class EventService {
   async getById(uuid: string): Promise<Event | null> {
     const params = new HttpParams()
       .set('filters', `uuid=${uuid}`)
-      .set('fields', 'uuid,type,label,hasDescription,takesPlaceAt,isLocatedAt,hasMainRepresentation')
+      .set('fields', 'uuid,type,label,hasDescription,takesPlaceAt,isLocatedAt,hasMainRepresentation,offers')
       .set('lang', 'fr');
 
     const res = await firstValueFrom(
