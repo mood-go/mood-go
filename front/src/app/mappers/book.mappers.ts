@@ -1,4 +1,6 @@
 import { Book, GoogleVolume } from '../models/book.model';
+import { MediaDetails } from '../models/media.model';
+import { FALLBACK_IMAGE_URL } from '../utils/tmdb-image';
 
 export function toBook({ id, volumeInfo: info, saleInfo }: GoogleVolume): Book {
   const forSale = saleInfo?.saleability === 'FOR_SALE';
@@ -19,6 +21,30 @@ export function toBook({ id, volumeInfo: info, saleInfo }: GoogleVolume): Book {
     buyUrl: forSale ? (saleInfo?.buyLink ?? null) : null,
     price: forSale ? (saleInfo?.retailPrice?.amount ?? null) : null,
     currency: forSale ? (saleInfo?.retailPrice?.currencyCode ?? null) : null,
+  };
+}
+
+export function toBookCards(book: Book): MediaDetails {
+  return {
+    id: book.id,
+    mediaType: 'book',
+    title: book.title,
+    author: book.authors.length > 0 ? { name: book.authors, type: 'Auteur·e' } : null,
+    releaseDate: book.publishedDate,
+    duration: book.pageCount ? { duration: book.pageCount, type: 'page(s)' } : null,
+    description: book.description,
+    providerUrl: null,
+    casting: null,
+    rating: null,
+    imageUrl: book.coverUrl ?? FALLBACK_IMAGE_URL,
+    imageKind: book.coverUrl ? 'posterBook' : 'fallback',
+    genres: book.categories,
+    bookInfo: {
+      buyUrl: book.buyUrl,
+      publisher: book.publisher,
+      price: book.price,
+      currency: book.currency,
+    },
   };
 }
 

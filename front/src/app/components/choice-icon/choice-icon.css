@@ -1,0 +1,70 @@
+:host {
+  display: block;
+}
+
+/* Tuile : fond léger de la couleur, icône de la couleur */
+.tile {
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 0.875rem;
+  background: color-mix(in srgb, var(--tile-color) 15%, transparent);
+  color: var(--tile-color);
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+/* Icône : le SVG sert de masque, sa couleur suit currentColor */
+.tile__icon {
+  width: 1.6rem;
+  height: 1.6rem;
+  background: currentColor;
+  mask-position: center;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+}
+
+/* Carte sélectionnée : tuile pleine, icône contrastée */
+.tile.is-selected {
+  background: var(--tile-color);
+  color: var(--on-primary);
+}
+
+/* ---------- Palette : thème clair (foncé, pour le contraste) / thème sombre (clair) ---------- */
+.tile[data-color='orange'] {
+  --tile-color: light-dark(#c2410c, #f07a4a);
+}
+.tile[data-color='green'] {
+  --tile-color: light-dark(#047857, #3cc59a);
+}
+.tile[data-color='pink'] {
+  --tile-color: light-dark(#be185d, #f28aab);
+}
+.tile[data-color='purple'] {
+  --tile-color: light-dark(#6d28d9, #b59cf2);
+}
+.tile[data-color='gold'] {
+  --tile-color: light-dark(#92400e, #e2b55c);
+}
+.tile[data-color='blue'] {
+  --tile-color: light-dark(#1d4ed8, #5fb0f2);
+}
+.tile[data-color='yellow'] {
+  --tile-color: light-dark(#854d0e, #f2c94c);
+}
+.tile[data-color='red'] {
+  --tile-color: light-dark(#b91c1c, #f29a9a);
+}
+.tile[data-color='cyan'] {
+  --tile-color: light-dark(#0e7490, #7ddbe8);
+}
+
+/* Mode contraste élevé Windows : l'icône reste visible */
+@media (forced-colors: active) {
+  .tile__icon {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
+}

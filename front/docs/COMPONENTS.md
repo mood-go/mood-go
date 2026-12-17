@@ -30,7 +30,7 @@ Result :
 Parent HTML
 
 ```html
-    <app-button text="Autre idée" type="ghost" iconPosition="left">
+    <app-button text="Autre idée" btnStyle="ghost" iconPosition="left">
       <svg
         icon // WARNING add attribute icon in your img or svg
         ....
@@ -44,7 +44,7 @@ Import Button into component `.ts` file
   imports: [RouterLink, Button],
 ```
 
-Possible type : `ghost` `primary`
+Possible type : `ghost` `primary` `outline`
 default type `primary`
 
 Result :
@@ -75,4 +75,18 @@ export class ClassName {
     this.isOpen.set(true)
   }
 }
+```
+
+## Dashboard sidebar
+
+Parent html
+
+```html
+<app-dash-sidebar />
+```
+
+Parent ts
+
+```ts
+  imports: [DashSidebar],
 ```

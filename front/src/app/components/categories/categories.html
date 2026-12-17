@@ -11,10 +11,13 @@
 
   <div class="choices">
     @for (category of categories(); track $index) {
+      @let style = styleFor(category.id);
       <app-select-button
         [name]="category.name"
         [method]="methodFor(category.id)"
         [selected]="choiceCategory().includes(category.id)"
+        [icon]="style?.icon"
+        [color]="style?.color ?? 'blue'"
       ></app-select-button>
     }
    @empty {

@@ -5,6 +5,7 @@ import { ActivityInt } from '../../models/movieAndTvShow.model';
 import { LinkNavigationActivityInternal } from '../link-navigation-activity-internal/link-navigation-activity-internal';
 import { StepProgress } from '../step-progress/step-progress';
 import { activityInternal } from '../../models/model-serviceStep';
+import { ChoiceCardStyle } from '../../models/choice-card.model';
 import { string } from 'zod';
 
 @Component({
@@ -26,22 +27,28 @@ export class ActivityInternal {
     this.serviceStep.messageError.set('');
     this.serviceStep.loading.set('Chargement en cours');
   }
-  activityInternal: ActivityInt[] = [
+  // Chaque choix a aussi son apparence de carte : icône et couleur
+  activityInternal: (ActivityInt & ChoiceCardStyle)[] = [
     {
       nameActivityInternal: 'Livre',
       nameChoiceActivityInternal: 'book',
-
       routerLink: '/types',
+      icon: 'book',
+      color: 'gold',
     },
     {
       nameActivityInternal: 'Film',
       nameChoiceActivityInternal: 'movie',
       routerLink: '/types',
+      icon: 'film',
+      color: 'orange',
     },
     {
       nameActivityInternal: 'Série',
       nameChoiceActivityInternal: 'tv',
       routerLink: '/types',
+      icon: 'tv',
+      color: 'blue',
     },
   ];
 

@@ -1,0 +1,55 @@
+/* Le parent .main centre ses enfants (flex) : on force la page à prendre toute la largeur */
+:host {
+  display: block;
+  width: 100%;
+}
+
+/* Page en colonne : la pagination est poussée en bas */
+.groups {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  min-height: 70vh;
+  padding-block: 2rem;
+}
+
+/* ---------- En-tête : titre + bouton ---------- */
+.groups-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.groups-title {
+  font-family: var(--font-body);
+  font-size: var(--fs-h1);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -1px;
+  color: var(--text);
+}
+
+.groups-count {
+  margin-block-start: 0.25rem;
+  color: var(--text-secondary);
+  font-family: var(--font-display);
+  font-size: var(--fs-badge);
+}
+
+/* ---------- Liste des groupes ---------- */
+.groups-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: 1rem;
+  margin: 0;
+  list-style: none;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 600px) {
+  .groups-list {
+    grid-template-columns: 1fr;
+  }
+}

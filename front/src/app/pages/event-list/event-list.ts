@@ -3,9 +3,11 @@ import { Component, inject } from '@angular/core';
 import { EventCard } from '../../event-card/event-card';
 import { EventStoreService } from '../../services/event-store.service';
 import { NgTemplateOutlet } from '@angular/common';
+import { Button } from '../../components/button/button';
+import { RouterLink } from '@angular/router';
 
 @Component({
-  imports: [EventCard, NgTemplateOutlet],
+  imports: [EventCard, NgTemplateOutlet,Button,RouterLink],
   selector: 'app-event-list',
   styleUrl: './event-list.css',
   templateUrl: './event-list.html',
@@ -20,6 +22,9 @@ export class EventList {
     { value: 'Conference', label: 'Conférences' },
     { value: 'Concert', label: 'Concerts' },
     { value: 'Festival', label: 'Festivals' },
+    { value: 'TheaterEvent', label: 'Théâtre' },
+    { value: 'FoodEvent', label: 'Gastronomie' },
+    { value: 'SportsAndLeisurePlace', label: 'Sports et loisirs' },
   ];
 
   constructor() {

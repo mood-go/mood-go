@@ -1,0 +1,365 @@
+/* ---------- Modale : créer un groupe ---------- */
+.create-group {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  font-family: var(--font-display);
+}
+
+.create-group-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.create-group-title {
+  font-family: var(--font-body);
+  font-size: var(--fs-tagline);
+  font-weight: 800;
+  color: var(--text);
+}
+
+.create-group-required {
+  margin-block-start: 0.25rem;
+  color: var(--text-secondary);
+  font-size: var(--fs-badge);
+}
+
+/* Bouton rond de fermeture, cible tactile de 44px */
+.create-group-close {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 2px solid var(--text);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+
+/* Nom du groupe : pastille à gauche, champ à droite */
+.create-group-name {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.create-group-avatar {
+  text-transform: capitalize;
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  /* Bordure transparente : .color-swatch--WHITE lui donne une couleur pour que l'avatar blanc reste visible */
+  border: 1px solid transparent;
+  border-radius: 1rem;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-family: var(--font-body);
+  font-size: var(--fs-brand);
+  font-weight: 800;
+}
+
+/* ---------- Champs du formulaire ---------- */
+.field {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+/* Fieldset sans le cadre par défaut du navigateur */
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.field-label {
+  padding: 0;
+  margin-block-end: 0.375rem;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: var(--fs-label);
+  font-weight: 700;
+}
+
+.field-required {
+  color: var(--error);
+}
+
+.field-sublabel {
+  color: var(--text-secondary);
+  font-size: var(--fs-badge);
+  font-weight: 700;
+}
+
+.field-input {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.625rem 0.875rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--fs-input);
+}
+
+.field-input::placeholder {
+  color: var(--text-secondary);
+}
+
+.field-textarea {
+  resize: vertical;
+}
+
+.field-hint {
+  color: var(--text-secondary);
+  font-size: var(--fs-badge);
+}
+
+/* Message d'erreur : icône + texte, jamais la couleur seule (même motif que login.css) */
+.field-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  color: var(--error);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.field-error::before {
+  content: '';
+  flex-shrink: 0;
+  width: 1rem;
+  height: 1rem;
+  margin-block-start: 0.1rem;
+  background: currentColor;
+  mask: url('/assets/images/icon/error.svg') center / contain no-repeat;
+}
+
+/* Le champ passe en rouge (bordure plus épaisse) tant que son bloc affiche une erreur */
+.field:has(.field-error) .field-input {
+  border-color: var(--error);
+  box-shadow: 0 0 0 1px var(--error);
+}
+
+/* ---------- Choix de la couleur ---------- */
+.color-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.color-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.375rem;
+  color: var(--text-secondary);
+  font-size: var(--fs-badge);
+  cursor: pointer;
+}
+
+.color-swatch {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 3px solid transparent;
+  border-radius: 50%;
+  color: var(--on-accent);
+}
+
+/* La coche n'apparaît que sur la couleur choisie */
+.color-swatch svg {
+  visibility: hidden;
+}
+
+/* Une pastille par valeur de l'enum color du modèle Group (mêmes couleurs que group-card.css) */
+.color-swatch--YELLOW {
+  background: var(--accent);
+}
+
+.color-swatch--BLUE {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.color-swatch--RED {
+  background: #ff8a80;
+}
+
+.color-swatch--GREEN {
+  background: #7ed6a0;
+}
+
+/* Contour pour que le blanc reste visible sur le fond de la modale */
+.color-swatch--WHITE {
+  background: #ffffff;
+  border-color: var(--border);
+}
+
+.color-swatch--GREY {
+  background: var(--text-secondary);
+  color: var(--surface);
+}
+
+/* Couleur cochée : anneau autour de la pastille, coche visible, libellé en gras */
+.color-option input:checked + .color-label {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.color-option input:checked + .color-label .color-swatch {
+  box-shadow: 0 0 0 2px var(--text);
+  border-color: var(--surface);
+}
+
+.color-option input:checked + .color-label .color-swatch svg {
+  visibility: visible;
+}
+
+/* Focus clavier : l'input est caché, on reporte l'anneau sur la pastille */
+.color-option input:focus-visible + .color-label .color-swatch {
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: var(--focus-offset);
+}
+
+/* ---------- Invitations ---------- */
+.invite-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.invite-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.invite-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding-inline: 0.75rem 0.25rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-raised);
+  color: var(--text);
+  font-size: var(--fs-badge);
+  font-weight: 700;
+}
+
+/* Croix de suppression : petite visuellement, mais zone cliquable de 2rem */
+.invite-chip-remove {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+
+/* Encadré du lien d'invitation */
+.invite-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-block-start: 0.5rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  background: var(--surface-raised);
+}
+
+.invite-link-icon {
+  flex-shrink: 0;
+  color: var(--accent);
+}
+
+.invite-link-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.invite-link-title {
+  color: var(--text);
+  font-size: var(--fs-badge);
+  font-weight: 700;
+}
+
+.invite-link-url {
+  color: var(--text-secondary);
+  font-size: var(--fs-badge);
+  overflow-wrap: anywhere;
+}
+
+.invite-link-copy {
+  flex-shrink: 0;
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--text);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: var(--fs-badge);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ---------- Boutons du bas ---------- */
+.create-group-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+/* Survol des boutons maison (seulement avec une vraie souris) */
+@media (hover: hover) {
+  .create-group-close:hover,
+  .invite-link-copy:hover,
+  .invite-chip-remove:hover {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--on-primary);
+  }
+}
+
+/* Mode contraste élevé : les pastilles gardent un contour visible */
+@media (forced-colors: active) {
+  .color-swatch {
+    border-color: CanvasText;
+  }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 600px) {
+  /* Lien d'invitation : le bouton passe sous le texte */
+  .invite-link {
+    flex-wrap: wrap;
+  }
+
+  /* Boutons du bas empilés, pleine largeur */
+  .create-group-actions {
+    flex-direction: column-reverse;
+  }
+}

@@ -35,6 +35,7 @@ export function toTvShowMediaDetails(tvShow: TvShowDetails): MediaDetails {
     imageUrl: getImageUrl(tvShow),
     imageKind: getImageKind(tvShow),
     genres: tvShow.genres.map((genre) => genre.name),
+    bookInfo: null,
   };
 }
 export function toTvShowCards(tvShow: TvShow, genres: Genre[]): MediaDetails {
@@ -52,5 +53,6 @@ export function toTvShowCards(tvShow: TvShow, genres: Genre[]): MediaDetails {
     imageUrl: getImageUrl(tvShow),
     imageKind: getImageKind(tvShow),
     genres: getGenreNames(tvShow.genre_ids, genres),
+    bookInfo: null,
   };
 }

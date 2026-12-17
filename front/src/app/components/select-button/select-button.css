@@ -34,6 +34,27 @@
   background: var(--surface-raised);
 }
 
+/* ---------- Carte avec icône (maquette) : tuile, titre et description alignés à gauche ---------- */
+.choice-card.has-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  padding: 20px 24px 24px;
+  text-align: left;
+}
+
+.choice-card__icon {
+  margin-bottom: 1rem;
+}
+
+.choice-card__desc {
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 400;
+}
+
 /* Coche : la sélection ne repose pas que sur la couleur (WCAG 1.4.1) */
 .check {
   position: absolute;

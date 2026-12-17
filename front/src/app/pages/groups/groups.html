@@ -1,0 +1,45 @@
+<section class="groups" aria-labelledby="groups-title">
+  <header class="groups-header">
+    <div>
+      <h1 id="groups-title" class="groups-title">Mes groupes</h1>
+      <p class="groups-count">{{ groupLength() || 0 }} groupes</p>
+    </div>
+
+    <app-button text="Création d'un groupe" iconPosition="left" (click)="toggleOpen()">
+      <svg
+        icon
+        width="16"
+        height="16"
+        viewBox="0 0 16 16"
+        fill="none"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      </svg>
+    </app-button>
+  </header>
+
+  @if (pageGroup().length > 0) {
+    <ul class="groups-list">
+      @for (group of pageGroup(); track group.users_group_id) {
+        <li>
+          <app-group-card [group]="group" />
+        </li>
+      }
+    </ul>
+  } @else {
+    <p>Aucun groupe</p>
+  }
+
+  <app-pagination
+    [currentPage]="page()"
+    [pageCount]="pageCount()"
+    (currentPageChange)="changePage($event)"
+  ></app-pagination>
+</section>
+
+
+@if (isOpen()) {
+  <app-create-group [isOpen]="isOpen" (toggleOpen)="toggleOpen()" />
+}

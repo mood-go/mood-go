@@ -32,6 +32,7 @@ export class Favorites {
       imageUrl: 'https://image.tmdb.org/t/p/w500/9gk7adHYeDvHkCSEqAvQNLV5Uge.jpg',
       imageKind: 'poster',
       genres: ['Action', 'Science-Fiction', 'Aventure'],
+      bookInfo: null,
     },
     {
       id: '157336',
@@ -54,6 +55,7 @@ export class Favorites {
       imageUrl: 'https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg',
       imageKind: 'poster',
       genres: ['Aventure', 'Drame', 'Science-Fiction'],
+      bookInfo: null,
     },
     {
       id: '496243',
@@ -76,6 +78,7 @@ export class Favorites {
       imageUrl: 'https://image.tmdb.org/t/p/w500/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg',
       imageKind: 'poster',
       genres: ['Comédie', 'Thriller', 'Drame'],
+      bookInfo: null,
     },
   ];
 }

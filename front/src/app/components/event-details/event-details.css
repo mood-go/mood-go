@@ -38,9 +38,11 @@
 .details__summary {
   grid-area: summary;
 }
-.details__casting {
+.details__casting,
+.details__book-info {
   grid-area: casting;
 }
+
 .details__idea {
   grid-area: idea;
 }
@@ -161,7 +163,8 @@
 }
 
 .details__card p,
-.details__cast-list {
+.details__cast-list,
+.details__book-list {
   color: var(--text-secondary);
   font-size: var(--fs-card-desc);
   line-height: 1.6;
@@ -189,6 +192,15 @@
   height: 0.3rem;
   border-radius: 50%;
   background: currentColor;
+}
+
+/* Infos livre : étiquette en gras, espace entre chaque paire étiquette / valeur */
+.details__book-list dt {
+  font-weight: 700;
+}
+
+.details__book-list dd {
+  margin: 0 0 0.75rem;
 }
 
 /* --- Boutons --- */

@@ -3,6 +3,7 @@ import { TvShowService } from '../../services/tv-show.service';
 import { Filter } from '../../models/filter.model';
 import { MovieService } from '../../services/movie.service';
 import { InternCard } from '../intern-card/intern-card';
+import { BookService } from '../../services/book.service';
 @Component({
   imports: [InternCard],
   selector: 'app-intern-list',
@@ -12,6 +13,8 @@ import { InternCard } from '../intern-card/intern-card';
 export class InternList {
   private tvShowService = inject(TvShowService);
   private movieService = inject(MovieService);
+  private bookService = inject(BookService);
+
   filter = input.required<Filter>();
 
   visibleFilteredMedia = computed(() => {
@@ -21,7 +24,7 @@ export class InternList {
       case 'movie':
         return this.movieService.filtered();
       case 'book':
-        return [];
+        return this.bookService.filtered();
     }
   });
 
@@ -32,7 +35,7 @@ export class InternList {
       case 'movie':
         return this.movieService.filteringStatus() === 'loading';
       case 'book':
-        return false;
+        return this.bookService.filteringStatus() === 'loading';
     }
   });
 }

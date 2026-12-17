@@ -38,6 +38,7 @@ export function toMovieMediaDetails(movie: MovieDetails): MediaDetails {
     imageUrl: getImageUrl(movie),
     imageKind: getImageKind(movie),
     genres: movie.genres.map((genre) => genre.name),
+    bookInfo: null,
   };
 }
 export function toMovieCards(movie: Movie, genres: Genre[]): MediaDetails {
@@ -55,5 +56,6 @@ export function toMovieCards(movie: Movie, genres: Genre[]): MediaDetails {
     imageUrl: getImageUrl(movie),
     imageKind: getImageKind(movie),
     genres: getGenreNames(movie.genre_ids, genres),
+    bookInfo: null,
   };
 }

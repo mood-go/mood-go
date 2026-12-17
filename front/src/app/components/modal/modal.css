@@ -22,12 +22,84 @@
   background: var(--surface);
   color: var(--text);
   box-shadow: 0 1.5rem 3rem var(--shadow-menu);
+
+  /* Scrollbar personnalisée (propriétés standard : Chrome, Edge, Firefox) */
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent; /* poignée, puis rail */
 }
 
-/* ---------- Mobile ---------- */
+/* Survol : la poignée s'éclaircit pour montrer qu'on peut la saisir */
+@media (hover: hover) {
+  .modal:hover {
+    scrollbar-color: var(--text-secondary) transparent;
+  }
+}
+
+/* ---------- Safari (pas encore de scrollbar-color) ----------
+   Les pseudo-éléments -webkit- ne servent que là où le standard manque */
+@supports not (scrollbar-color: auto) {
+  .modal::-webkit-scrollbar {
+    width: 0.5rem;
+  }
+
+  /* Le rail s'arrête avant les coins arrondis de la boîte */
+  .modal::-webkit-scrollbar-track {
+    margin-block: 1.25rem;
+    background: transparent;
+  }
+
+  .modal::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: var(--border);
+  }
+
+  .modal::-webkit-scrollbar-thumb:hover {
+    background: var(--text-secondary);
+  }
+}
+
+/* ---------- Mobile : feuille qui monte du bas ---------- */
 @media (max-width: 600px) {
+  /* La modale est collée au bas de l'écran, sans marge autour */
+  .modal-backdrop {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  /* Pleine largeur, coins arrondis seulement en haut */
   .modal {
-    padding: 1.25rem;
-    border-radius: 1rem;
+    width: 100%;
+    max-height: 90dvh;
+    padding: 0.75rem 1.25rem 1.25rem;
+    padding-block-end: max(1.25rem, env(safe-area-inset-bottom));
+    border-bottom: 0;
+    border-radius: 1.5rem 1.5rem 0 0;
+  }
+
+  /* Poignée décorative en haut de la feuille (comme sur la maquette) */
+  .modal::before {
+    content: '';
+    display: block;
+    width: 2.5rem;
+    height: 0.25rem;
+    margin: 0 auto 1rem;
+    border-radius: 999px;
+    background: var(--border);
+  }
+}
+
+/* Montée de la feuille, seulement si l'utilisateur accepte les animations */
+@media (max-width: 600px) and (prefers-reduced-motion: no-preference) {
+  .modal {
+    animation: sheet-up 0.25s ease-out;
+  }
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
   }
 }

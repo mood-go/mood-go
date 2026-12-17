@@ -6,17 +6,19 @@
 }
 
 .hero {
+  --photo-size: clamp(9rem, 28vw, 14.625rem); /* 14.625rem = 234px, taille maquette */
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 1.5rem;
-  max-width: 40rem;
+  max-width: 56rem;
   text-align: center;
+  padding-block: clamp(2.5rem, 8vh, 5rem);
 }
 
 /* ---------- Logo : couleurs branchées sur les tokens du thème ---------- */
 .hero-logo {
-  width: clamp(10rem, 45vw, 17.875rem); /* 17.875rem = 286px, taille maquette */
+  width: clamp(10rem, 50vw, 17.875rem); /* 17.875rem = 286px, taille maquette */
   height: auto;
   margin-block-end: 1rem;
 }
@@ -46,7 +48,10 @@
 }
 
 /* ---------- Accroche ---------- */
+/* Premier dans le HTML (lecteurs d'écran), affichée sous les choix */
 .hero-title {
+  order: 1;
+  margin-block-start: 1.5rem;
   font-family: var(--font-body);
   font-size: var(--fs-tagline);
   font-weight: 700;
@@ -66,14 +71,52 @@
   color: var(--text-secondary);
 }
 
-/* ---------- Bouton d'action (lien stylé en bouton) ---------- */
-.hero-cta {
+/* ---------- Choix : Sortir | texte | Cocooning ---------- */
+.choices {
+  display: grid;
+  grid-template-columns: var(--photo-size) minmax(0, 12rem) var(--photo-size);
+  align-items: start;
+  justify-content: center;
+  column-gap: clamp(2rem, 5vw, 4.375rem);
+}
+
+.choices-text {
+  align-self: center;
+  max-width: 12rem;
+  line-height: 1.75;
+}
+
+.choice {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: 1.5rem;
+}
+
+.choice:focus-visible {
+  outline: 3px solid var(--text-accent);
+  outline-offset: 4px;
+}
+
+.choice-photo {
+  width: var(--photo-size);
+  height: var(--photo-size);
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--surface); /* visible tant que la photo charge */
+}
+
+/* ---------- Bouton d'action (le lien entier est cliquable) ---------- */
+.choice-cta {
+  position: relative;
+  z-index: 1; /* reste devant la photo, même quand elle zoome au survol */
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  min-width: min(100%, 14rem);
+  gap: 0.75rem;
+  min-width: 12rem;
   min-height: 3rem; /* Cible tactile ≥ 44px */
+  margin-block-start: -1.5rem; /* chevauche le bas de la photo */
   padding: 0.75rem 2rem;
   border: 2px solid transparent; /* Réserve la place de la bordure du survol */
   border-radius: 999px;
@@ -89,32 +132,154 @@
     color 0.2s ease;
 }
 
-/* Survol : fond sombre, bordure et texte clairs */
-.hero-cta:hover {
+/* Survol ou focus de la carte : fond sombre, bordure et texte clairs */
+.choice:hover .choice-cta,
+.choice:focus-visible .choice-cta {
   background: var(--surface);
   border-color: var(--text);
   color: var(--text);
 }
 
 /* La flèche garde sa taille même si le bouton manque de place */
-.hero-cta-arrow {
+.choice-cta-arrow {
   flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .choice-photo {
+    transition: transform 0.2s ease;
+  }
+
+  .choice:hover .choice-photo {
+    transform: scale(1.03);
+  }
 }
 
 /* Mode contraste élevé Windows : garder un contour visible au bouton */
 @media (forced-colors: active) {
-  .hero-cta {
+  .choice-cta {
     border: 2px solid ButtonText;
   }
 }
 
-/* ---------- Mobile ---------- */
-@media (max-width: 600px) {
-  .hero {
-    gap: 1.25rem;
+/* ---------- Tablette : le texte passe au-dessus des deux cartes ---------- */
+@media (max-width: 900px) {
+  .choices {
+    grid-template-columns: repeat(2, var(--photo-size));
+    row-gap: 1.75rem;
   }
 
-  .hero-cta {
+  .choices-text {
+    grid-row: 1;
+    grid-column: 1 / -1;
+    max-width: 34rem;
+    margin-inline: auto;
+  }
+}
+
+/* ---------- Mobile : cartes en quinconce, boutons sur le côté des photos ---------- */
+@media (max-width: 600px) {
+  .home {
+    padding-inline: 1.5rem;
+  }
+
+  .hero {
+    --photo-size: clamp(9rem, 49vw, 13rem);
+
     width: 100%;
+    gap: 1rem;
+  }
+
+  .hero-logo {
+    margin-block-end: 0;
+  }
+
+  /* Sur mobile, l'accroche passe sous le logo, avant les choix */
+  .hero-title {
+    order: 0;
+    margin-block-start: 0;
+  }
+
+  .choices {
+    grid-template-columns: 1fr;
+    width: 100%;
+    row-gap: 0;
+  }
+
+  .choices-text {
+    grid-row: 1;
+    grid-column: 1;
+    max-width: 16rem;
+    margin-block-end: 1.5rem;
+  }
+
+  /* Cocooning en haut à gauche, Sortir en bas à droite */
+  .choice {
+    position: relative;
+    grid-column: 1;
+  }
+
+  .choice--in {
+    grid-row: 2;
+    justify-self: start;
+  }
+
+  .choice--out {
+    grid-row: 3;
+    justify-self: end;
+    margin-block-start: 1rem;
+    margin-inline-end: 1rem;
+  }
+
+  /* Le bouton sort de la photo et la chevauche sur le côté */
+  .choice-cta {
+    position: absolute;
+    min-width: 0;
+    margin: 0;
+    padding: 0.75rem 1.5rem;
+    gap: 0.75rem;
+    flex-direction: row-reverse; /* texte puis flèche (Sortir) ; flèche puis texte (Cocooning) */
+  }
+
+  .choice-cta-arrow {
+    transform: scaleX(-1);
+  }
+
+  .choice--in .choice-cta {
+    top: 50%;
+    left: calc(100% - 3.1rem);
+    translate: 0 -50%;
+  }
+
+  .choice--out .choice-cta {
+    top: 56%;
+    right: calc(100% - 3.2rem);
+    translate: 0 -50%;
+  }
+}
+/* ===== Petits écrans ===== */
+@media (max-width: 450px) {
+  .event-card {
+    min-height: 120px;
+    border-radius: 18px;
+  }
+
+  .event-card__media {
+    flex-basis: 96px;      /* au lieu de 148px : laisse de la place au texte */
+  }
+
+  .event-card__icon {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .event-card__body {
+    padding: 14px 16px;
+    gap: 6px;
+  }
+
+  .badge {
+    font-size: 0.75rem;
+    padding: 2px 10px;
   }
 }

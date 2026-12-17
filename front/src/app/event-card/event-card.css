@@ -20,11 +20,31 @@
   flex: 0 0 148px;
   display: grid;
   place-items: center;
-  /* fond = la couleur de la carte, très atténuée, mélangée au fond de la carte */
-  background: color-mix(in srgb, var(--tone, #8FA2FF) 18%, var(--card));
-  color: var(--tone, #8FA2FF);
   background: var(--surface);   /* carré derrière le pictogramme */
-  color: #8FA2FF;        /* couleur de la punaise */
+  color:var(--text-secondary);             /* couleur du pictogramme */
+  border-inline-end: 1px solid var(--border);   /* séparateur texte / image */
+  transition: border-color 0.2s;
+}
+
+.event-card:hover .event-card__media {
+  border-color: var(--tone, var(--accent));
+}
+
+/* Icône du type : le PNG sert de masque, la couleur vient de currentColor */
+.event-card__icon {
+  width: 4rem;
+  height: 4rem;
+  background-color: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+}
+
+/* Mode contraste élevé Windows : les fonds sont forcés, on impose une couleur visible */
+@media (forced-colors: active) {
+  .event-card__icon {
+    forced-color-adjust: none;
+    background-color: CanvasText;
+  }
 }
 
 .event-card__body {
