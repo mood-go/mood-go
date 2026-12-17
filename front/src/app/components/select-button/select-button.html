@@ -2,11 +2,23 @@
   class="choice-card"
   type="button"
   [class.is-selected]="selected()"
+  [class.has-icon]="icon()"
   [attr.aria-pressed]="selected()"
   (click)="method()()"
 >
   @if (selected()) {
     <span class="check" aria-hidden="true"></span>
   }
-  {{name()}}
+  @if (icon(); as iconName) {
+    <app-choice-icon
+      class="choice-card__icon"
+      [icon]="iconName"
+      [color]="color()"
+      [selected]="selected()"
+    />
+  }
+  <span class="choice-card__name">{{ name() }}</span>
+  @if (description(); as text) {
+    <span class="choice-card__desc">{{ text }}</span>
+  }
 </button>

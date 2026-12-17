@@ -5,6 +5,8 @@ import { LinkNavigationActivityInternal } from '../link-navigation-activity-inte
 import { GenreService } from '../../services/genre.service';
 
 import { StepProgress } from '../step-progress/step-progress';
+import { ChoiceCardStyle } from '../../models/choice-card.model';
+
 @Component({
   imports: [StepProgress, SelectButton, LinkNavigationActivityInternal],
   selector: 'app-categories',
@@ -27,8 +29,33 @@ export class Categories {
     this.serviceGenre.genres().filter((genre) => !this.hiddenIds().includes(genre.id)),
   );
 
+  // Apparence de la carte de chaque genre TMDB affiché (clé = id du genre)
+  private readonly categoryStyles: Record<number, ChoiceCardStyle> = {
+    28: { icon: 'bolt', description: 'Adrénaline & cascades', color: 'orange' },
+    12: { icon: 'compass', description: 'Quêtes & grands espaces', color: 'green' },
+    16: { icon: 'sparkles', description: 'Pour petits et grands', color: 'cyan' },
+    99: { icon: 'globe', description: "Apprendre en s'évadant", color: 'blue' },
+    10751: { icon: 'house', description: 'À regarder ensemble', color: 'yellow' },
+    36: { icon: 'hourglass', description: "Récits d'époque", color: 'gold' },
+    10749: { icon: 'heart', description: 'Cœurs qui battent', color: 'pink' },
+    10770: { icon: 'tv', description: 'Format télé', color: 'purple' },
+    10752: { icon: 'shield', description: 'Batailles & courage', color: 'red' },
+    18: { icon: 'cloud-rain', description: 'Émotions fortes', color: 'red' },
+    35: { icon: 'smile', description: 'Rire garanti', color: 'yellow' },
+    80: { icon: 'search', description: 'Enquêtes & suspense', color: 'purple' },
+    10759: { icon: 'bolt', description: 'Adrénaline & grands espaces', color: 'orange' },
+    10765: { icon: 'rocket', description: 'Autres mondes', color: 'cyan' },
+    9648: { icon: 'question', description: 'Secrets & énigmes', color: 'purple' },
+    10764: { icon: 'camera', description: 'Dans la vraie vie', color: 'pink' },
+  };
+
   constructor() {
     this.loadCategories();
+  }
+
+  // Apparence d'un genre ; undefined si le genre n'est pas dans la liste (carte simple)
+  protected styleFor(id: number): ChoiceCardStyle | undefined {
+    return this.categoryStyles[id];
   }
 
   methodFor(id: number): () => void {
