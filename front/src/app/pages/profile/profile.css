@@ -1,3 +1,7 @@
+:host {
+  max-width: 100%;
+  width: 100%;
+}
 /* ---------- Page ---------- */
 .profile {
   display: flex;
@@ -180,14 +184,160 @@
   font-weight: 700;
 }
 
-/* ---------- Lien Préférences ---------- */
+/* ---------- Menu Gestion ---------- */
 .preferences-link {
+  color: var(--text);
+}
+
+/* La ligne cliquable qui ouvre / ferme le menu */
+.settings-summary {
   display: flex;
   align-items: center;
   gap: 1rem;
   min-height: 2.75rem;
   padding: 0.875rem 1rem;
-  color: var(--text);
+  border-radius: 1rem;
+  cursor: pointer;
+  list-style: none; /* Retire le triangle natif */
+}
+
+.settings-summary::-webkit-details-marker,
+.submenu-summary::-webkit-details-marker {
+  display: none; /* Retire le triangle natif sur Safari */
+}
+
+/* Le chevron pivote vers le bas quand le menu est ouvert */
+.settings-summary .icon-next,
+.submenu-summary .icon-next {
+  transition: rotate 0.2s ease;
+}
+
+.settings[open] > .settings-summary .icon-next,
+.submenu[open] > .submenu-summary .icon-next {
+  rotate: 90deg;
+}
+
+.settings-content {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--divider);
+}
+
+/* ---------- Sous-menus ---------- */
+.submenu + .submenu {
+  border-top: 1px solid var(--divider);
+}
+
+.submenu-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 2.75rem;
+  padding: 0.75rem 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+
+.submenu-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0 1rem 1rem;
+}
+
+/* ---------- Options (thème, interrupteurs) ---------- */
+.option-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  padding: 0;
+  border: 0;
+}
+
+.option-legend {
+  width: 100%;
+  margin-bottom: 0.25rem;
+  color: var(--text-secondary);
+  font-size: var(--fs-badge);
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem; /* Cible tactile ≥ 44px */
+  cursor: pointer;
+}
+
+.option input {
+  accent-color: var(--primary);
+}
+
+/* Libellé à gauche, interrupteur à droite */
+.option--switch {
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+/* Interrupteur dessiné à partir d'une case à cocher */
+.switch {
+  flex-shrink: 0;
+  position: relative;
+  width: 2.75rem;
+  height: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-raised);
+  appearance: none;
+  cursor: pointer;
+}
+
+/* La pastille ronde de l'interrupteur */
+.switch::before {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 1.125rem;
+  height: 1.125rem;
+  border-radius: 50%;
+  background: var(--text-secondary);
+  transition: translate 0.2s ease;
+}
+
+.switch:checked {
+  border-color: var(--primary);
+  background: var(--primary);
+}
+
+.switch:checked::before {
+  background: var(--on-primary);
+  translate: 1.25rem 0;
+}
+
+/* ---------- Boutons du compte ---------- */
+.settings-button {
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-weight: 700;
+  text-align: start;
+}
+
+.settings-button--danger {
+  border-color: var(--error);
+  color: var(--error);
+}
+
+/* Pas d'animation pour ceux qui l'ont demandé dans leur système */
+@media (prefers-reduced-motion: reduce) {
+  .settings-summary .icon-next,
+  .submenu-summary .icon-next,
+  .switch::before {
+    transition: none;
+  }
 }
 
 .preferences-icon {
@@ -239,6 +389,16 @@
 
   .logout-button:hover {
     background: var(--surface);
+  }
+
+  .submenu-summary:hover,
+  .settings-button:hover {
+    color: var(--link);
+  }
+
+  .settings-button--danger:hover {
+    background: var(--error);
+    color: var(--on-primary);
   }
 }
 
@@ -307,7 +467,7 @@
   }
 
   .preferences-desc,
-  .preferences-link .icon-next {
+  .settings-summary > .icon-next {
     display: none;
   }
 
