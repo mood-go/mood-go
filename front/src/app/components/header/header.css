@@ -1,10 +1,9 @@
 .header {
   position: relative;
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 7px;
   padding: 12px var(--page-margin);
   border-bottom: 1px solid var(--border);
   background: var(--bg);
@@ -17,12 +16,14 @@
 .logo {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 5px;
   color: var(--text);
   font-family: var(--font-body);
   font-size: var(--fs-brand);
   font-weight: 800;
   letter-spacing: -1px;
+  flex-wrap: wrap;
+  justify-content: center;
 }
 
 /* Couleurs du logo liées au thème (light-dark dans styles.css) */
@@ -53,7 +54,7 @@
 .actions {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 7px;
 }
 .actions::before {
   content: '';
@@ -100,6 +101,40 @@
 
 .icon-profile {
   --icon: url('/assets/images/icon/profil.svg');
+}
+
+.icon-calendar {
+  --icon: url('/assets/images/icon/calendrier.svg');
+}
+
+.icon-group {
+  --icon: url('/assets/images/icon/groupe.svg');
+}
+
+.icon-favorite {
+  --icon: url('/assets/images/icon/favorite.svg');
+}
+
+/* Liens de la navigation desktop, alignés sur une ligne */
+.desktop-nav > ul {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 4px;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: var(--fs-nav);
+  font-weight: 700;
+}
+
+.nav-link:hover {
+  text-decoration: underline;
 }
 .dropdown {
   position: relative;

@@ -60,6 +60,24 @@
             </ul>
           }
         </li>
+        <li>
+          <a class="nav-link" routerLink="calendrier">
+            <span class="icon icon-calendar" aria-hidden="true"></span>
+            Calendrier
+          </a>
+        </li>
+        <li>
+          <a class="nav-link" routerLink="groupes">
+            <span class="icon icon-group" aria-hidden="true"></span>
+            Groupe
+          </a>
+        </li>
+        <li>
+          <a class="nav-link" routerLink="favoris">
+            <span class="icon icon-favorite" aria-hidden="true"></span>
+            Favoris
+          </a>
+        </li>
       </ul>
     </nav>
 
@@ -102,6 +120,11 @@
       @if (isMenuOpen()) {
         <div id="mobile-menu" class="mobile-menu">
           <a #loginLink routerLink="connexion" (click)="closeMenu()">Se connecter</a>
+          <ul>
+            <li><a routerLink="calendrier" (click)="closeMenu()">Calendrier</a></li>
+            <li><a routerLink="groupes" (click)="closeMenu()">Groupe</a></li>
+            <li><a routerLink="favoris" (click)="closeMenu()">Favoris</a></li>
+          </ul>
           <p id="directories-title">Annuaires</p>
           <ul aria-labelledby="directories-title">
             <li>
