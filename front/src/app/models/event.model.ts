@@ -71,9 +71,3 @@ export const EventResponseSchema = z.object({
 
 export type EventResponse = z.infer<typeof EventResponseSchema>;
 
-// Vérifie avec le schéma Zod que la valeur a bien la forme d'un Event
-// TODO: quand event.service utilisera EventResponseSchema.safeParse, vérifier si isEvent est encore utile (sinon le supprimer)
-export function isEvent(value: unknown): value is Event {
-    return EventSchema.safeParse(value).success;
-}
-

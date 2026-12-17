@@ -2,7 +2,7 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
-import { Event, EventResponse, isEvent } from '../models/event.model';
+import { Event, EventResponse, EventResponseSchema } from '../models/event.model';
 import { environment } from '../../environments/environment';
 
 export interface EventFilters {
@@ -59,15 +59,12 @@ export class EventService {
       }),
     );
 
-    // TODO: remplacer cette vérification par un schéma Zod
-    // On vérifie que la réponse contient bien un tableau "objects"
-    if (typeof res !== 'object' || res === null || !('objects' in res) || !Array.isArray(res.objects)) {
+    const parsed = EventResponseSchema.safeParse(res);
+    if (!parsed.success) {
+      console.error(parsed.error.issues);
       throw new Error("Réponse de l'API inattendue");
     }
 
-    const event: unknown = res.objects[0];
-    if (event === undefined) return null; // aucun événement avec cet uuid
-    if (!isEvent(event)) throw new Error("Réponse de l'API inattendue");
-    return event;
+    return parsed.data.objects[0] ?? null;
   }
 }
