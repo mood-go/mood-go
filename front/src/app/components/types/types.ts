@@ -6,6 +6,11 @@ import { Categories } from '../categories/categories';
 import { LinkNavigationActivityInternal } from '../link-navigation-activity-internal/link-navigation-activity-internal';
 
 import { StepProgress } from '../step-progress/step-progress';
+import { ChoiceCardStyle } from '../../models/choice-card.model';
+
+// Un type avec son apparence de carte : icône, petit texte et couleur
+type TypeCard = TypeShema & ChoiceCardStyle;
+
 @Component({
   imports: [StepProgress, SelectLink, LinkNavigationActivityInternal],
   selector: 'app-types',
@@ -16,44 +21,63 @@ export class Types {
   private serviceStep = inject(ServiceStep);
   private choiceActivityInternal = this.serviceStep.choiceActivityInternal;
   private choiceType = this.serviceStep.choiceType;
-  protected types = signal<TypeShema[]>([]);
+  protected types = signal<TypeCard[]>([]);
 
   constructor() {
     this.loadTypes();
   }
 
-  movieTypes: TypeShema[] = [
-    { nameType: 'Films actuellement', valueChoiceType: 'now_playing' },
+  movieTypes: TypeCard[] = [
+    {
+      nameType: 'Films actuellement',
+      nameChoiceType: 'now_playing',
+      icon: 'calendar',
+      color: 'green',
+    },
     {
       nameType: 'Film populaires',
-      valueChoiceType: 'popular', 
+      nameChoiceType: 'popular',
+      icon: 'flame',
+      color: 'pink',
     },
     {
       nameType: 'Films les mieux notés',
-      valueChoiceType: 'top_rated', 
+      nameChoiceType: 'top_rated',
+      icon: 'star',
+      color: 'yellow',
     },
     {
       nameType: 'Prochaines sorties',
-      valueChoiceType: 'upcoming', 
+      nameChoiceType: 'upcoming',
+      icon: 'clock',
+      color: 'purple',
     },
   ];
 
-  tvTypes: TypeShema[] = [
+  tvTypes: TypeCard[] = [
     {
       nameType: "Diffusées aujourd'hui",
-      valueChoiceType: 'airing_today',
+      nameChoiceType: 'airing_today',
+      icon: 'calendar',
+      color: 'green',
     },
     {
       nameType: 'Séries populaires',
-      valueChoiceType: 'popular', 
+      nameChoiceType: 'popular',
+      icon: 'flame',
+      color: 'pink',
     },
     {
       nameType: 'Séries les mieux notées',
-      valueChoiceType: 'top_rated',  
+      nameChoiceType: 'top_rated',
+      icon: 'star',
+      color: 'yellow',
     },
     {
       nameType: 'En cours de diffusion',
-      valueChoiceType: 'on_the_air',
+      nameChoiceType: 'on_the_air',
+      icon: 'play',
+      color: 'cyan',
     },
   ];
 

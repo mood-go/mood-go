@@ -46,6 +46,10 @@
   text-align: center;
 }
 
+:host {
+  max-width: 100%;
+  width: 100%;
+}
 /* Tablette : 2 colonnes */
 @media (max-width: 900px) {
   .choices {

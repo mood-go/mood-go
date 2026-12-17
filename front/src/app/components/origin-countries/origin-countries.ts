@@ -4,6 +4,10 @@ import { Country } from '../../models/movieAndTvShow.model';
 import { SelectLink } from '../select-link/select-link';
 import { LinkNavigationActivityInternal } from '../link-navigation-activity-internal/link-navigation-activity-internal';
 import { CountryService } from '../../services/countries.service';
+import { ChoiceCardStyle } from '../../models/choice-card.model';
+
+// Seulement l'icône et la couleur : pas de description pour les pays
+type CountryStyle = Pick<ChoiceCardStyle, 'icon' | 'color'>;
 
 import { StepProgress } from '../step-progress/step-progress';
 @Component({
@@ -27,6 +31,26 @@ export class OriginCountries {
     this.serviceCountries.countries().filter(country => this.shownCountryCodes.includes(country.iso_3166_1))
   );
   
+
+  // Monument et couleur de la carte pour chaque code pays ISO
+  private readonly countryStyles: Record<string, CountryStyle> = {
+    US: { icon: 'liberty', color: 'blue' },
+    FR: { icon: 'eiffel', color: 'purple' },
+    GB: { icon: 'big-ben', color: 'cyan' },
+    JP: { icon: 'torii', color: 'pink' },
+    ES: { icon: 'sagrada-familia', color: 'orange' },
+    IN: { icon: 'taj-mahal', color: 'gold' },
+    IT: { icon: 'colosseum', color: 'green' },
+    DE: { icon: 'brandenburg', color: 'yellow' },
+    TR: { icon: 'hagia-sophia', color: 'red' },
+    CA: { icon: 'cn-tower', color: 'red' },
+    MX: { icon: 'chichen-itza', color: 'green' },
+    BR: { icon: 'christ-redeemer', color: 'gold' },
+  };
+
+  protected styleFor(code: string): CountryStyle | undefined {
+    return this.countryStyles[code];
+  }
 
   constructor() {
     this.serviceCountries.getCountries();

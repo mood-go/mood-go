@@ -8,7 +8,14 @@
 
   <div class="choices">
     @for(activity of activityInternal; track $index){
-      <app-select-link [nameLink]="activity.nameActivityInternal" [methodLink]="methodFor(activity.nameChoiceActivityInternal)" [nameRouterLink]="activity.routerLink"></app-select-link>
+      <app-select-link
+        class="is-centered"
+        [nameLink]="activity.nameActivityInternal"
+        [methodLink]="methodFor(activity.nameChoiceActivityInternal)"
+        [nameRouterLink]="activity.routerLink"
+        [icon]="activity.icon"
+        [color]="activity.color"
+      ></app-select-link>
     } @empty {
   <p class="empty">Pas encore de sélection disponible pour ce choix. Reviens en arrière pour essayer une autre activité.</p>
 }
