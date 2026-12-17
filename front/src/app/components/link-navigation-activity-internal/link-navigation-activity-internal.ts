@@ -15,7 +15,6 @@ import { ServiceStep } from '../../services/service-step.service';
 export class LinkNavigationActivityInternal {
  private location = inject(Location);
  private router = inject(Router);
- private serviceStep = inject (ServiceStep)
  canGoBack = input(true);
  nextLink = input<string>();
  canGoNext = input<boolean>(true);

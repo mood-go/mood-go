@@ -30,30 +30,26 @@ export class Types {
   movieTypes: TypeCard[] = [
     {
       nameType: 'Films actuellement',
-      valueChoiceType: 'now_playing',
+      nameChoiceType: 'now_playing',
       icon: 'calendar',
-      description: 'En ce moment au cinéma',
       color: 'green',
     },
     {
       nameType: 'Film populaires',
-      valueChoiceType: 'popular',
+      nameChoiceType: 'popular',
       icon: 'flame',
-      description: 'Ce que tout le monde regarde',
       color: 'pink',
     },
     {
       nameType: 'Films les mieux notés',
-      valueChoiceType: 'top_rated',
+      nameChoiceType: 'top_rated',
       icon: 'star',
-      description: 'Les valeurs sûres',
       color: 'yellow',
     },
     {
       nameType: 'Prochaines sorties',
-      valueChoiceType: 'upcoming',
+      nameChoiceType: 'upcoming',
       icon: 'clock',
-      description: 'À ne pas manquer',
       color: 'purple',
     },
   ];
@@ -61,30 +57,26 @@ export class Types {
   tvTypes: TypeCard[] = [
     {
       nameType: "Diffusées aujourd'hui",
-      valueChoiceType: 'airing_today',
+      nameChoiceType: 'airing_today',
       icon: 'calendar',
-      description: 'Le programme du jour',
       color: 'green',
     },
     {
       nameType: 'Séries populaires',
-      valueChoiceType: 'popular',
+      nameChoiceType: 'popular',
       icon: 'flame',
-      description: 'Ce que tout le monde regarde',
       color: 'pink',
     },
     {
       nameType: 'Séries les mieux notées',
-      valueChoiceType: 'top_rated',
+      nameChoiceType: 'top_rated',
       icon: 'star',
-      description: 'Les valeurs sûres',
       color: 'yellow',
     },
     {
       nameType: 'En cours de diffusion',
-      valueChoiceType: 'on_the_air',
+      nameChoiceType: 'on_the_air',
       icon: 'play',
-      description: 'Les saisons en cours',
       color: 'cyan',
     },
   ];

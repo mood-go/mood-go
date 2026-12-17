@@ -10,9 +10,8 @@ export type ChoiceColor =
   | 'red'
   | 'cyan';
 
-// Apparence d'une carte de choix : icône (nom du fichier SVG), petit texte et couleur
+// Apparence d'une carte de choix : icône (nom du fichier SVG) et couleur
 export type ChoiceCardStyle = {
   icon: string;
-  description: string;
   color: ChoiceColor;
 };
