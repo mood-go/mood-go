@@ -40,6 +40,12 @@
   text-align: left;
 }
 
+/* Contenu centré quand le parent ajoute la classe is-centered (ex. : les pays) */
+:host(.is-centered) .choice-card.has-icon {
+  align-items: center;
+  text-align: center;
+}
+
 .choice-card__icon {
   margin-bottom: 1rem;
 }

@@ -10,6 +10,7 @@
     @for(country of countries(); track country.iso_3166_1){
       @let style = styleFor(country.iso_3166_1);
       <app-select-link
+        class="is-centered"
         [nameLink]="country.native_name"
         [methodLink]="methodFor(country.iso_3166_1)"
         nameRouterLink="/suggestion-film-ou-serie"

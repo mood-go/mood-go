@@ -9,6 +9,7 @@
   <div class="choices">
     @for(activity of activityInternal; track $index){
       <app-select-link
+        class="is-centered"
         [nameLink]="activity.nameActivityInternal"
         [methodLink]="methodFor(activity.nameChoiceActivityInternal)"
         [nameRouterLink]="activity.routerLink"
