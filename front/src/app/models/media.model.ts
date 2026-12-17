@@ -26,5 +26,13 @@ export const MediaDetailsSchema = z.object({
   imageKind: ImageKindSchema,
 
   genres: z.array(z.string()),
+  bookInfo: z
+    .object({
+      buyUrl: z.string().nullable(),
+      publisher: z.string().nullable(),
+      price: z.number().nullable(),
+      currency: z.string().nullable(),
+    })
+    .nullable(),
 });
 export type MediaDetails = z.infer<typeof MediaDetailsSchema>;

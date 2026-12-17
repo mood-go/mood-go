@@ -39,6 +39,12 @@ export function toBookCards(book: Book): MediaDetails {
     imageUrl: book.coverUrl ?? FALLBACK_IMAGE_URL,
     imageKind: book.coverUrl ? 'posterBook' : 'fallback',
     genres: book.categories,
+    bookInfo: {
+      buyUrl: book.buyUrl,
+      publisher: book.publisher,
+      price: book.price,
+      currency: book.currency,
+    },
   };
 }
 
