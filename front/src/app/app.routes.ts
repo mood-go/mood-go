@@ -14,12 +14,12 @@ import { PageDetails } from './pages/page-details/page-details';
 import { mediaDetailsResolver } from './resolvers/media-details-resolver';
 import { InternActivity } from './pages/intern-activity/intern-activity';
 import { EventNotFound } from './pages/event-not-found/event-not-found';
-import { Login } from './pages/login/login';
+import { Login } from './pages/Auth-login/login/login';
 import { OriginCountries } from './components/origin-countries/origin-countries';
 
 import { Favorites } from './pages/favorites/favorites';
 import { Profile } from './pages/profile/profile';
-import { Register } from './pages/register/register';
+import { Register } from './pages/Auth-login/register/register';
 import { PersonalCalendar } from './pages/personal-calendar/personal-calendar';
 import { Dahsboard } from './pages/dahsboard/dahsboard';
 import { Groups } from './pages/groups/groups';
