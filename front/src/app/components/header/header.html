@@ -136,12 +136,6 @@
             <button #loginLink type="button" class="logout-link" (click)="closeMenu(); logout()">
               Se déconnecter
             </button>
-
-            <ul>
-              <li><a routerLink="calendrier" (click)="closeMenu()">Calendrier</a></li>
-              <li><a routerLink="groupes" (click)="closeMenu()">Groupe</a></li>
-              <li><a routerLink="favoris" (click)="closeMenu()">Favoris</a></li>
-            </ul>
           } @else {
             <a #loginLink routerLink="connexion" (click)="closeMenu()">Se connecter</a>
           }
@@ -150,7 +144,9 @@
             <li>
               <a routerLink="activites-interieures" (click)="closeMenu()">Activités intérieures</a>
             </li>
-            <li><a routerLink="" (click)="closeMenu()">Activités extérieures</a></li>
+            <li>
+              <a routerLink="activites-exterieures" (click)="closeMenu()">Activités extérieures</a>
+            </li>
           </ul>
         </div>
       }
