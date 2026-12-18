@@ -21,8 +21,8 @@ const response = await firstValueFrom(
 
 #### Fetch postman example
 
-1. Choice your http method for example `GET`
-2. Past your url : `https://api.themoviedb.org/3/params`
+1. Choose your http method for example `GET`
+2. Paste your url : `https://api.themoviedb.org/3/params`
 3. Add in Headers the key `Authorization` and value `Bearer eyJ....`
    ![alt text](postman-fetch.png)
 
@@ -48,6 +48,14 @@ const response = await firstValueFrom(
 );
 // The response is validated with zod (BookResponseSchema) before use: never trust its type
 ```
+
+#### Fetch postman example
+
+1. Choose your http method for example `GET`
+2. Paste your url : `https://www.googleapis.com/books/v1/volumes?q=subject:fiction&langRestrict=fr&maxResults=20`
+3. Add in Headers the key `X-Goog-Api-Key` and value `AIza....`
+4. Add in Headers the key `Referer` and value `http://localhost:4200/` (the key is limited at [local](http://localhost:4200/))
+   ![alt text](ex-fetch-API-book.png)
 
 #### Required fields for an API call
 
