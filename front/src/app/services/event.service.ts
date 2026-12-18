@@ -2,7 +2,7 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
-import { EventResponse } from '../models/event.model';
+import { Event, EventResponse, EventResponseSchema } from '../models/event.model';
 import { environment } from '../../environments/environment';
 
 export interface EventFilters {
@@ -43,5 +43,28 @@ export class EventService {
         params,
       }),
     );
+  }
+
+  // Renvoie l'événement correspondant à l'uuid, ou null s'il n'existe pas
+  async getById(uuid: string): Promise<Event | null> {
+    const params = new HttpParams()
+      .set('filters', `uuid=${uuid}`)
+      .set('fields', 'uuid,type,label,hasDescription,takesPlaceAt,isLocatedAt,hasMainRepresentation,offers')
+      .set('lang', 'fr');
+
+    const res = await firstValueFrom(
+      this.http.get<unknown>(environment.dataTourismUrl, {
+        headers: { 'X-API-Key': environment.dataTourismToken },
+        params,
+      }),
+    );
+
+    const parsed = EventResponseSchema.safeParse(res);
+    if (!parsed.success) {
+      console.error(parsed.error.issues);
+      throw new Error("Réponse de l'API inattendue");
+    }
+
+    return parsed.data.objects[0] ?? null;
   }
 }

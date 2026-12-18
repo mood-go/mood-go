@@ -24,12 +24,14 @@ import { PersonalCalendar } from './pages/personal-calendar/personal-calendar';
 import { Dahsboard } from './pages/dahsboard/dahsboard';
 import { Groups } from './pages/groups/groups';
 import { DashboardLayout } from './layout/dashboard-layout/dashboard-layout';
+import { OutdoorDetails } from './pages/outdoor-details/outdoor-details';
 
 export const routes: Routes = [
   { path: '', component: Home },
   { path: 'events', component: EventList },
   { path: 'activites-interieures', component: InternActivity },
   { path: 'activites-exterieures', component: EventList },
+  { path: 'activites-exterieures/:id', component: OutdoorDetails },
   {
     path: 'evenement/details/:type/:id',
     component: PageDetails,
