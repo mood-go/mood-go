@@ -121,6 +121,13 @@
   gap: 0.5rem;
 }
 
+/* Erreur de connexion : toujours visible, c'est le @if qui l'affiche ou non */
+.login__error {
+  color: var(--error);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
 .login__submit {
   flex: 1 1 12rem;
   min-height: 3.25rem;

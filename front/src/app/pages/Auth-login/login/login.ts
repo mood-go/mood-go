@@ -2,7 +2,7 @@ import { Component, signal, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../../services/Auth-Login/auth.service';
 import { LoginModel } from '../../../models/Auth-Login/user.model';
-import { FormField, FormRoot, pattern, required, form } from '@angular/forms/signals';
+import { FormField, FormRoot, required, form } from '@angular/forms/signals';
 
 @Component({
   imports: [RouterLink, FormRoot, FormField],
@@ -11,10 +11,10 @@ import { FormField, FormRoot, pattern, required, form } from '@angular/forms/sig
   templateUrl: './login.html',
 })
 export class Login {
-  protected readonly isMdpHidden = signal(true);
-  protected authService = inject(AuthService);
-  private readonly router = inject(Router);
   readonly loginError = signal<string>('');
+  protected readonly isMdpHidden = signal(true);
+  private readonly authService = inject(AuthService);
+  private readonly router = inject(Router);
 
   protected togglePassword() {
     this.isMdpHidden.update((isHidden) => !isHidden);
@@ -42,7 +42,6 @@ export class Login {
       this.loginError.set('Email ou mot de passe incorrect.');
       return;
     }
-    this.loginError.set('');
     await this.router.navigate(['/profil']);
   }
 }
