@@ -1,0 +1,92 @@
+/* Desktop : la barre n'est pas affichée */
+:host {
+  display: none;
+}
+
+/* ---------- Mobile : barre d'onglets collée en bas de l'écran ---------- */
+@media (max-width: 768px) {
+  /* sticky (et non fixed) : la barre reste en bas pendant le défilement,
+     puis reprend sa place en fin de page, sans cacher le pied de page */
+  :host {
+    display: block;
+    position: sticky;
+    bottom: 0;
+    z-index: 10;
+  }
+}
+
+.tab-bar {
+  padding: 8px;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.tab-list {
+  display: flex;
+  list-style: none;
+}
+
+.tab-list li {
+  flex: 1;
+}
+
+.tab-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px; /* Cible tactile suffisante */
+  padding: 4px;
+  border-radius: 8px;
+  color: var(--text-secondary);
+  font-size: var(--fs-badge);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.tab-link:focus-visible {
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: var(--focus-offset);
+}
+
+/* Pastille autour de l'icône, colorée seulement sur la page courante */
+.icon-pill {
+  display: flex;
+  justify-content: center;
+  padding: 6px 20px;
+  border-radius: 999px;
+}
+
+/* Page courante : pastille de couleur primaire et libellé plus visible */
+.tab-link.active {
+  color: var(--text);
+}
+
+.tab-link.active .icon-pill {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+/* Icônes en masque : elles prennent la couleur du texte (thème clair/sombre) */
+.icon {
+  width: 20px;
+  height: 20px;
+  background: currentColor;
+  mask: var(--icon) center / contain no-repeat;
+}
+
+.icon-profile {
+  --icon: url('/assets/images/icon/profil.svg');
+}
+
+.icon-calendar {
+  --icon: url('/assets/images/icon/calendrier.svg');
+}
+
+.icon-group {
+  --icon: url('/assets/images/icon/groupe.svg');
+}
+
+.icon-favorite {
+  --icon: url('/assets/images/icon/favorite.svg');
+}

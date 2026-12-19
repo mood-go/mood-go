@@ -19,22 +19,40 @@
     <h1 id="login-title" class="login__title">Connexion</h1>
     <p class="login__intro">Retrouve tes favoris, tes groupes et ton calendrier.</p>
 
-    <form>
+    <form [formRoot]="loginForm">
       <div class="field">
         <label for="email">Email *</label>
-        <input id="email" class="field__input" type="email" autocomplete="email" required />
-        <p class="field__error">Erreur : un email valide est obligatoire</p>
+        <input
+          id="email"
+          class="field__input"
+          type="email"
+          autocomplete="email"
+          [formField]="loginForm.email"
+          [attr.aria-describedby]="
+            loginForm.email().touched() && loginForm.email().invalid() ? 'email-error' : null
+          "
+        />
+        @if (loginForm.email().touched() && loginForm.email().invalid()) {
+          <p id="email-error" class="field__error">
+            {{ loginForm.email().errors()[0].message }}
+          </p>
+        }
       </div>
 
       <div class="field">
         <label for="password">Mot de passe *</label>
         <div class="field__password">
           <input
+            [formField]="loginForm.password"
             id="password"
             class="field__input"
             [type]="isMdpHidden() ? 'password' : 'text'"
             autocomplete="current-password"
-            required
+            [attr.aria-describedby]="
+              loginForm.password().touched() && loginForm.password().invalid()
+                ? 'password-error'
+                : null
+            "
           />
           <button
             (click)="togglePassword()"
@@ -50,16 +68,25 @@
             ></span>
           </button>
         </div>
-        <p class="field__error">Erreur : le mot de passe est obligatoire</p>
+
+        @if (loginForm.password().touched() && loginForm.password().invalid()) {
+          <p id="password-error" class="field__error">
+            {{ loginForm.password().errors()[0].message }}
+          </p>
+        }
       </div>
       <div class="login__actions">
         <button type="submit" class="login__submit">Se connecter</button>
+
         <!-- A developper -->
         <button type="button" class="login__google">
           <img src="/assets/images/icon/google.svg" width="20" height="20" alt="" />
           Connexion avec Google
         </button>
       </div>
+      @if (loginError()) {
+        <p class="login__error" role="alert">{{ loginError() }}</p>
+      }
     </form>
 
     <p class="login__signup">

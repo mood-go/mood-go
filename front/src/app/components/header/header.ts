@@ -10,6 +10,7 @@ import {
 import { Router, RouterLink } from '@angular/router';
 import { LoadingBar } from '../loading-bar/loading-bar';
 import { ThemeService } from '../../services/theme.service';
+import { AuthService } from '../../services/Auth-Login/auth.service';
 
 @Component({
   imports: [RouterLink, LoadingBar],
@@ -26,7 +27,9 @@ export class Header {
   protected readonly isMenuOpen = signal(false);
   protected readonly isDirectoriesOpen = signal(false);
   private readonly dropdown = viewChild.required<ElementRef<HTMLElement>>('dropdown');
-  private readonly loginLink = viewChild<ElementRef<HTMLAnchorElement>>('loginLink');
+  private readonly loginLink = viewChild<ElementRef<HTMLElement>>('loginLink');
+  private readonly authService = inject(AuthService);
+  readonly auth = this.authService.isLoggedIn;
 
   private readonly router = inject(Router);
   isNavigating = computed(() => !!this.router.currentNavigation());
@@ -56,5 +59,10 @@ export class Header {
     if (target instanceof Node && !this.dropdown().nativeElement.contains(target)) {
       this.closeDirectories();
     }
+  }
+
+  protected logout() {
+    this.authService.logout();
+    this.router.navigate(['/']);
   }
 }

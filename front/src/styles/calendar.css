@@ -1,3 +1,11 @@
+.calendar-margin {
+  margin: 35px 0;
+}
+@media (max-width: 600px) {
+  .calendar-margin {
+    margin: 15px 0;
+  }
+}
 /* ============================================================
    Surcharges de la librairie angular-calendar pour app-calendar
    Fichier global (importé par styles.css) : le DOM des vues est

@@ -14,16 +14,17 @@ import { PageDetails } from './pages/page-details/page-details';
 import { mediaDetailsResolver } from './resolvers/media-details-resolver';
 import { InternActivity } from './pages/intern-activity/intern-activity';
 import { EventNotFound } from './pages/event-not-found/event-not-found';
-import { Login } from './pages/login/login';
+import { Login } from './pages/Auth-login/login/login';
 import { OriginCountries } from './components/origin-countries/origin-countries';
-
 import { Favorites } from './pages/favorites/favorites';
 import { Profile } from './pages/profile/profile';
-import { Register } from './pages/register/register';
+import { Register } from './pages/Auth-login/register/register';
 import { PersonalCalendar } from './pages/personal-calendar/personal-calendar';
 import { Dahsboard } from './pages/dahsboard/dahsboard';
 import { Groups } from './pages/groups/groups';
 import { DashboardLayout } from './layout/dashboard-layout/dashboard-layout';
+import { ConnectedLayout } from './layout/connected-layout/connected-layout';
+import { authGuard } from './guard/Auth-login/auth-guard';
 import { OutdoorDetails } from './pages/outdoor-details/outdoor-details';
 
 export const routes: Routes = [
@@ -39,9 +40,26 @@ export const routes: Routes = [
       mediaDetails: mediaDetailsResolver,
     },
   },
-  { path: 'favoris', component: Favorites },
-  { path: 'groupes', component: Groups },
-  { path: 'calendrier', component: PersonalCalendar },
+  { path: 'connexion', component: Login },
+  { path: 'inscription', component: Register },
+  {
+    path: 'tableau-de-bord',
+    component: DashboardLayout,
+    canActivate: [authGuard],
+    children: [{ path: '', component: Dahsboard }],
+  },
+  {
+    path: '',
+    component: ConnectedLayout,
+    canActivate: [authGuard],
+    children: [
+      { path: 'profil', component: Profile },
+      { path: 'favoris', component: Favorites },
+      { path: 'groupes', component: Groups },
+      { path: 'calendrier', component: PersonalCalendar },
+    ],
+  },
+
   { path: 'evenement/introuvable', component: EventNotFound },
   {
     path: 'trouver-activite-interieure',
@@ -51,12 +69,10 @@ export const routes: Routes = [
     path: 'types',
     component: Types,
   },
-
   {
     path: 'categories',
     component: Categories,
   },
-
   {
     path: 'pays-origine',
     component: OriginCountries,
@@ -66,14 +82,6 @@ export const routes: Routes = [
     component: ContentSuggestion,
   },
   { path: 'mentions-legales', component: LegalNotice },
-  { path: 'connexion', component: Login },
-  {
-    path: 'tableau-de-bord',
-    component: DashboardLayout,
-    children: [{ path: '', component: Dahsboard }],
-  },
-  { path: 'inscription', component: Register },
-  { path: 'profil', component: Profile },
   { path: 'cgu', component: GeneralTermsOfUse },
   { path: 'confidentialite', component: Confidentiality },
   { path: 'accessibilite', component: Accessibility },

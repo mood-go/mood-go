@@ -1,105 +1,107 @@
-<div class="calendar-toolbar">
-  <div class="view-switch" role="group" aria-label="Vue du calendrier">
-    <button
-      type="button"
-      (click)="setView(CalendarView.Month)"
-      [class.active]="view === CalendarView.Month"
-      [attr.aria-pressed]="view === CalendarView.Month"
-    >
-      Mois
-    </button>
-    <button
-      type="button"
-      (click)="setView(CalendarView.Week)"
-      [class.active]="view === CalendarView.Week"
-      [attr.aria-pressed]="view === CalendarView.Week"
-    >
-      Semaine
-    </button>
-    <button
-      type="button"
-      (click)="setView(CalendarView.Day)"
-      [class.active]="view === CalendarView.Day"
-      [attr.aria-pressed]="view === CalendarView.Day"
-    >
-      Jour
-    </button>
+<section class="calendar-margin">
+  <div class="calendar-toolbar">
+    <div class="view-switch" role="group" aria-label="Vue du calendrier">
+      <button
+        type="button"
+        (click)="setView(CalendarView.Month)"
+        [class.active]="view === CalendarView.Month"
+        [attr.aria-pressed]="view === CalendarView.Month"
+      >
+        Mois
+      </button>
+      <button
+        type="button"
+        (click)="setView(CalendarView.Week)"
+        [class.active]="view === CalendarView.Week"
+        [attr.aria-pressed]="view === CalendarView.Week"
+      >
+        Semaine
+      </button>
+      <button
+        type="button"
+        (click)="setView(CalendarView.Day)"
+        [class.active]="view === CalendarView.Day"
+        [attr.aria-pressed]="view === CalendarView.Day"
+      >
+        Jour
+      </button>
+    </div>
+
+    <div class="filters" role="group" aria-label="Filtrer les événements">
+      <button type="button" class="chip" aria-pressed="false">Tout</button>
+      <button type="button" class="chip active" aria-pressed="true">
+        <svg class="chip-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="8" r="4" />
+          <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" />
+        </svg>
+        Perso
+      </button>
+      <button type="button" class="chip" aria-pressed="false">
+        <svg class="chip-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="9" cy="8" r="3.5" />
+          <path d="M2 20c0-3.8 3.1-6 7-6s7 2.2 7 6" />
+          <path d="M16 4.6a3.5 3.5 0 0 1 0 6.8" />
+          <path d="M18 14.3c2.4.6 4 2.6 4 5.7" />
+        </svg>
+        Groupe
+      </button>
+    </div>
+    <div class="period-nav">
+      <button
+        type="button"
+        class="nav-button"
+        aria-label="Période précédente"
+        mwlCalendarPreviousView
+        [view]="view"
+        [(viewDate)]="viewDate"
+        (viewDateChange)="closeOpenMonthViewDay()"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M15 6l-6 6 6 6" />
+        </svg>
+      </button>
+      <h2 class="period-title" aria-live="polite">
+        {{ viewDate | calendarDate: view + 'ViewTitle' }}
+      </h2>
+      <button
+        type="button"
+        class="nav-button"
+        aria-label="Période suivante"
+        mwlCalendarNextView
+        [view]="view"
+        [(viewDate)]="viewDate"
+        (viewDateChange)="closeOpenMonthViewDay()"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M9 6l6 6-6 6" />
+        </svg>
+      </button>
+    </div>
   </div>
 
-  <div class="filters" role="group" aria-label="Filtrer les événements">
-    <button type="button" class="chip" aria-pressed="false">Tout</button>
-    <button type="button" class="chip active" aria-pressed="true">
-      <svg class="chip-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-        <circle cx="12" cy="8" r="4" />
-        <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" />
-      </svg>
-      Perso
-    </button>
-    <button type="button" class="chip" aria-pressed="false">
-      <svg class="chip-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-        <circle cx="9" cy="8" r="3.5" />
-        <path d="M2 20c0-3.8 3.1-6 7-6s7 2.2 7 6" />
-        <path d="M16 4.6a3.5 3.5 0 0 1 0 6.8" />
-        <path d="M18 14.3c2.4.6 4 2.6 4 5.7" />
-      </svg>
-      Groupe
-    </button>
-  </div>
-  <div class="period-nav">
-    <button
-      type="button"
-      class="nav-button"
-      aria-label="Période précédente"
-      mwlCalendarPreviousView
-      [view]="view"
-      [(viewDate)]="viewDate"
-      (viewDateChange)="closeOpenMonthViewDay()"
-    >
-      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-        <path d="M15 6l-6 6 6 6" />
-      </svg>
-    </button>
-    <h2 class="period-title" aria-live="polite">
-      {{ viewDate | calendarDate: view + 'ViewTitle' }}
-    </h2>
-    <button
-      type="button"
-      class="nav-button"
-      aria-label="Période suivante"
-      mwlCalendarNextView
-      [view]="view"
-      [(viewDate)]="viewDate"
-      (viewDateChange)="closeOpenMonthViewDay()"
-    >
-      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-        <path d="M9 6l6 6-6 6" />
-      </svg>
-    </button>
-  </div>
-</div>
-
-@switch (view) {
-  @case (CalendarView.Month) {
-    <mwl-calendar-month-view
-      [viewDate]="viewDate"
-      [events]="events"
-      [activeDayIsOpen]="activeDayIsOpen"
-    />
+  @switch (view) {
+    @case (CalendarView.Month) {
+      <mwl-calendar-month-view
+        [viewDate]="viewDate"
+        [events]="events"
+        [activeDayIsOpen]="activeDayIsOpen"
+      />
+    }
+    @case (CalendarView.Week) {
+      <mwl-calendar-week-view
+        [viewDate]="viewDate"
+        [events]="events"
+        [dayStartHour]="9"
+        [dayEndHour]="23"
+      />
+    }
+    @case (CalendarView.Day) {
+      <mwl-calendar-day-view
+        [viewDate]="viewDate"
+        [events]="events"
+        [dayStartHour]="9"
+        [dayEndHour]="23"
+      />
+    }
   }
-  @case (CalendarView.Week) {
-    <mwl-calendar-week-view
-      [viewDate]="viewDate"
-      [events]="events"
-      [dayStartHour]="9"
-      [dayEndHour]="23"
-    />
-  }
-  @case (CalendarView.Day) {
-    <mwl-calendar-day-view
-      [viewDate]="viewDate"
-      [events]="events"
-      [dayStartHour]="9"
-      [dayEndHour]="23"
-    />
-  }
-}
+</section>

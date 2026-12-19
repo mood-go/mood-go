@@ -60,6 +60,26 @@
             </ul>
           }
         </li>
+        @if (auth()) {
+          <li>
+            <a class="nav-link" routerLink="calendrier">
+              <span class="icon icon-calendar" aria-hidden="true"></span>
+              Calendrier
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" routerLink="groupes">
+              <span class="icon icon-group" aria-hidden="true"></span>
+              Groupe
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" routerLink="favoris">
+              <span class="icon icon-favorite" aria-hidden="true"></span>
+              Favoris
+            </a>
+          </li>
+        }
       </ul>
     </nav>
 
@@ -77,9 +97,20 @@
           [class.light]="!themeService.isDark()"
         ></span>
       </button>
-      <a class="round-button login-button" routerLink="connexion" aria-label="Se connecter">
-        <span class="icon icon-profile" aria-hidden="true"></span>
-      </a>
+      @if (auth()) {
+        <button
+          type="button"
+          class="round-button login-button"
+          aria-label="Se déconnecter"
+          (click)="logout()"
+        >
+          <span class="icon icon-logout" aria-hidden="true"></span>
+        </button>
+      } @else {
+        <a class="round-button login-button" routerLink="connexion" aria-label="Se connecter">
+          <span class="icon icon-profile" aria-hidden="true"></span>
+        </a>
+      }
     </div>
 
     <nav
@@ -101,17 +132,24 @@
 
       @if (isMenuOpen()) {
         <div id="mobile-menu" class="mobile-menu">
-          <a #loginLink routerLink="connexion" (click)="closeMenu()">Se connecter</a>
+          @if (auth()) {
+            <button #loginLink type="button" class="logout-link" (click)="closeMenu(); logout()">
+              Se déconnecter
+            </button>
+          } @else {
+            <a #loginLink routerLink="connexion" (click)="closeMenu()">Se connecter</a>
+          }
           <p id="directories-title">Annuaires</p>
           <ul aria-labelledby="directories-title">
             <li>
               <a routerLink="activites-interieures" (click)="closeMenu()">Activités intérieures</a>
             </li>
-            <li><a routerLink="" (click)="closeMenu()">Activités extérieures</a></li>
+            <li>
+              <a routerLink="activites-exterieures" (click)="closeMenu()">Activités extérieures</a>
+            </li>
           </ul>
         </div>
       }
     </nav>
   </div>
-  
 </header>
