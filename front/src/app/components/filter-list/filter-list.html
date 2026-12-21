@@ -103,26 +103,31 @@
   @if (filter().activity === 'movie') {
     <div class="search-bar">
       <div class="search">
-        <label class="search__label" for="search-actor">Recherche par acteur</label>
+        <label class="search__label" for="search-person">
+          Recherche par personne (acteur, réalisateur…)
+        </label>
         <div class="search__field">
-          <button class="search__submit" type="button" aria-label="Lancer la recherche par acteur">
-            <svg class="search__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
-              <circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="2.5" />
-              <path
-                d="M15 15l6 6"
-                stroke="currentColor"
-                stroke-width="2.5"
-                stroke-linecap="round"
-              />
-            </svg>
-          </button>
+          <!-- Icône décorative : le choix se fait dans la liste de suggestions -->
+          <svg class="search__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+            <circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="2.5" />
+            <path d="M15 15l6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+          </svg>
           <input
+            #personInput
             class="search__input"
-            id="search-actor"
+            id="search-person"
             type="search"
             autocomplete="off"
-            placeholder="Acteur"
+            placeholder="Acteur, réalisateur…"
+            list="person-list"
+            [value]="filter().person?.name ?? ''"
+            (input)="onPersonInput(personInput.value)"
           />
+          <datalist id="person-list">
+            @for (person of personSuggestions(); track person.id) {
+              <option [value]="person.name"></option>
+            }
+          </datalist>
         </div>
       </div>
     </div>

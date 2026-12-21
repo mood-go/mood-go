@@ -33,6 +33,7 @@ export const FilterSchema = z.object({
   pageNumber: z.number(),
   typeGenre: z.array(z.string()),
   year: z.string(),
+  person: z.object({ id: z.number(), name: z.string() }).nullable(),
 });
 export type Filter = z.infer<typeof FilterSchema>;
 
@@ -42,4 +43,5 @@ export const filterDefault: Filter = {
   pageNumber: 1,
   typeGenre: [],
   year: '',
+  person: null,
 };

@@ -8,6 +8,7 @@ import { MEDIA_TYPE_SLUG } from '../../utils/media-type.utils';
 import { KeyValuePipe } from '@angular/common';
 import { Button } from '../button/button';
 import { RouterLink } from '@angular/router';
+import { Person } from '../../models/movies-tv-book/person.model';
 
 @Component({
   imports: [KeyValuePipe, Button, RouterLink],
@@ -23,6 +24,8 @@ export class FilterList {
   protected mediaTypes = MEDIA_TYPE_SLUG;
   search = signal<string>('');
   filter = model<Filter>(filterDefault);
+  personSuggestions = signal<Person[]>([]);
+  private searchTimer?: ReturnType<typeof setTimeout>;
 
   private currentYear = new Date().getFullYear();
   protected years = Array.from(
@@ -44,6 +47,7 @@ export class FilterList {
       sortBy: filterDefault.sortBy,
       pageNumber: 1,
       year: '',
+      person: null,
     }));
     this.search.set('');
   }
@@ -99,6 +103,7 @@ export class FilterList {
         sortBy: filterDefault.sortBy,
         typeGenre: [],
         pageNumber: 1,
+        person: null,
       }));
     }
   }
@@ -126,4 +131,28 @@ export class FilterList {
     }
     return false;
   });
+
+  onPersonInput(choice: string) {
+    if (choice === '') {
+      this.filter.update((el) => ({ ...el, person: null, pageNumber: 1 }));
+      return;
+    }
+
+    const chosen = this.personSuggestions().find((person) => person.name === choice);
+    if (chosen) {
+      this.filter.update((el) => ({
+        ...el,
+        person: { id: chosen.id, name: chosen.name },
+        pageNumber: 1,
+      }));
+      this.search.set('');
+      return;
+    }
+
+    clearTimeout(this.searchTimer);
+    this.searchTimer = setTimeout(async () => {
+      const persons = await this.movieService.getBySearchPerson(choice);
+      this.personSuggestions.set(persons);
+    }, 300);
+  }
 }
