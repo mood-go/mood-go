@@ -125,3 +125,9 @@ export const TvShowDetailsSchema = z.object({
   'watch/providers': WatchProvidersSchema,
 });
 export type TvShowDetails = z.infer<typeof TvShowDetailsSchema>;
+
+export const PersonTvCreditsSchema = z.object({
+  id: z.number(),
+  cast: z.array(TvShowSchema),
+});
+export type PersonTvCredits = z.infer<typeof PersonTvCreditsSchema>;

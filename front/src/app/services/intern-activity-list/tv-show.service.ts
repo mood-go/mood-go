@@ -5,6 +5,8 @@ import { HttpClient } from '@angular/common/http';
 import { environment } from '../../../environments/environment';
 import { Filter, filterDefault } from '../../models/movies-tv-book/filter.model';
 import {
+  PersonTvCredits,
+  PersonTvCreditsSchema,
   TvShowDetailsSchema,
   TvShowResponse,
   TvShowResponseSchema,
@@ -22,6 +24,8 @@ export class TvShowService {
   readonly totalPages = signal<number>(1);
   readonly filteringStatus = signal<Status>('loading');
   private readonly cache = new Map<string, Promise<TvShowResponse>>();
+  private readonly personCache = new Map<number, Promise<PersonTvCredits>>();
+
   private lastKey: string | null = null;
 
   getById(id: string): Observable<MediaDetails> {
@@ -154,5 +158,56 @@ export class TvShowService {
       throw new Error('Réponse invalide pour la liste des séries');
     }
     return result.data;
+  }
+
+  private async fetchByPerson(person: number): Promise<PersonTvCredits> {
+    const headers = { Authorization: `Bearer ${environment.tmdbApiTokenAccess}` };
+    const params = { language: 'fr-FR' };
+
+    const response = await firstValueFrom(
+      this.http.get<unknown>(`${environment.tmdbApiUrl}/person/${person}/tv_credits`, {
+        params,
+        headers,
+      }),
+    );
+
+    const result = PersonTvCreditsSchema.safeParse(response);
+    if (!result.success) {
+      console.error(result.error.issues);
+      throw new Error(`Réponse invalide pour les séries de la personne ${person}`);
+    }
+    return result.data;
+  }
+
+  async getByPerson(personId: number): Promise<void> {
+    const key = `person|${personId}`;
+    this.lastKey = key;
+    await this.genreService.getAllGenres('tv');
+
+    let request = this.personCache.get(personId);
+    if (request === undefined) {
+      this.filteringStatus.set('loading');
+      request = this.fetchByPerson(personId);
+      this.personCache.set(personId, request);
+    }
+
+    try {
+      const response = await request;
+      if (this.lastKey !== key) {
+        return;
+      }
+      const genres = this.genreService.genres();
+      this.filtered.set(response.cast.map((tvShow) => toTvShowCards(tvShow, genres)));
+      this.totalPages.set(1);
+
+      this.filteringStatus.set('success');
+    } catch (e) {
+      this.personCache.delete(personId);
+      console.error(e);
+      if (this.lastKey !== key) {
+        return;
+      }
+      this.filteringStatus.set('error');
+    }
   }
 }
