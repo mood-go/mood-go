@@ -2,7 +2,7 @@ import { Component, inject, input, signal, computed } from '@angular/core';
 import { ServiceStep } from '../../services/service-step.service';
 import { SelectButton } from '../select-button/select-button';
 import { LinkNavigationActivityInternal } from '../link-navigation-activity-internal/link-navigation-activity-internal';
-import { GenreService } from '../../services/genre.service';
+import { GenreService } from '../../services/intern-activity-list/genre.service';
 
 import { StepProgress } from '../step-progress/step-progress';
 import { ChoiceCardStyle } from '../../models/choice-card.model';

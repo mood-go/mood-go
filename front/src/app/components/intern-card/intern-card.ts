@@ -1,6 +1,6 @@
 import { Component, input, computed } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { MediaDetails } from '../../models/media.model';
+import { MediaDetails } from '../../models/movies-tv-book/media.model';
 import { MEDIA_TYPE_SLUG } from '../../utils/media-type.utils';
 
 @Component({

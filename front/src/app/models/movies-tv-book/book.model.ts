@@ -1,5 +1,5 @@
 import * as z from 'zod';
-import { toBook } from '../mappers/book.mappers';
+import { toBook } from '../../mappers/book.mappers';
 
 // ---------- Output shape (what the app uses) ----------
 export const BookSchema = z.object({

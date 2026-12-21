@@ -1,4 +1,4 @@
-import { ActivityInternalSchema } from './model-serviceStep';
+import { ActivityInternalSchema } from '../model-serviceStep';
 import * as z from 'zod';
 
 export const GenreSchema = z.object({
@@ -34,9 +34,9 @@ export const CastMemberSchema = z.object({
 export type CastMember = z.infer<typeof CastMemberSchema>;
 
 export type TypeShema = {
-  nameType : string ;
-   nameChoiceType: string
-}
+  nameType: string;
+  nameChoiceType: string;
+};
 
 // Un choix de l'étape 1 (Livre, Film, Série)
 export const ActivityIntSchema = z.object({
@@ -47,16 +47,15 @@ export const ActivityIntSchema = z.object({
 export type ActivityInt = z.infer<typeof ActivityIntSchema>;
 
 export type Category = {
-   nameCategory : string;
-   idCategory: number;
-  
-}
+  nameCategory: string;
+  idCategory: number;
+};
 
 export type Country = {
-  nameCountry: string ;
-  method : () => void;
-  routerLink : string;
-}  
+  nameCountry: string;
+  method: () => void;
+  routerLink: string;
+};
 export const WatchProvidersSchema = z.object({
   results: z.object({
     FR: z

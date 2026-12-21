@@ -1,4 +1,4 @@
-import { Activity, SortBy } from '../models/filter.model';
+import { Activity, SortBy } from '../models/movies-tv-book/filter.model';
 export type APIs = {
   init: Activity;
   displayName: string;

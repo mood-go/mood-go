@@ -1,47 +1,46 @@
 import { inject, Service, signal } from '@angular/core';
-import { Status } from '../models/status.model';
+import { Status } from '../../models/status.model';
 import { firstValueFrom, map, Observable } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
-import { environment } from '../../environments/environment';
+import { environment } from '../../../environments/environment';
+import { Filter, filterDefault } from '../../models/movies-tv-book/filter.model';
 import {
-  Movie,
-  MovieDetailsSchema,
-  MovieResponse,
-  MovieResponseSchema,
-} from '../models/movie.model';
-import { MediaDetails } from '../models/media.model';
-import { toMovieCards, toMovieMediaDetails } from '../mappers/movie.mapper';
-import { Filter, filterDefault } from '../models/filter.model';
+  TvShowDetailsSchema,
+  TvShowResponse,
+  TvShowResponseSchema,
+} from '../../models/movies-tv-book/tvShow.model';
+import { MediaDetails } from '../../models/movies-tv-book/media.model';
+import { toTvShowCards, toTvShowMediaDetails } from '../../mappers/tvShow.mapper';
 import { GenreService } from './genre.service';
-import { MAX_TMDB_PAGES } from '../utils/pagination.utils';
+import { MAX_TMDB_PAGES } from '../../utils/pagination.utils';
 
 @Service()
-export class MovieService {
-  private readonly http = inject(HttpClient);
+export class TvShowService {
   private readonly genreService = inject(GenreService);
+  private readonly http = inject(HttpClient);
   readonly filtered = signal<MediaDetails[]>([]);
-  readonly filteringStatus = signal<Status>('loading');
   readonly totalPages = signal<number>(1);
-  private readonly cache = new Map<string, Promise<MovieResponse>>();
+  readonly filteringStatus = signal<Status>('loading');
+  private readonly cache = new Map<string, Promise<TvShowResponse>>();
   private lastKey: string | null = null;
 
   getById(id: string): Observable<MediaDetails> {
     const headers = { Authorization: `Bearer ${environment.tmdbApiTokenAccess}` };
     return this.http
       .get<unknown>(
-        `${environment.tmdbApiUrl}/movie/${id}?language=fr-FR&append_to_response=credits,watch/providers`,
+        `${environment.tmdbApiUrl}/tv/${id}?language=fr-FR&append_to_response=credits,watch/providers`,
         {
           headers,
         },
       )
       .pipe(
         map((response) => {
-          const result = MovieDetailsSchema.safeParse(response);
-          if (result.error) {
+          const result = TvShowDetailsSchema.safeParse(response);
+          if (!result.success) {
             console.error(result.error.issues);
-            throw new Error(`Réponse invalide pour le film ${id}`);
+            throw new Error(`Réponse invalide pour la série ${id}`);
           }
-          return toMovieMediaDetails(result.data);
+          return toTvShowMediaDetails(result.data);
         }),
       );
   }
@@ -49,7 +48,7 @@ export class MovieService {
   async getBySearch(search: string, page: number): Promise<void> {
     const key = `search|${search}|${page}`;
     this.lastKey = key;
-    await this.genreService.getAllGenres('movie');
+    await this.genreService.getAllGenres('tv');
 
     let request = this.cache.get(key);
     if (request === undefined) {
@@ -64,7 +63,7 @@ export class MovieService {
         return;
       }
       const genres = this.genreService.genres();
-      this.filtered.set(response.results.map((movie) => toMovieCards(movie, genres)));
+      this.filtered.set(response.results.map((tvShow) => toTvShowCards(tvShow, genres)));
       this.totalPages.set(Math.min(response.total_pages, MAX_TMDB_PAGES));
 
       this.filteringStatus.set('success');
@@ -78,21 +77,18 @@ export class MovieService {
     }
   }
 
-  private async fetchBySearch(search: string, page: number): Promise<MovieResponse> {
+  private async fetchBySearch(search: string, page: number): Promise<TvShowResponse> {
     const headers = { Authorization: `Bearer ${environment.tmdbApiTokenAccess}` };
     const params = { query: search, page: page, language: 'fr-FR' };
 
     const response = await firstValueFrom(
-      this.http.get<unknown>(`${environment.tmdbApiUrl}/search/movie`, {
-        params,
-        headers,
-      }),
+      this.http.get<unknown>(`${environment.tmdbApiUrl}/search/tv`, { params, headers }),
     );
 
-    const result = MovieResponseSchema.safeParse(response);
+    const result = TvShowResponseSchema.safeParse(response);
     if (!result.success) {
       console.error(result.error.issues);
-      throw new Error('Réponse invalide pour la liste des films');
+      throw new Error('Réponse invalide pour la liste des séries');
     }
     return result.data;
   }
@@ -101,7 +97,7 @@ export class MovieService {
     const genreIds = [...filter.typeGenre].sort().join(',');
     const key = `filter|${filter.sortBy}|${filter.pageNumber}|${genreIds}`;
     this.lastKey = key;
-    await this.genreService.getAllGenres('movie');
+    await this.genreService.getAllGenres('tv');
 
     let request = this.cache.get(key);
     if (request === undefined) {
@@ -116,7 +112,7 @@ export class MovieService {
         return;
       }
       const genres = this.genreService.genres();
-      this.filtered.set(response.results.map((movie) => toMovieCards(movie, genres)));
+      this.filtered.set(response.results.map((tvShow) => toTvShowCards(tvShow, genres)));
       this.totalPages.set(Math.min(response.total_pages, MAX_TMDB_PAGES));
 
       this.filteringStatus.set('success');
@@ -130,7 +126,7 @@ export class MovieService {
     }
   }
 
-  private async fetchWithFilter(filter: Filter = filterDefault): Promise<MovieResponse> {
+  private async fetchWithFilter(filter: Filter = filterDefault): Promise<TvShowResponse> {
     const headers = { Authorization: `Bearer ${environment.tmdbApiTokenAccess}` };
     const params: Record<string, string | number | boolean> = {
       sort_by: filter.sortBy,
@@ -142,17 +138,17 @@ export class MovieService {
       params['with_genres'] = filter.typeGenre.join(',');
     }
     const response = await firstValueFrom(
-      this.http.get<unknown>(`${environment.tmdbApiUrl}/discover/movie`, {
+      this.http.get<unknown>(`${environment.tmdbApiUrl}/discover/tv`, {
         headers,
         params,
       }),
     );
 
-    const result = MovieResponseSchema.safeParse(response);
+    const result = TvShowResponseSchema.safeParse(response);
 
     if (!result.success) {
       console.error(result.error.issues);
-      throw new Error('Réponse invalide pour la liste des films');
+      throw new Error('Réponse invalide pour la liste des séries');
     }
     return result.data;
   }

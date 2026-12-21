@@ -1,5 +1,5 @@
-import { Book, GoogleVolume } from '../models/book.model';
-import { MediaDetails } from '../models/media.model';
+import { Book, GoogleVolume } from '../models/movies-tv-book/book.model';
+import { MediaDetails } from '../models/movies-tv-book/media.model';
 import { FALLBACK_IMAGE_URL } from '../utils/tmdb-image';
 
 export function toBook({ id, volumeInfo: info, saleInfo }: GoogleVolume): Book {

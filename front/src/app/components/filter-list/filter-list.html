@@ -1,6 +1,11 @@
 <h1>Explorer</h1>
 <div class="filter-top">
-  <app-button text="Changer de mood" btnStyle="ghost" iconPosition="left" routerLink="/activites-exterieures">
+  <app-button
+    text="Changer de mood"
+    btnStyle="ghost"
+    iconPosition="left"
+    routerLink="/activites-exterieures"
+  >
     <svg
       icon
       width="20"
@@ -37,7 +42,7 @@
   </fieldset>
 </div>
 
-<!-- Bloc tri + recherche sur la même ligne -->
+<!-- Bloc tri + année + recherche sur la même ligne + acteurs -->
 <div class="sort-search">
   @if (visibleSort(); as sortOptions) {
     <div id="sort-choice">
@@ -47,6 +52,18 @@
           <option [value]="sort.value" [selected]="filter().sortBy === sort.value">
             {{ sort.label }}
           </option>
+        }
+      </select>
+    </div>
+  }
+
+  @if (filter().activity !== 'book') {
+    <div id="year-choice">
+      <label for="year-select">Année:</label>
+      <select id="year-select">
+        <option value="">Toutes</option>
+        @for (year of years; track year) {
+          <option [value]="year">{{ year }}</option>
         }
       </select>
     </div>
@@ -80,6 +97,34 @@
       </div>
     </div>
   </div>
+
+  @if (filter().activity === 'movie') {
+    <div class="search-bar">
+      <div class="search">
+        <label class="search__label" for="search-actor">Recherche par acteur</label>
+        <div class="search__field">
+          <button class="search__submit" type="button" aria-label="Lancer la recherche par acteur">
+            <svg class="search__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+              <circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="2.5" />
+              <path
+                d="M15 15l6 6"
+                stroke="currentColor"
+                stroke-width="2.5"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+          <input
+            class="search__input"
+            id="search-actor"
+            type="search"
+            autocomplete="off"
+            placeholder="Acteur"
+          />
+        </div>
+      </div>
+    </div>
+  }
 </div>
 
 <fieldset id="genre-choice">

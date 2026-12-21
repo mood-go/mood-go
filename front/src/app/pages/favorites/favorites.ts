@@ -1,5 +1,5 @@
 import { Component, computed, inject, input, signal } from '@angular/core';
-import { MediaDetails } from '../../models/media.model';
+import { MediaDetails } from '../../models/movies-tv-book/media.model';
 import { InternCard } from '../../components/intern-card/intern-card';
 
 @Component({

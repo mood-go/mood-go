@@ -1,7 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { ServiceStep } from '../../services/service-step.service';
 import { SelectLink } from '../select-link/select-link';
-import { ActivityInt } from '../../models/movieAndTvShow.model';
+import { ActivityInt } from '../../models/movies-tv-book/movieAndTvShow.model';
 import { LinkNavigationActivityInternal } from '../link-navigation-activity-internal/link-navigation-activity-internal';
 import { StepProgress } from '../step-progress/step-progress';
 import { activityInternal } from '../../models/model-serviceStep';

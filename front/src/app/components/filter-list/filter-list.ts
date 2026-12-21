@@ -1,9 +1,9 @@
 import { effect, Component, inject, computed, model, signal } from '@angular/core';
-import { Activity, Filter, filterDefault } from '../../models/filter.model';
-import { GenreService } from '../../services/genre.service';
-import { TvShowService } from '../../services/tv-show.service';
-import { MovieService } from '../../services/movie.service';
-import { BookService } from '../../services/book.service';
+import { Activity, Filter, filterDefault } from '../../models/movies-tv-book/filter.model';
+import { GenreService } from '../../services/intern-activity-list/genre.service';
+import { TvShowService } from '../../services/intern-activity-list/tv-show.service';
+import { MovieService } from '../../services/intern-activity-list/movie.service';
+import { BookService } from '../../services/intern-activity-list/book.service';
 import { MEDIA_TYPE_SLUG } from '../../utils/media-type.utils';
 import { KeyValuePipe } from '@angular/common';
 import { Button } from '../button/button';
@@ -23,6 +23,12 @@ export class FilterList {
   protected mediaTypes = MEDIA_TYPE_SLUG;
   search = signal<string>('');
   filter = model<Filter>(filterDefault);
+
+  private currentYear = new Date().getFullYear();
+  protected years = Array.from(
+    { length: this.currentYear - 1950 },
+    (_, index) => this.currentYear - index,
+  );
 
   constructor() {
     effect(() => {

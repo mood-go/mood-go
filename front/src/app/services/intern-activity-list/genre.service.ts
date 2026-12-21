@@ -1,11 +1,11 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Service, signal } from '@angular/core';
-import { Genre } from '../models/genre.model';
-import { Status } from '../models/status.model';
+import { Genre } from '../../models/movies-tv-book/genre.model';
+import { Status } from '../../models/status.model';
 import { firstValueFrom } from 'rxjs';
-import { environment } from '../../environments/environment';
-import { Activity } from '../models/filter.model';
-import { GenreResponseSchema } from '../models/genre.model';
+import { environment } from '../../../environments/environment';
+import { Activity } from '../../models/movies-tv-book/filter.model';
+import { GenreResponseSchema } from '../../models/movies-tv-book/genre.model';
 
 @Service()
 export class GenreService {
