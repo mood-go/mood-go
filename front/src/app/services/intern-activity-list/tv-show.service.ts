@@ -95,7 +95,7 @@ export class TvShowService {
 
   async getWithFilter(filter: Filter = filterDefault): Promise<void> {
     const genreIds = [...filter.typeGenre].sort().join(',');
-    const key = `filter|${filter.sortBy}|${filter.pageNumber}|${genreIds}`;
+    const key = `filter|${filter.sortBy}|${filter.pageNumber}|${genreIds}|${filter.year}`;
     this.lastKey = key;
     await this.genreService.getAllGenres('tv');
 
@@ -136,6 +136,9 @@ export class TvShowService {
     };
     if (filter.typeGenre.length > 0) {
       params['with_genres'] = filter.typeGenre.join(',');
+    }
+    if (filter.year !== '') {
+      params['first_air_date_year'] = filter.year;
     }
     const response = await firstValueFrom(
       this.http.get<unknown>(`${environment.tmdbApiUrl}/discover/tv`, {

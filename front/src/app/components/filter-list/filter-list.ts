@@ -26,7 +26,7 @@ export class FilterList {
 
   private currentYear = new Date().getFullYear();
   protected years = Array.from(
-    { length: this.currentYear - 1950 },
+    { length: this.currentYear - 1949 },
     (_, index) => this.currentYear - index,
   );
 
@@ -74,6 +74,14 @@ export class FilterList {
     }
     this.filter.update((el) => ({ ...el, sortBy: chosen.value, pageNumber: 1 }));
     // l'API Google book permet le cumul des genres/catégories et de la recherche
+    if (this.filter().activity !== 'book') {
+      this.search.set('');
+    }
+  }
+
+  protected selectYear(year: string) {
+    this.filter.update((el) => ({ ...el, year: year, pageNumber: 1 }));
+    // Recherche par Année pour les livre a developper ensuite
     if (this.filter().activity !== 'book') {
       this.search.set('');
     }
