@@ -43,6 +43,7 @@ export class FilterList {
       typeGenre: [],
       sortBy: filterDefault.sortBy,
       pageNumber: 1,
+      year: '',
     }));
     this.search.set('');
   }
