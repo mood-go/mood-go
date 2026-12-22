@@ -1,8 +1,8 @@
-import { MediaDetails } from '../models/media.model';
-import { MovieDetails } from '../models/movie.model';
-import { Genre } from '../models/genre.model';
+import { MediaDetails } from '../models/movies-tv-book/media.model';
+import { MovieDetails } from '../models/movies-tv-book/movie.model';
+import { Genre } from '../models/movies-tv-book/genre.model';
 import { getImageKind, getImageUrl } from '../utils/tmdb-image';
-import { Movie } from '../models/movie.model';
+import { Movie } from '../models/movies-tv-book/movie.model';
 import { getGenreNames } from '../utils/tmdb-genre';
 
 function getAuthor(movie: MovieDetails): MediaDetails['author'] {

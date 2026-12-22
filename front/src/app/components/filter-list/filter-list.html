@@ -1,6 +1,11 @@
 <h1>Explorer</h1>
 <div class="filter-top">
-  <app-button text="Changer de mood" btnStyle="ghost" iconPosition="left" routerLink="/activites-exterieures">
+  <app-button
+    text="Changer de mood"
+    btnStyle="ghost"
+    iconPosition="left"
+    routerLink="/activites-exterieures"
+  >
     <svg
       icon
       width="20"
@@ -37,7 +42,7 @@
   </fieldset>
 </div>
 
-<!-- Bloc tri + recherche sur la même ligne -->
+<!-- Bloc tri + année + recherche sur la même ligne + acteurs -->
 <div class="sort-search">
   @if (visibleSort(); as sortOptions) {
     <div id="sort-choice">
@@ -46,6 +51,20 @@
         @for (sort of sortOptions; track sort.value) {
           <option [value]="sort.value" [selected]="filter().sortBy === sort.value">
             {{ sort.label }}
+          </option>
+        }
+      </select>
+    </div>
+  }
+
+  @if (filter().activity !== 'book') {
+    <div id="year-choice">
+      <label for="year-select">Année:</label>
+      <select id="year-select" #sortYear (change)="selectYear(sortYear.value)">
+        <option value="">Toutes</option>
+        @for (yearChoice of years; track yearChoice) {
+          <option [value]="yearChoice" [selected]="filter().year === yearChoice.toString()">
+            {{ yearChoice }}
           </option>
         }
       </select>
@@ -80,6 +99,39 @@
       </div>
     </div>
   </div>
+
+  @if (filter().activity !== 'book') {
+    <div class="search-bar">
+      <div class="search">
+        <label class="search__label" for="search-person">
+          Recherche par personne (acteur, réalisateur…)
+        </label>
+        <div class="search__field">
+          <svg class="search__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+            <circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="2.5" />
+            <path d="M15 15l6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+          </svg>
+          <input
+            #personInput
+            class="search__input"
+            id="search-person"
+            type="search"
+            autocomplete="off"
+            maxlength="50"
+            placeholder="Acteur, réalisateur…"
+            list="person-list"
+            [value]="filter().person?.name ?? ''"
+            (input)="onPersonInput(personInput.value)"
+          />
+          <datalist id="person-list">
+            @for (person of personSuggestions(); track person.id) {
+              <option [value]="person.name"></option>
+            }
+          </datalist>
+        </div>
+      </div>
+    </div>
+  }
 </div>
 
 <fieldset id="genre-choice">

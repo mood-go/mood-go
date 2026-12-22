@@ -1,6 +1,6 @@
-import { MediaDetails } from '../models/media.model';
-import { Genre } from '../models/genre.model';
-import { TvShowDetails, TvShow } from '../models/tvShow.model';
+import { MediaDetails } from '../models/movies-tv-book/media.model';
+import { Genre } from '../models/movies-tv-book/genre.model';
+import { TvShowDetails, TvShow } from '../models/movies-tv-book/tvShow.model';
 import { getImageKind, getImageUrl } from '../utils/tmdb-image';
 import { getGenreNames } from '../utils/tmdb-genre';
 

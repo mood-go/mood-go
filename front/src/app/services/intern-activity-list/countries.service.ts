@@ -1,8 +1,8 @@
 import { inject, Service, signal } from '@angular/core';
-import { Country, CountriesResponseSchema } from '../models/countries.models';
+import { Country, CountriesResponseSchema } from '../../models/movies-tv-book/countries.models';
 import { HttpClient } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
-import { environment } from '../../environments/environment';
+import { environment } from '../../../environments/environment';
 
 @Service()
 export class CountryService {

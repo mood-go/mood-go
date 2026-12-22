@@ -73,25 +73,14 @@ export const SeasonSchema = z.object({
 });
 export type Season = z.infer<typeof SeasonSchema>;
 
-export const TvShowStatusSchema = z.enum([
-  'Returning Series',
-  'Planned',
-  'In Production',
-  'Ended',
-  'Canceled',
-  'Pilot',
-]).nullable();
+export const TvShowStatusSchema = z
+  .enum(['Returning Series', 'Planned', 'In Production', 'Ended', 'Canceled', 'Pilot'])
+  .nullable();
 export type TvShowStatus = z.infer<typeof TvShowStatusSchema>;
 
-export const TvShowTypeSchema = z.enum([
-  'Documentary',
-  'News',
-  'Miniseries',
-  'Reality',
-  'Scripted',
-  'Talk Show',
-  'Video',
-]).nullable();
+export const TvShowTypeSchema = z
+  .enum(['Documentary', 'News', 'Miniseries', 'Reality', 'Scripted', 'Talk Show', 'Video'])
+  .nullable();
 export type TvShowType = z.infer<typeof TvShowTypeSchema>;
 
 export const TvShowCreditsSchema = z.object({
@@ -136,3 +125,9 @@ export const TvShowDetailsSchema = z.object({
   'watch/providers': WatchProvidersSchema,
 });
 export type TvShowDetails = z.infer<typeof TvShowDetailsSchema>;
+
+export const PersonTvCreditsSchema = z.object({
+  id: z.number(),
+  cast: z.array(TvShowSchema),
+});
+export type PersonTvCredits = z.infer<typeof PersonTvCreditsSchema>;

@@ -1,7 +1,7 @@
 import { Component, inject, signal, input, effect } from '@angular/core';
 import { ServiceStep } from '../../services/service-step.service';
 import { SelectLink } from '../select-link/select-link';
-import { TypeShema } from '../../models/movieAndTvShow.model';
+import { TypeShema } from '../../models/movies-tv-book/movieAndTvShow.model';
 import { Categories } from '../categories/categories';
 import { LinkNavigationActivityInternal } from '../link-navigation-activity-internal/link-navigation-activity-internal';
 

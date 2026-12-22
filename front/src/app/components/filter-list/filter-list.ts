@@ -1,13 +1,14 @@
 import { effect, Component, inject, computed, model, signal } from '@angular/core';
-import { Activity, Filter, filterDefault } from '../../models/filter.model';
-import { GenreService } from '../../services/genre.service';
-import { TvShowService } from '../../services/tv-show.service';
-import { MovieService } from '../../services/movie.service';
-import { BookService } from '../../services/book.service';
+import { Activity, Filter, filterDefault } from '../../models/movies-tv-book/filter.model';
+import { GenreService } from '../../services/intern-activity-list/genre.service';
+import { TvShowService } from '../../services/intern-activity-list/tv-show.service';
+import { MovieService } from '../../services/intern-activity-list/movie.service';
+import { BookService } from '../../services/intern-activity-list/book.service';
 import { MEDIA_TYPE_SLUG } from '../../utils/media-type.utils';
 import { KeyValuePipe } from '@angular/common';
 import { Button } from '../button/button';
 import { RouterLink } from '@angular/router';
+import { Person } from '../../models/movies-tv-book/person.model';
 
 @Component({
   imports: [KeyValuePipe, Button, RouterLink],
@@ -23,6 +24,14 @@ export class FilterList {
   protected mediaTypes = MEDIA_TYPE_SLUG;
   search = signal<string>('');
   filter = model<Filter>(filterDefault);
+  personSuggestions = signal<Person[]>([]);
+  private searchTimer?: ReturnType<typeof setTimeout>;
+
+  private currentYear = new Date().getFullYear();
+  protected years = Array.from(
+    { length: this.currentYear - 1949 },
+    (_, index) => this.currentYear - index,
+  );
 
   constructor() {
     effect(() => {
@@ -37,13 +46,21 @@ export class FilterList {
       typeGenre: [],
       sortBy: filterDefault.sortBy,
       pageNumber: 1,
+      year: '',
+      person: null,
     }));
     this.search.set('');
   }
 
   protected toggleGenre(id: string, checked: boolean) {
     if (checked) {
-      this.filter.update((el) => ({ ...el, typeGenre: [...el.typeGenre, id], pageNumber: 1 }));
+      const tvActivity = this.filter().activity === 'tv';
+      this.filter.update((el) => ({
+        ...el,
+        typeGenre: [...el.typeGenre, id],
+        pageNumber: 1,
+        person: tvActivity ? null : el.person,
+      }));
       // l'API Google book permet le cumul des genres/catégories et de la recherche
       if (this.filter().activity !== 'book') {
         this.search.set('');
@@ -66,8 +83,29 @@ export class FilterList {
     if (!chosen) {
       return;
     }
-    this.filter.update((el) => ({ ...el, sortBy: chosen.value, pageNumber: 1 }));
+    const tvActivity = this.filter().activity === 'tv';
+
+    this.filter.update((el) => ({
+      ...el,
+      sortBy: chosen.value,
+      pageNumber: 1,
+      person: tvActivity ? null : el.person,
+    }));
     // l'API Google book permet le cumul des genres/catégories et de la recherche
+    if (this.filter().activity !== 'book') {
+      this.search.set('');
+    }
+  }
+
+  protected selectYear(year: string) {
+    const tvActivity = this.filter().activity === 'tv';
+    this.filter.update((el) => ({
+      ...el,
+      year: year,
+      pageNumber: 1,
+      person: tvActivity ? null : el.person,
+    }));
+    // Recherche par Année pour les livre a developper ensuite
     if (this.filter().activity !== 'book') {
       this.search.set('');
     }
@@ -84,17 +122,24 @@ export class FilterList {
         sortBy: filterDefault.sortBy,
         typeGenre: [],
         pageNumber: 1,
+        person: null,
       }));
     }
   }
 
   private applyFilter() {
     switch (this.filter().activity) {
-      case 'tv':
-        this.search() === ''
-          ? this.tvShowService.getWithFilter(this.filter())
-          : this.tvShowService.getBySearch(this.search(), this.filter().pageNumber);
+      case 'tv': {
+        const person = this.filter().person;
+        if (this.search() !== '') {
+          this.tvShowService.getBySearch(this.search(), this.filter().pageNumber);
+        } else if (person) {
+          this.tvShowService.getByPerson(person.id);
+        } else {
+          this.tvShowService.getWithFilter(this.filter());
+        }
         break;
+      }
       case 'movie':
         this.search() === ''
           ? this.movieService.getWithFilter(this.filter())
@@ -111,4 +156,32 @@ export class FilterList {
     }
     return false;
   });
+
+  onPersonInput(choice: string) {
+    if (choice === '') {
+      this.filter.update((el) => ({ ...el, person: null, pageNumber: 1 }));
+      return;
+    }
+
+    const chosen = this.personSuggestions().find((person) => person.name === choice);
+    if (chosen) {
+      const tvActivity = this.filter().activity === 'tv';
+      this.filter.update((el) => ({
+        ...el,
+        person: { id: chosen.id, name: chosen.name },
+        typeGenre: tvActivity ? [] : el.typeGenre,
+        sortBy: tvActivity ? filterDefault.sortBy : el.sortBy,
+        year: tvActivity ? '' : el.year,
+        pageNumber: 1,
+      }));
+      this.search.set('');
+      return;
+    }
+
+    clearTimeout(this.searchTimer);
+    this.searchTimer = setTimeout(async () => {
+      const persons = await this.movieService.getBySearchPerson(choice);
+      this.personSuggestions.set(persons);
+    }, 300);
+  }
 }

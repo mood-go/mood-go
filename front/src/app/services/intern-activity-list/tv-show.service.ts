@@ -1,14 +1,20 @@
 import { inject, Service, signal } from '@angular/core';
-import { Status } from '../models/status.model';
+import { Status } from '../../models/status.model';
 import { firstValueFrom, map, Observable } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
-import { environment } from '../../environments/environment';
-import { Filter, filterDefault } from '../models/filter.model';
-import { TvShowDetailsSchema, TvShowResponse, TvShowResponseSchema } from '../models/tvShow.model';
-import { MediaDetails } from '../models/media.model';
-import { toTvShowCards, toTvShowMediaDetails } from '../mappers/tvShow.mapper';
+import { environment } from '../../../environments/environment';
+import { Filter, filterDefault } from '../../models/movies-tv-book/filter.model';
+import {
+  PersonTvCredits,
+  PersonTvCreditsSchema,
+  TvShowDetailsSchema,
+  TvShowResponse,
+  TvShowResponseSchema,
+} from '../../models/movies-tv-book/tvShow.model';
+import { MediaDetails } from '../../models/movies-tv-book/media.model';
+import { toTvShowCards, toTvShowMediaDetails } from '../../mappers/tvShow.mapper';
 import { GenreService } from './genre.service';
-import { MAX_TMDB_PAGES } from '../utils/pagination.utils';
+import { MAX_TMDB_PAGES } from '../../utils/pagination.utils';
 
 @Service()
 export class TvShowService {
@@ -18,6 +24,8 @@ export class TvShowService {
   readonly totalPages = signal<number>(1);
   readonly filteringStatus = signal<Status>('loading');
   private readonly cache = new Map<string, Promise<TvShowResponse>>();
+  private readonly personCache = new Map<number, Promise<PersonTvCredits>>();
+
   private lastKey: string | null = null;
 
   getById(id: string): Observable<MediaDetails> {
@@ -91,7 +99,7 @@ export class TvShowService {
 
   async getWithFilter(filter: Filter = filterDefault): Promise<void> {
     const genreIds = [...filter.typeGenre].sort().join(',');
-    const key = `filter|${filter.sortBy}|${filter.pageNumber}|${genreIds}`;
+    const key = `filter|${filter.sortBy}|${filter.pageNumber}|${genreIds}|${filter.year}`;
     this.lastKey = key;
     await this.genreService.getAllGenres('tv');
 
@@ -133,6 +141,9 @@ export class TvShowService {
     if (filter.typeGenre.length > 0) {
       params['with_genres'] = filter.typeGenre.join(',');
     }
+    if (filter.year !== '') {
+      params['first_air_date_year'] = filter.year;
+    }
     const response = await firstValueFrom(
       this.http.get<unknown>(`${environment.tmdbApiUrl}/discover/tv`, {
         headers,
@@ -147,5 +158,56 @@ export class TvShowService {
       throw new Error('Réponse invalide pour la liste des séries');
     }
     return result.data;
+  }
+
+  private async fetchByPerson(person: number): Promise<PersonTvCredits> {
+    const headers = { Authorization: `Bearer ${environment.tmdbApiTokenAccess}` };
+    const params = { language: 'fr-FR' };
+
+    const response = await firstValueFrom(
+      this.http.get<unknown>(`${environment.tmdbApiUrl}/person/${person}/tv_credits`, {
+        params,
+        headers,
+      }),
+    );
+
+    const result = PersonTvCreditsSchema.safeParse(response);
+    if (!result.success) {
+      console.error(result.error.issues);
+      throw new Error(`Réponse invalide pour les séries de la personne ${person}`);
+    }
+    return result.data;
+  }
+
+  async getByPerson(personId: number): Promise<void> {
+    const key = `person|${personId}`;
+    this.lastKey = key;
+    await this.genreService.getAllGenres('tv');
+
+    let request = this.personCache.get(personId);
+    if (request === undefined) {
+      this.filteringStatus.set('loading');
+      request = this.fetchByPerson(personId);
+      this.personCache.set(personId, request);
+    }
+
+    try {
+      const response = await request;
+      if (this.lastKey !== key) {
+        return;
+      }
+      const genres = this.genreService.genres();
+      this.filtered.set(response.cast.map((tvShow) => toTvShowCards(tvShow, genres)));
+      this.totalPages.set(1);
+
+      this.filteringStatus.set('success');
+    } catch (e) {
+      this.personCache.delete(personId);
+      console.error(e);
+      if (this.lastKey !== key) {
+        return;
+      }
+      this.filteringStatus.set('error');
+    }
   }
 }

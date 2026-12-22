@@ -1,11 +1,11 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { InternList } from '../../components/intern-list/intern-list';
 import { FilterList } from '../../components/filter-list/filter-list';
-import { Filter, filterDefault } from '../../models/filter.model';
+import { Filter, filterDefault } from '../../models/movies-tv-book/filter.model';
 import { Pagination } from '../../components/pagination/pagination';
-import { TvShowService } from '../../services/tv-show.service';
-import { MovieService } from '../../services/movie.service';
-import { BookService } from '../../services/book.service';
+import { TvShowService } from '../../services/intern-activity-list/tv-show.service';
+import { MovieService } from '../../services/intern-activity-list/movie.service';
+import { BookService } from '../../services/intern-activity-list/book.service';
 @Component({
   imports: [InternList, FilterList, Pagination],
   selector: 'app-intern-activity',

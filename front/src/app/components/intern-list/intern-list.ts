@@ -1,9 +1,9 @@
 import { Component, inject, input, computed } from '@angular/core';
-import { TvShowService } from '../../services/tv-show.service';
-import { Filter } from '../../models/filter.model';
-import { MovieService } from '../../services/movie.service';
+import { TvShowService } from '../../services/intern-activity-list/tv-show.service';
+import { Filter } from '../../models/movies-tv-book/filter.model';
+import { MovieService } from '../../services/intern-activity-list/movie.service';
 import { InternCard } from '../intern-card/intern-card';
-import { BookService } from '../../services/book.service';
+import { BookService } from '../../services/intern-activity-list/book.service';
 @Component({
   imports: [InternCard],
   selector: 'app-intern-list',

@@ -1,5 +1,5 @@
 import * as z from 'zod';
-import { ImageKindSchema } from '../utils/tmdb-image';
+import { ImageKindSchema } from '../../utils/tmdb-image';
 
 export const MediaDetailsSchema = z.object({
   id: z.string(),

@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { EventDetails } from './event-details';
-import { MediaDetails } from '../../models/media.model';
+import { MediaDetails } from '../../models/movies-tv-book/media.model';
 
 describe('EventDetails', () => {
   let component: EventDetails;

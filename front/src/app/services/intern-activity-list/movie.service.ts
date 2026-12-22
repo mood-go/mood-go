@@ -1,19 +1,24 @@
 import { inject, Service, signal } from '@angular/core';
-import { Status } from '../models/status.model';
+import { Status } from '../../models/status.model';
 import { firstValueFrom, map, Observable } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
-import { environment } from '../../environments/environment';
+import { environment } from '../../../environments/environment';
 import {
   Movie,
   MovieDetailsSchema,
   MovieResponse,
   MovieResponseSchema,
-} from '../models/movie.model';
-import { MediaDetails } from '../models/media.model';
-import { toMovieCards, toMovieMediaDetails } from '../mappers/movie.mapper';
-import { Filter, filterDefault } from '../models/filter.model';
+} from '../../models/movies-tv-book/movie.model';
+import { MediaDetails } from '../../models/movies-tv-book/media.model';
+import { toMovieCards, toMovieMediaDetails } from '../../mappers/movie.mapper';
+import { Filter, filterDefault } from '../../models/movies-tv-book/filter.model';
 import { GenreService } from './genre.service';
-import { MAX_TMDB_PAGES } from '../utils/pagination.utils';
+import { MAX_TMDB_PAGES } from '../../utils/pagination.utils';
+import {
+  Person,
+  PersonResponse,
+  PersonResponseSchema,
+} from '../../models/movies-tv-book/person.model';
 
 @Service()
 export class MovieService {
@@ -99,7 +104,7 @@ export class MovieService {
 
   async getWithFilter(filter: Filter = filterDefault): Promise<void> {
     const genreIds = [...filter.typeGenre].sort().join(',');
-    const key = `filter|${filter.sortBy}|${filter.pageNumber}|${genreIds}`;
+    const key = `filter|${filter.sortBy}|${filter.pageNumber}|${genreIds}|${filter.year}|${filter.person?.id}`;
     this.lastKey = key;
     await this.genreService.getAllGenres('movie');
 
@@ -141,6 +146,12 @@ export class MovieService {
     if (filter.typeGenre.length > 0) {
       params['with_genres'] = filter.typeGenre.join(',');
     }
+    if (filter.year !== '') {
+      params['primary_release_year'] = filter.year;
+    }
+    if (filter.person) {
+      params['with_people'] = filter.person.id;
+    }
     const response = await firstValueFrom(
       this.http.get<unknown>(`${environment.tmdbApiUrl}/discover/movie`, {
         headers,
@@ -155,5 +166,40 @@ export class MovieService {
       throw new Error('Réponse invalide pour la liste des films');
     }
     return result.data;
+  }
+
+  private async fetchBySearchPerson(search: string): Promise<PersonResponse> {
+    const headers = { Authorization: `Bearer ${environment.tmdbApiTokenAccess}` };
+    const params: Record<string, string | number | boolean> = {
+      language: 'fr-FR',
+      include_adult: false,
+      query: search,
+    };
+    const response = await firstValueFrom(
+      this.http.get<unknown>(`${environment.tmdbApiUrl}/search/person`, {
+        params,
+        headers,
+      }),
+    );
+    const result = PersonResponseSchema.safeParse(response);
+    if (!result.success) {
+      console.error(result.error.issues);
+      throw new Error('Réponse invalide pour la liste des personnalités');
+    }
+    return result.data;
+  }
+
+  async getBySearchPerson(search: string): Promise<Person[]> {
+    if (search.trim().length < 3) {
+      return [];
+    }
+
+    try {
+      const response = await this.fetchBySearchPerson(search);
+      return response.results;
+    } catch (e) {
+      console.error(e);
+      return [];
+    }
   }
 }

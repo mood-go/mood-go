@@ -1,18 +1,18 @@
 import { inject, Service, signal } from '@angular/core';
 import { firstValueFrom, map, Observable } from 'rxjs';
-import { environment } from '../../environments/environment';
-import { Status } from '../models/status.model';
+import { environment } from '../../../environments/environment';
+import { Status } from '../../models/status.model';
 import { HttpClient } from '@angular/common/http';
 import {
   Book,
   BookResponseSchema,
   BookResponse,
   SingleBookResponseSchema,
-} from '../models/book.model';
-import { Filter, filterDefault } from '../models/filter.model';
-import { MediaDetails } from '../models/media.model';
-import { toBookCards } from '../mappers/book.mappers';
-import { BOOKS_PER_PAGE, MAX_BOOK_PAGES } from '../utils/pagination.utils';
+} from '../../models/movies-tv-book/book.model';
+import { Filter, filterDefault } from '../../models/movies-tv-book/filter.model';
+import { MediaDetails } from '../../models/movies-tv-book/media.model';
+import { toBookCards } from '../../mappers/book.mappers';
+import { BOOKS_PER_PAGE, MAX_BOOK_PAGES } from '../../utils/pagination.utils';
 
 @Service()
 export class BookService {

@@ -1,5 +1,5 @@
 import { Component, input, viewChild, inject, computed } from '@angular/core';
-import { MediaDetails } from '../../models/media.model';
+import { MediaDetails } from '../../models/movies-tv-book/media.model';
 import { RouterLink } from '@angular/router';
 import { CurrencyPipe } from '@angular/common';
 import { ContentSuggestion } from '../content-suggestion/content-suggestion';

@@ -32,6 +32,8 @@ export const FilterSchema = z.object({
   sortBy: SortBySchema,
   pageNumber: z.number(),
   typeGenre: z.array(z.string()),
+  year: z.string(),
+  person: z.object({ id: z.number(), name: z.string() }).nullable(),
 });
 export type Filter = z.infer<typeof FilterSchema>;
 
@@ -40,4 +42,6 @@ export const filterDefault: Filter = {
   sortBy: 'popularity.desc',
   pageNumber: 1,
   typeGenre: [],
+  year: '',
+  person: null,
 };

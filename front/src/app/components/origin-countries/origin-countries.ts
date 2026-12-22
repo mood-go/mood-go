@@ -1,9 +1,9 @@
 import { Component, computed, inject } from '@angular/core';
 import { ServiceStep } from '../../services/service-step.service';
-import { Country } from '../../models/movieAndTvShow.model';
+import { Country } from '../../models/movies-tv-book/movieAndTvShow.model';
 import { SelectLink } from '../select-link/select-link';
 import { LinkNavigationActivityInternal } from '../link-navigation-activity-internal/link-navigation-activity-internal';
-import { CountryService } from '../../services/countries.service';
+import { CountryService } from '../../services/intern-activity-list/countries.service';
 import { ChoiceCardStyle } from '../../models/choice-card.model';
 
 // Seulement l'icône et la couleur : pas de description pour les pays
@@ -17,20 +17,31 @@ import { StepProgress } from '../step-progress/step-progress';
   templateUrl: './origin-countries.html',
 })
 export class OriginCountries {
-
   private service = inject(ServiceStep);
   private choiceCountry = this.service.choiceCountry;
 
   private serviceCountries = inject(CountryService);
 
+  private readonly shownCountryCodes = [
+    'US',
+    'FR',
+    'GB',
+    'JP',
+    'ES',
+    'IN',
+    'IT',
+    'DE',
+    'TR',
+    'CA',
+    'MX',
+    'BR',
+  ];
 
-  private readonly shownCountryCodes = ['US', 'FR', 'GB', 'JP', 'ES', 'IN', 'IT', 'DE', 'TR', 'CA', 'MX', 'BR'];
-
-  
   protected countries = computed(() =>
-    this.serviceCountries.countries().filter(country => this.shownCountryCodes.includes(country.iso_3166_1))
+    this.serviceCountries
+      .countries()
+      .filter((country) => this.shownCountryCodes.includes(country.iso_3166_1)),
   );
-  
 
   // Monument et couleur de la carte pour chaque code pays ISO
   private readonly countryStyles: Record<string, CountryStyle> = {
@@ -60,10 +71,6 @@ export class OriginCountries {
     return () => this.methodchoiceCountry(nameChoiceCountry);
   }
   methodchoiceCountry(nameChoiceCountry: string) {
-    this.choiceCountry.set(nameChoiceCountry)
+    this.choiceCountry.set(nameChoiceCountry);
   }
-
-
-
-
 }

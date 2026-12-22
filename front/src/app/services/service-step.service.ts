@@ -1,8 +1,8 @@
 import { computed, inject, Service, signal } from '@angular/core';
 import { environment } from '../../environments/environment';
 import { firstValueFrom } from 'rxjs';
-import { Movie, MovieResponseSchema } from '../models/movie.model';
-import { TvShow, TvShowResponseSchema } from '../models/tvShow.model';
+import { Movie, MovieResponseSchema } from '../models/movies-tv-book/movie.model';
+import { TvShow, TvShowResponseSchema } from '../models/movies-tv-book/tvShow.model';
 import { HttpClient } from '@angular/common/http';
 import { activityInternal } from '../models/model-serviceStep';
 
@@ -54,7 +54,7 @@ export class ServiceStep {
     const params = {
       with_genres: this.choiceCategory().join(','),
       sort_by: this.choiceType(),
-       with_origin_country: this.choiceCountry(),
+      with_origin_country: this.choiceCountry(),
       language: 'fr-FR',
     };
 

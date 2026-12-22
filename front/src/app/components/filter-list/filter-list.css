@@ -137,7 +137,9 @@ input:focus-visible {
   }
 }
 
-#sort-choice {
+/* Le choix de l'année reprend le style du menu de tri */
+#sort-choice,
+#year-choice {
   position: relative;
   display: flex;
   flex-direction: column;
@@ -145,7 +147,8 @@ input:focus-visible {
   width: fit-content;
 }
 
-#sort-choice label {
+#sort-choice label,
+#year-choice label {
   position: static;
   padding: 0;
   border: none;
@@ -155,7 +158,8 @@ input:focus-visible {
   cursor: default;
 }
 
-#sort-select {
+#sort-select,
+#year-select {
   appearance: none;
   height: var(--sort-search-height); /* même hauteur que la recherche */
   padding: 0 44px 0 16px;
@@ -168,18 +172,21 @@ input:focus-visible {
   cursor: pointer;
 }
 
-#sort-select:hover {
+#sort-select:hover,
+#year-select:hover {
   border-color: var(--primary);
   background: var(--primary);
   color: var(--on-primary);
 }
 
-#sort-select:focus-visible {
+#sort-select:focus-visible,
+#year-select:focus-visible {
   outline: var(--focus-width) solid var(--focus);
   outline-offset: var(--focus-offset);
 }
 
-#sort-choice::after {
+#sort-choice::after,
+#year-choice::after {
   content: '';
   position: absolute;
   right: 18px;
@@ -192,7 +199,8 @@ input:focus-visible {
   pointer-events: none;
 }
 
-#sort-choice:has(#sort-select:hover)::after {
+#sort-choice:has(#sort-select:hover)::after,
+#year-choice:has(#year-select:hover)::after {
   border-color: var(--on-primary);
 }
 
