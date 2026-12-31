@@ -12,6 +12,7 @@ describe('Button', () => {
 
     fixture = TestBed.createComponent(Button);
     component = fixture.componentInstance;
+    fixture.componentRef.setInput('text', 'Valider');
     await fixture.whenStable();
   });
 

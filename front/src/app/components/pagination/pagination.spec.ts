@@ -12,6 +12,8 @@ describe('Pagination', () => {
 
     fixture = TestBed.createComponent(Pagination);
     component = fixture.componentInstance;
+    fixture.componentRef.setInput('currentPage', 1);
+    fixture.componentRef.setInput('pageCount', 5);
     await fixture.whenStable();
   });
 
