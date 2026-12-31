@@ -9,6 +9,7 @@ describe('Header', () => {
   let fixture: ComponentFixture<Header>;
 
   beforeEach(async () => {
+    vi.stubGlobal('matchMedia', () => ({ matches: false }));
     await TestBed.configureTestingModule({
       imports: [Header],
       providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()],
@@ -17,6 +18,10 @@ describe('Header', () => {
     fixture = TestBed.createComponent(Header);
     component = fixture.componentInstance;
     await fixture.whenStable();
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
   });
 
   it('should create', () => {
