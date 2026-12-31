@@ -12,6 +12,8 @@ describe('StatCard', () => {
 
     fixture = TestBed.createComponent(StatCard);
     component = fixture.componentInstance;
+    fixture.componentRef.setInput('label', 'Films vus');
+    fixture.componentRef.setInput('value', '12');
     await fixture.whenStable();
   });
 

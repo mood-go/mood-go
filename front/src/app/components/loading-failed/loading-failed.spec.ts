@@ -14,6 +14,7 @@ describe('LoadingFailed', () => {
 
     fixture = TestBed.createComponent(LoadingFailed);
     component = fixture.componentInstance;
+    fixture.componentRef.setInput('pageName', 'films');
     await fixture.whenStable();
   });
 

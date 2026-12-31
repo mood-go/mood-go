@@ -3,6 +3,7 @@ import { InternList } from './intern-list';
 import { provideRouter } from '@angular/router';
 import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { filterDefault } from '../../models/movies-tv-book/filter.model';
 describe('InternList', () => {
   let component: InternList;
   let fixture: ComponentFixture<InternList>;
@@ -15,6 +16,7 @@ describe('InternList', () => {
 
     fixture = TestBed.createComponent(InternList);
     component = fixture.componentInstance;
+    fixture.componentRef.setInput('filter', filterDefault);
     await fixture.whenStable();
   });
 
